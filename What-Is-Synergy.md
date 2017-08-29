@@ -159,6 +159,21 @@ But now we are introducing repetition. And once you start doing things like...
 </div>
 ```
 
+Other benefits to relying purely on mixins include the ability to customise the modifier and component glue, as well as prepending namespace's to modules. So again, the following markup could be used without having to modify `_accordion.scss`:
+
+
+```html
+<div class="NAMESPACE-accordion">
+    <div class="NAMESPACE-accordion__panel--active">
+        <div class="NAMESPACE-accordion__title">Accordion Title</div>
+        <div class="NAMESPACE-accordion__content">
+            ...
+        </div>
+    </div>
+    ...
+</div>
+```
+
 With Synergy, `_accordion.scss` would look something like:
 
 ```scss
