@@ -130,7 +130,7 @@ But now we are introducing repetition. And once you start doing things like...
 
     &_panel {
         &-active {
-            .#{$module}_title {...}
+            #{$module}_title {...}
         }
         ...
     }
