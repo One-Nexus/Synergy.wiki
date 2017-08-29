@@ -162,21 +162,29 @@ But now we are introducing repetition. And once you start doing things like...
 With Synergy, `_accordion.scss` would look something like:
 
 ```scss
-@include module {
-    @include component('panel') {
-        @include modifier('active') {
+@import 'accordion.json';
+
+@mixin accordion($custom: custom('accordion')) {
+
+    $accordions: config($accordions, $custom);
+
+    @include module {
+        @include component('panel') {
+            @include modifier('active') {
+                ...
+            }
             ...
         }
-        ...
+
+        @include component('title') {
+            ...
+        }
+
+        @include component('content') {
+            ...
+        }
     }
 
-    @include component('title') {
-        ...
-    }
-
-    @include component('content') {
-        ...
-    }
 }
 ```
 
