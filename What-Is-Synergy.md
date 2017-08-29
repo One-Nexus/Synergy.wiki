@@ -166,7 +166,7 @@ With Synergy, `_accordion.scss` would look something like:
 
 @mixin accordion($custom: custom('accordion')) {
 
-    $accordions: config($accordions, $custom);
+    $accordion: config($accordion, $custom);
 
     @include module {
         @include component('panel') {
