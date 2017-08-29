@@ -221,3 +221,5 @@ function accordion(element) {
 ```
 
 By limiting ourselves to the concept of Modules, Components, and Modifiers, we can get the functionality we require, where we require it, when we require it; nothing more, nothing less. In an ideal world, the only thing JS would be doing when using Synergy is adding and removing modifiers to modules and components when certain interactions are made.
+
+This page has been a brief introduction on what Synergy _is_, the examples used to demonstrate this barely scrape the surface of what Synergy can do. To find out more, checkout the other pages of this wiki.
