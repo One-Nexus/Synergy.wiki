@@ -53,5 +53,171 @@ Synergy's naming convention is based upon having Modules, Components, and Modifi
 An `accordion` module may have markup similar to the following:
 
 ```html
-
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">Accordion Title</div>
+        <div class="accordion_content">
+            ...
+        </div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion_title">Accordion Title</div>
+        <div class="accordion_content">
+            ...
+        </div>
+    </div>
+</div>
 ```
+
+Without Synergy, the Sass for the above module may look something like:
+
+```scss
+.accordion {
+    &_panel {
+        ...
+    }
+
+    &_title {
+        ...
+    }
+
+    &_content {
+        ...
+    }
+}
+```
+
+Which looks simple enough. Why do we even need a framework? Consider the below slightly different markup for when a panel is active:
+
+```html
+<div class="accordion">
+    <div class="accordion_panel-active">
+        <div class="accordion_title">Accordion Title</div>
+        <div class="accordion_content">
+            ...
+        </div>
+    </div>
+    ...
+</div>
+```
+
+What if we need to style the `accordion_title` element differently when the `panel` element is active? We could do something like:
+
+```scss
+.accordion {
+    &_panel {
+        &-active {
+            .accordion_title {...}
+        }
+        ...
+    }
+
+    &_title {
+        ...
+    }
+
+    &_content {
+        ...
+    }
+}
+```
+
+But now we are introducing repetition. And once you start doing things like...
+
+```scss
+.accordion {
+    $module: &;
+
+    &_panel {
+        &-active {
+            .#{$module}_title {...}
+        }
+        ...
+    }
+
+    &_title {
+        ...
+    }
+
+    &_content {
+        ...
+    }
+}
+```
+
+...people begin to give you strange looks. This is the first problem Synergy attempts to solve. By completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility and without introducing any repetition. Synergy would allow you to change your markup to the following without even having to touch `_accordion.scss` or `accordion.js`:
+
+```html
+<div class="openclosethingy">
+    <div class="openclosethingy_panel-active">
+        <div class="openclosethingy_title">Accordion Title</div>
+        <div class="openclosethingy_content">
+            ...
+        </div>
+    </div>
+    ...
+</div>
+```
+
+With Synergy, `_accordion.scss` would look something like:
+
+```scss
+@include module {
+    @include component('panel') {
+        @include modifier('active') {
+            ...
+        }
+        ...
+    }
+
+    @include component('title') {
+        ...
+    }
+
+    @include component('content') {
+        ...
+    }
+}
+```
+
+When it comes to writing the JavaScript interactions for the Accordion module, without Synergy we may have an `accordion.js` file that looks something like:
+
+```js
+function accordion(element) {
+
+    var panels = element.querySelectorAll('.accordion_panel');
+    
+    panels.forEach(function(panel) {
+        var title = panel.querySelector('.accordion_title');
+        var content = panel.querySelector('.accordion_content');
+
+        title.addEventListener('click', function() {
+            var operator = (panel.classList.contains('accordion_title-active')) ? 'add' : 'remove';
+
+            panel.classList[operator]('.accordion_title-active');
+        }, false);
+    });
+
+}
+```
+
+Whilst this is straightforward enough, again there is repetition and hard coded properties and values. If the accordion markup suddenly changed from `accordion` to `openclosethingy`, we would have to trawl through the JS and replace all instances of it. Using Synergy, `accordion.js` might look something like:
+
+```js
+function accordion(element) {
+
+    var panels = element.component('panel');
+    
+    panels.forEach(function(panel) {
+        var title = panel.component('title')[0];
+        var content = panel.component('content')[0];
+
+        title.addEventListener('click', function() {
+            panel.modifier('active', 'toggle');
+        }, false);
+    });
+
+}
+```
+
+By limiting ourselves to the concept of Modules, Components, and Modifiers, we can get the functionality we require, where we require it, when we require it; nothing more, nothing less. In an ideal world, the only thing JS would be doing when using Synergy is adding and removing modifiers to modules and components when certain interactions are made.
