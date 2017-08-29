@@ -6,7 +6,7 @@ As far as Synergy is concerned, there is no such thing as a backend. Synergy foc
 
 A module can be thought of as an abstract UI Element. A module should allow for all expected aspects to be configured without having to touch any source code. Synergy's JavaScript framework allows for simple and smooth interactions to easily be created for modules.
 
-At it's core, Synergy follows the core philosophy of separating _code_ by markup, presentation and functionality (HTML, CSS and JS), whilst simultaneously following the philosophy of separating _files_ by _concern_ (as opposed to technology).
+At its core, Synergy follows the core philosophy of separating _code_ by markup, presentation and functionality (HTML, CSS and JS), whilst simultaneously following the philosophy of separating _files_ by _concern_ (as opposed to technology).
 
 This means when using Synergy, your project architecture will look something like:
 
