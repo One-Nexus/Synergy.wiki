@@ -188,7 +188,7 @@ With Synergy, `_accordion.scss` would look something like:
 }
 ```
 
-We are no longer dealing with class names, just modules, components and modifiers. When it comes to writing the JavaScript interactions for the Accordion module, without Synergy we may have an `accordion.js` file that looks something like:
+We are no longer dealing with class names, just modules, components and modifiers. When it comes to writing the JavaScript interactions for the `accordion` module, without Synergy we may have an `accordion.js` file that looks something like:
 
 ```js
 function accordion(element) {
@@ -209,7 +209,7 @@ function accordion(element) {
 }
 ```
 
-Whilst this is straightforward enough, again there is repetition and hard coded properties and values. If the accordion markup suddenly changed from `accordion` to `openclosethingy`, we would have to trawl through the JS and replace all instances of it. Using Synergy, `accordion.js` might look something like:
+Whilst this is straightforward enough, again there is repetition and hard coded properties and values. If the `accordion` markup suddenly changed from `accordion` to `openclosethingy`, we would have to trawl through the JS and replace all instances of it. Using Synergy, `accordion.js` might look something like:
 
 ```js
 function accordion(element) {
