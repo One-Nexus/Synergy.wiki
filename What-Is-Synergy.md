@@ -159,7 +159,7 @@ But now we are introducing repetition. And once you start doing things like...
 </div>
 ```
 
-Other benefits to relying purely on mixins include the ability to customise the modifier and component glue, as well as prepending namespace's to modules. So again, the following markup could be used without having to modify `_accordion.scss`:
+Other benefits to relying purely on mixins include the ability to customise the modifier and component glue, as well as prepending namespaces to modules. So again, the following markup could be used without having to modify `_accordion.scss`:
 
 
 ```html
