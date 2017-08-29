@@ -124,7 +124,7 @@ What if we need to style the `accordion_title` element differently when the `pan
 
 But now we are introducing repetition. And once you start doing things like...
 
-```scss
+```sass
 .accordion {
     $module: &;
 
