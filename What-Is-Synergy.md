@@ -27,7 +27,7 @@ Instead of:
 |   |   |-- _accordion.scss
 ```
 
-So whilst a 'Module' should be thought of as it's own thing, within each one lies some Sass for styles and JS for functionality (where applicable). Since Synergy's focus is very much the "look and feel", many modules will not require JavaScript. In such cases, configuration can be shared between the Sass and JS in the form of a JSON file:
+So whilst a 'Module' should be thought of as its own thing, within each one lies some Sass for styles and JS for functionality (where applicable). Since Synergy's focus is very much the "look and feel", many modules will not require JavaScript. In such cases, configuration can be shared between the Sass and JS in the form of a JSON file:
 
 ```
 |-- modules
