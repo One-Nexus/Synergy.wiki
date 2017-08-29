@@ -215,7 +215,7 @@ function accordion(element) {
         var content = panel.querySelector('.accordion_content');
 
         title.addEventListener('click', function() {
-            var operator = (panel.classList.contains('accordion_title-active')) ? 'add' : 'remove';
+            var operator = (panel.classList.contains('accordion_title-active')) ? 'remove' : 'add';
 
             panel.classList[operator]('.accordion_title-active');
         }, false);
