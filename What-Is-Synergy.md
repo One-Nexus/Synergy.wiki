@@ -180,7 +180,7 @@ With Synergy, `_accordion.scss` would look something like:
 }
 ```
 
-When it comes to writing the JavaScript interactions for the Accordion module, without Synergy we may have an `accordion.js` file that looks something like:
+We are no longer dealing with class names, just modules, components and modifiers. When it comes to writing the JavaScript interactions for the Accordion module, without Synergy we may have an `accordion.js` file that looks something like:
 
 ```js
 function accordion(element) {
