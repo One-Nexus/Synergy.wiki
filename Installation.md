@@ -38,7 +38,15 @@ git submodule add https://github.com/esr360/Synergy.git vendor
 
 ---
 
-Require/import the Synergy JS module into your project's JS (the below assumes you have installed Synergy using either NPM or Yarn):
+Once installed, Synergy needs to be imported into your project:
+
+### Sass
+
+```css
+@import 'PATH/TO/Synergy/dist/synergy';
+```
+
+### JavaScript
 
 ```js
 import Synergy from 'Synergy';
@@ -50,7 +58,7 @@ Or:
 var Synergy = require('Synergy');
 ```
 
-> N.B you will need a module bundler like [Webpack](https://babeljs.io/) in order to require/import modules
+> You will need a module bundler like [Webpack](https://babeljs.io/) in order to require/import modules
 
 You will also need to configure your Sass compiler to use [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) as the importer:
 
