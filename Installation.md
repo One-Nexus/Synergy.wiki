@@ -60,6 +60,10 @@ var Synergy = require('Synergy');
 
 > You will need a module bundler like [Webpack](https://babeljs.io/) in order to require/import modules
 
+---
+
+### JSON Configuration
+
 You will also need to configure your Sass compiler to use [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) as the importer:
 
 #### CLI
