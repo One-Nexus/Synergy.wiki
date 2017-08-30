@@ -1,10 +1,11 @@
-## Requirements
+### Requirements
 
-* [Sass 3.4+](http://sass-lang.com/install)
-* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[1]</sup>
+* [Ruby Sass 3.4+](http://sass-lang.com/install)
 * [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
+* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[2]</sup>
 
-<sup>[1]</sup>Required only if you intend on using JSON files to store configuration (i.e. you wish to share config between JS and Sass).
+<sup>[1]</sup> Only required is using Synergy.js
+<sup>[2]</sup> Only required if using JSON configuration
 
 > Ensure your paths are correct as they may differ from below
 
