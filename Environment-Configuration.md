@@ -1,5 +1,3 @@
-> See the [equivilent JavaScript section](#TODO) for reference
-
 Environment configuration is handled by default variables stored in `src/scss/_config.scss`.
 
 ##### $module-namespace
