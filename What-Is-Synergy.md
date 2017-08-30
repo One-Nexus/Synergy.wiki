@@ -10,7 +10,7 @@ A module can be thought of as an abstract UI Element. A module should allow for 
 
 At its core, Synergy follows the core philosophy of separating _code_ by markup, presentation and functionality (HTML, CSS and JS), whilst simultaneously following the philosophy of separating _files_ by _concern_ (as opposed to technology).
 
-This means when using Synergy, your project architecture will look something like:
+This means that if using Synergy to its full potential, your project architecture will look something like:
 
 ```
 |-- modules
