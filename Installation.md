@@ -5,6 +5,7 @@
 * [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[2]</sup>
 
 <sup>[1]</sup> Only required is using Synergy.js
+
 <sup>[2]</sup> Only required if using JSON configuration
 
 > Ensure your paths are correct as they may differ from below
