@@ -1,1 +1,42 @@
-Welcome to the Synergy wiki!
+
+A modifier can be applied to both modules and components, and allows for variants of the module to be used. There is no limit to the number of modifiers that can be applied to an element.
+
+```html
+<button class="button-round-large">Button</button>
+```
+
+Working with modifiers ([read more](#modifier)):
+
+##### HTML
+
+```html
+<div class="modal-large">
+
+</div>
+```
+
+##### Sass
+
+> [Read More](#modifier)
+
+```scss
+@include module('modal') {
+    @include modifier('large') {
+
+    }
+}
+```
+
+##### JS
+
+> [Read More](#method---modifiermodifier-set)
+
+```js
+Synergy('modal', modal => {
+    if (modal.modifier('large')) {
+        // do something if modal has `large` modifier
+    }
+    // set modifier of 'foo'
+    modal.modifier('foo', 'set');
+});
+```
