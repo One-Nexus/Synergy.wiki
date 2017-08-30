@@ -2,11 +2,9 @@
 
 * [Ruby Sass 3.4+](http://sass-lang.com/install)
 * [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
-* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[2]</sup>
+* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[1]</sup>
 
-<sup><sup>[1]</sup> Only required if using Synergy.js</small></sup>
-<br />
-<sup><sup>[2]</sup> Only required if using JSON configuration</sup>
+<sup><sup>[1]</sup> Only required if using JSON configuration</sup>
 
 > Ensure your paths are correct as they may differ from below
 
