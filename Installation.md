@@ -62,7 +62,7 @@ var Synergy = require('Synergy');
 
 ---
 
-You will also need to configure your Sass compiler to use [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) as the importer:
+If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) as the importer:
 
 #### CLI
 
