@@ -1,4 +1,4 @@
-#### 1. Smarter Selectors & Dryer Markup
+## 1. Smarter Selectors & Dryer Markup
 
 Using BEM ([example source](http://eu.battle.net/heroes/en/)):
 
@@ -20,7 +20,7 @@ panels-list__item--blog--featured--no-summary--image
 
 Synergy takes advantage of CSS attribute wildcard selectors. By looking for classes which contain certain strings as opposed to looking for specific classes, your markup can be much more flexible, allowing you to chain modifiers and components, removing the need for any repetition (i.e. no more 'button button--large button--round').
 
-#### 2. Configurable Modules
+## 2. Configurable Modules
 
 Configure your modules without touching the source code. Call the Sass mixin and pass your options to it, leaving the module's source code untouched, allowing you to easily change options and styles.
 
@@ -47,7 +47,7 @@ Configure your modules without touching the source code. Call the Sass mixin and
 ));
 ```
 
-##### CSS Output
+#### CSS Output
 
 ```css
 .button, [class*="button-"] {
@@ -57,7 +57,7 @@ Configure your modules without touching the source code. Call the Sass mixin and
 }
 ```
 
-#### 3. Share Configuration with JavaScript
+## 3. Share Configuration with JavaScript
 
 Given a folder structure similar to the following:
 
