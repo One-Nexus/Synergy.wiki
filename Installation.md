@@ -4,9 +4,9 @@
 * [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
 * [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[2]</sup>
 
-<small><sup>[1]</sup> Only required is using Synergy.js</small>
+<sub><sup><sup>[1]</sup> Only required is using Synergy.js</small></sup></sub>
 
-<small><sup>[2]</sup> Only required if using JSON configuration</small>
+<sub><sup><sup>[2]</sup> Only required if using JSON configuration</sup></sub>
 
 > Ensure your paths are correct as they may differ from below
 
