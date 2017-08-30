@@ -1,1 +1,52 @@
-Welcome to the Synergy wiki!
+A module is a UI element which can be comprised of a `.scss` file and optional `.js` and `.json` files, which can be imported into themes and configured by a `theme.json` file or a `theme.scss` file. They can have modifier variants as well as child components which can also have modifiers.
+
+The below pseudocode represents the structure of a module:
+
+```html
+<module class="module-modifier">
+    <component class="module_component-modifier">{content}</component>
+</module>
+```
+
+A module will typically resemble the following structure:
+
+```
+|-- modules
+|   |-- modals
+|   |   |-- _modals.scss
+|   |   |-- modals.js
+|   |   |-- modals.json
+|   |   |-- README.md
+```
+
+> _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/master/assets/modules/elements/modals)
+
+Working with modules:
+
+##### HTML
+
+```html
+<div class="modal">
+
+</div>
+```
+
+##### Sass
+
+> [Read More](#module)
+
+```scss
+@include module('modal') {
+
+}
+```
+
+##### JS
+
+> [Read More](#documentation---js)
+
+```js
+Synergy('modal', modal => {
+
+});
+```
