@@ -50,7 +50,7 @@ If you are using some templating system (e.g. Handlebars/hbs), you might include
 |   |   |-- accordion.json
 ```
 
-Synergy's naming convention is based upon having Modules, Components, and Modifiers. As such, no CSS class names will be used in a module's Sass or JS - any element of interest will in theory either be a parent module, or a component of a module, and can be accessed appropriately using Synergy.
+Synergy's naming convention is based upon having Modules, Components, and Modifiers. As such, no CSS class names will be used in a module's Sass or JS - any element of interest will in theory either be a parent module, or a component of a module, and can be accessed appropriately using one of the Synergy mixins.
 
 An `accordion` module may have markup similar to the following:
 
