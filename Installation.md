@@ -1,4 +1,4 @@
-### Requirements
+#### Requirements
 
 * [Ruby Sass 3.4+](http://sass-lang.com/install)
 * [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
@@ -6,31 +6,31 @@
 
 <sup><sup>[1]</sup> Only required if using JSON configuration</sup>
 
-### Via NPM
+#### Via NPM
 
 ```
 npm install Synergy --save
 ```
 
-### Via Bower
+#### Via Bower
 
 ```
 bower install Synergy --save
 ```
 
-### Via Git Clone
+#### Via Git Clone
 
 ```
 git clone https://github.com/esr360/Synergy.git
 ```
 
-### As Git Submodule
+#### As Git Submodule
 
 ```
 git submodule add https://github.com/esr360/Synergy.git vendor
 ```
 
-### Download
+#### Download
 
 > [Download _synergy.scss](dist/_Synergy.scss)
 
@@ -40,13 +40,13 @@ git submodule add https://github.com/esr360/Synergy.git vendor
 
 Once installed, Synergy needs to be imported into your project:
 
-### Sass
+#### Sass
 
 ```css
 @import 'PATH/TO/Synergy/dist/synergy';
 ```
 
-### JavaScript
+#### JavaScript
 
 ```js
 import Synergy from 'Synergy';
@@ -64,13 +64,13 @@ var Synergy = require('Synergy');
 
 If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) as the importer:
 
-#### CLI
+##### CLI
 
 ```
 sass /PATH/TO/app.scss -r sass-json-vars
 ```
 
-#### Grunt
+##### Grunt
 
 > Synergy requires Ruby Sass, so if using Grunt you should use the [grunt-contrib-sass](https://github.com/gruntjs/grunt-contrib-sass) compiler
 
@@ -85,7 +85,7 @@ sass: {
 }
 ```
 
-#### Gulp
+##### Gulp
 
 > Synergy requires Ruby Sass, so if using Gulp you should use the [Gulp Ruby Sass](https://github.com/sindresorhus/gulp-ruby-sass) compiler
 
