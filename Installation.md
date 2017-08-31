@@ -2,7 +2,7 @@
 
 * [Ruby Sass 3.4+](http://sass-lang.com/install)
 * [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
-* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[1] - `gem install sass-json-vars`</sup>
+* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[1]</sup> - `gem install sass-json-vars`
 
 <sup><sup>[1]</sup> Only required if using JSON configuration</sup>
 
