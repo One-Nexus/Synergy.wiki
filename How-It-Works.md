@@ -1,0 +1,516 @@
+> Before reading this page, ensure you have read the overview on the [repository homepage](https://github.com/esr360/Synergy).
+
+> Upon reading this page, you should already have a successful installation of Synergy in a new or existing project. If you haven't, head over to the [Installation](installation) page.
+
+This page will guide you through how Synergy works, what it does, and how to get the most out of it.
+
+Assuming your project (new or existing) is now importing/including the appropriate Synergy files, it's time to create a module. To understand how Synergy works, and why it can be useful, we'll start by creating a module using regular Sass and JavaScript, and then gradually apply Synergy features and functionality to it. How you use Synergy depends on several things including your desired workflow and comfort using various technologies and concepts.
+
+Synergy is used for creating configurable UI modules for web apps in a sane and manageable way, so for our example module we will create an `accordion`. It is best to keep all Synergy modules in a specific folder of your project, for our example it will just be `/modules`:
+
+```
+|-- modules
+|   |-- accordion
+|   |   |-- _accordion.scss
+|   |   |-- accordion.js
+|-- app.scss
+|-- app.js
+```
+
+If you have installed Synergy on an existing project, you should have some main `.scss` file where all your Sass partials are imported. Go ahead and import `modules/accordion/_accordion.scss`. If you're creating a new project, create a folder structure similar to above.
+
+Likewise with `accordion.js`, this file should be imported or included into your project's JavaScript.
+
+The markup for our example accordion will following Synergy's default naming convention of using [Modules](What-Is-a-Module), [Components](What-Is-a-Component) and [Modifiers](What-Is-a-Modifier). For all intents and purposes, it is exactly the same as BEM, except it uses a single modifier and underscore instead of double ones.
+
+```html
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">Click to Toggle</div>
+        <div class="accordion_content">...</div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion_title">Click to Toggle</div>
+        <div class="accordion_content">...</div>
+    </div>
+</div>
+```
+
+All modules should follow this structure (you can [configure](Environment-Configuration) the _glue_ chaining components and modifiers to modules in your styles and scripts); where possible, every HTML element within your module should either be a component of the parent module, or another separate module. From the above code we can see that the module name is `accordion`, with components of `panel`, `title` and `content`.
+
+If you are familiar with Sass and BEM, to create the corresponding styles for our module using Sass, we might have something like the following:
+
+```scss
+.accordion {
+
+    &_panel {
+        position: relative;
+    }
+
+    &_title {
+        display: block;
+        margin: 0;
+        line-height: 1;
+        background: transparent;
+        color: #FFFFFF;
+        border: 1px solid rgba(black, 0.15);
+        padding: 1em;
+        transition: 0.4s;
+
+        &-active {
+            display: block;
+            background: #F93983;
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+    }
+
+    &_content {
+        background: #FFFFFF;
+        color: #444444;
+        border: 1px solid rgba(black, 0.15);
+        padding: 1.5em;
+        margin: 0;
+        margin-top: -1px;
+
+        // hide by default
+        display: none;
+
+        &-active {
+            display: block;
+        }
+    }
+
+}
+```
+
+So far, just regular Sass, no Synergy. The above would compile to:
+
+```css
+.accordion_panel {
+  position: relative;
+}
+.accordion_title {
+  display: block;
+  margin: 0;
+  line-height: 1;
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 1em;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.accordion_title-active {
+  display: block;
+  background: #F93983;
+  color: #FFFFFF;
+  border-color: transparent;
+}
+.accordion_content {
+  background: #FFFFFF;
+  color: #444444;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 1.5em;
+  margin: 0;
+  margin-top: -1px;
+  display: none;
+}
+.accordion_content-active {
+  display: block;
+}
+```
+
+All our JavaScript would need to do now is apply/remove the `accordion_content-active` and `accordion_title-active` appropriately. So how can Synergy be used to make this example more sane and manageable? Let's think of a few scenarios:
+
+*Problem 1:* _This naming convention results in ugly markup. When adding the `accordion_title-active` class to the element, we end up with `<div class="accordion_title accordion_title-active">` - and the more modifiers, the more repetition
+
+So we want the markup to be as DRY as possible, this would involve relying purely on the `accordion_title-active` class to provide both the core `accordion_title` styles as well as the `active` styles. And again consider that there may be more than one modifier on an element. We may be wanting to convert `<div class="accordion_title accordion_title-popular accordion_title-active">` into just `<div class="accordion_title-popular-active">`. This gives the benefits of naming conventions like BEM, without any of the repetitiveness.
+
+This can be achieved by using wildcard attribute selectors, so instead of applying styles to specific class names, styles are applied to elements whose class name contains certain strings. Considering our `accordion` example, we would need one selector to target both `accordion` and `accordion-myModifier` classes:
+
+```css
+[class*="accordion"] {
+    ...
+}
+```
+
+As good as this is, it is far too generic, especially if using a generic module name like `header`. This would target every single element which contain any class which contains the word `accordion`. What we really want is to target elements whose class name is either exactly `accordion`, or contains `accordion-`, leaving us with:
+
+```css
+.accordion, [class*="accordion-"] {
+    ...
+}
+```
+
+Ok, this is a little bit ugly, but nothing we can't live with. Let's add our title component:
+
+```scss
+.accordion, [class*="accordion-"] {
+
+    &_title {
+        ...
+    }
+
+}
+```
+
+`Invalid parent selector for "&_title": "[class*="accordion-"]"`. Oh. Let's convert it to a wildcard selector too.
+
+```scss
+.accordion, [class*="accordion-"] {
+
+    [class*="_title" {
+        ...
+    }
+
+}
+```
+
+There, now it works. Although, the compiled result is now:
+
+```css
+.accordion [class*="_title"], [class*="accordion-"] [class*="_title"] {
+  ...
+}
+```
+
+The main issue with this approach is that it would target the `card_title` element in the below example:
+
+```html
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">Click to Toggle</div>
+        <div class="accordion_content">
+            <div class="card">
+                <div class="card_title">...</div>
+                ...
+            </div>
+        </div>
+    </div>
+    ...
+</div>
+```
+
+The selector we're really after is:
+
+```css
+.accordion_title, [class*="accordion_title-"] {
+  ...
+}
+```
+
+You'd probably agree at this point we're fighting a losing battle, we're taking two steps backwards for each step forward, resulting in uglier code with each step. There isn't really any elegant solution to solve this problem at scale using native Sass. Hence why people live with WET markup. This is why Synergy uses predefined mixins to generate styles. It does all of the above logic and outputs the required selectors. Taking the `accordion` example from earlier, using the Synergy mixins it would now look like:
+
+```scss
+@include module('accordion') {
+
+    @include component('panel') {
+        ...
+    }
+
+    @include component('title') {
+        ...
+
+        @include modifier('active') {
+            ...
+        }
+    }
+
+    @include component('content') {
+        ...
+
+        @include modifier('active') {
+            ...
+        }
+    }
+
+}
+```
+
+With the resulting CSS being:
+
+```css
+.accordion_panel,
+[class*='accordion_panel-'] {
+    ...
+}
+.accordion_title,
+[class*='accordion_title-'] {
+    ...
+}
+[class*='accordion_title-'][class*='-active'] {
+    ...
+}
+.accordion_content,
+[class*='accordion_content-'] {
+    ...
+}
+[class*='accordion_content-'][class*='-active'] {
+    ...
+}
+```
+
+Which actually makes sense when you look at it, we just needed a DRY way to convey it with Sass.
+
+*Problem 2:* _Your project's HTML follows the same structure as Synergy (module_component-modifier), but doesn't use Synergy. You decide that you want to strictly follow BEM, converting `module_component-modifier` into `module__component--modifier`. You have tens of UI components like the above `accordion` example which all need to be trawled through replacing `-` with `--` and `_` with `__`. This would probably never be worth the effort considering the regression testing involved. A large scale project which follows a specific naming convention will not be changing conventions until the next complete re-write._
+
+As good as it is to follow a naming convention, it's no good if you ever decide to adopt a different convention once you reach a certain depth. This is why Synergy uses _mixins_ to handle all styles; by completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility without introducing any repetition.
+
+*Problem 3:* _Your HTML has changed, and in your HTML instead of being called an `accordion`, it is now called `details`, based on the new [HTML5 tag](http://html5doctor.com/the-details-and-summary-elements/):
+
+```html
+<div class="details">
+    <div class="details_panel">
+        <div class="details_title">Click to Toggle</div>
+        <div class="details_content">
+        </div>
+    </div>
+    ...
+</div>
+```
+
+A tedious task lies ahead, trawling through the Sass and JS codebase to rename all instances. Unless, the module name was declared just once, as in the Sass solution from the previous problem using the Synergy mixins. After all, this really is the fundamental point of having DRY code - making it easier to update and manage. So absolute dryness should never be strayed away from.
+
+So apart from enforcing sensible naming conventions, hopefully the above problems have convinced you why the Synergy mixins are useful for creating a sane and manageable CSS at scale.
+
+Our complete `_accordion.scss` now looks like:
+
+```scss
+@include module('accordion') {
+
+    @include component('panel') {
+        position: relative;
+    }
+
+    @include component('title') {
+        display: block;
+        margin: 0;
+        line-height: 1;
+        background: transparent;
+        color: #FFFFFF;
+        border: 1px solid rgba(black, 0.15);
+        padding: 1em;
+        transition: 0.4s;
+
+        @include modifier('active') {
+            display: block;
+            background: #F93983;
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+    }
+
+    @include component('content') {
+        background: #FFFFFF;
+        color: #444444;
+        border: 1px solid rgba(black, 0.15);
+        padding: 1.5em;
+        margin: 0;
+        margin-top: -1px;
+
+        // hide by default
+        display: none;
+
+        @include modifier('active') {
+            display: block;
+        }
+    }
+
+}
+```
+
+What else could be do to improve the maintainability and sanity of our `accordion` module? It's likely at some point or another, you will want to change some styles of the accordion. Let's imagine for a moment you live in a perfect world, and the only changes you need to make to your app are cosmetic updates, changes and improvements, i.e - no bug fixes. I'm talking about things like making the header sticky or not, and changing the color of the header background etc; stuff that could be thought of as 'configuration'.
+
+When you have configuration, you remove hard coded properties from the source code, opening up a world of flexibility. In our `accordion` example, the styles which are trivial and could be considered "configurable" might be:
+
+#### Title Component
+
+```scss
+    line-height: 1;
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(black, 0.15);
+    padding: 1em;
+    transition: 0.4s;
+```
+
+#### Title Component With Active Modifier
+
+```scss
+    background: #F93983;
+    color: #FFFFFF;
+    border-color: transparent;
+```
+
+#### Content Component
+
+```scss
+    background: #FFFFFF;
+    color: #444444;
+    border: 1px solid rgba(black, 0.15);
+    padding: 1.5em;
+```
+
+All other styles are either very likely or 100% likely to never change, and thus can be considered 'core' styles for the module's structure and layout, as opposed to visual and cosmetic. I read an interesting article by [Hugo Giraudel](https://twitter.com/HugoGiraudel) entitled [Bringing configuration objects to Sass](https://hugogiraudel.com/2014/05/05/bringing-configuration-objects-to-sass/). 
+
+To cut a long story short, Synergy uses techniques described by Hugo in this article to, well, bring configuration to Sass. To fast-forward to the end result of this, each module would have it's own mixin, would would be called like a JS function, passing parameters to it. So we might have something like...
+
+```scss
+@include accordion((
+    'title': (
+        'color': #82ef34,
+        'padding': 1em 1.5em,
+        'transition': 0.2s      
+    )
+));
+```
+
+...if we wanted to include the `accordion` module with slightly different styles for the `title` component.
+
+So how does this work in the `accordion` module? Let's take a look:
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'title': (
+            'line-height': 1,
+            'background': transparent,
+            'color': #FFFFFF,
+            'border': 1px solid rgba(black, 0.15),
+            'padding': 1em,
+            'transition': 0.4s
+            'active': (
+                'background': #F93983,
+                'color': #FFFFFF,
+                'border-color': transparent
+            )
+        ),
+        'content': (
+            'background': #FFFFFF,
+            'color': #444444,
+            'border': 1px solid rgba(black, 0.15),
+            'padding': 1.5em
+        )
+    ), $custom);
+
+    @include module('accordion') {
+
+        @include component('panel') {
+            position: relative;
+        }
+
+        @include component('title') {
+            display: block;
+            margin: 0;
+            line-height: this('title', 'line-height');
+            background: this('title', 'background');
+            color: this('title', 'color');
+            border: this('title', 'border');
+            padding: this('title', 'padding');
+            transition: this('title', 'transition');
+
+            @include modifier('active') {
+                display: block;
+                background: this('title', 'active', 'background');
+                color: this('title', 'active', 'background');
+                border-color: this('title', 'active', 'border-color');
+            }
+        }
+
+        @include component('content') {
+            background: this('content', 'background');
+            color: this('content', 'color');
+            border: this('title', 'border');
+            padding: this('title', 'padding');
+            margin: 0;
+            margin-top: -1px;
+
+            // hide by default
+            display: none;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @content;
+
+    }
+
+}
+```
+
+So far so good, but we're not finished yet. Above we've introduced the `config` function and the `this` function. These are both Synergy functions and are both documented in the SassDocs page ([config()](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config), [this](http://esr360.github.io/Synergy/docs/sass/#undefined-function-this)). All `config` boils down to ultimately is a `map-merge-deep` function, and `this` ultimately boils down to a `map-get-deep`, just with a few enhancements. All they're doing is merging configuration and fetching configuration respectively.
+
+So we now have a configurable module whose CSS properties can be configured when including it, with no 'trivial' values bound to the core module code. This is pretty good for maintainability - we can configure any CSS property at will, so long as it exists in the module. But we can do better.
+
+There are still plenty of 'trivial' CSS properties that we haven't included in our `accordion` module, such as 'font-family' and 'font-size' etc. And conversely, many of the default configurable styles may not ultimately be required, resulting in values of `none` and `0` for these properties. So both adding trivial styles to the module as well as ensuring that unused default configuration styles are not output present areas that can still be improved.
+
+The first issue of adding a new 'trivial' (i.e. 'configurable') style is that it involves adding the value to the default configuration in the Sass file, and adding the property in the correct place in the Sass file, referencing the value using the `this` function. The bottom line being, this is a _code_ change for something that we are deeming to be a _configuration_ change.
+
+So just to clarify, we are rolling with the idea that, ultimately, applying a `font-family` CSS property to an element shouldn't require a code change. Why? Because with our new way of thinking, we aren't making a code change, we are updating a property of a module. A code change implies that something could break. We have the utmost faith that we won't break something when changing a value in a module's configuration.
+
+So with that in mind, as well as our goal, it's probably a good time to mention that one of the secret powers of the `config` function is process any valid CSS property found in a module's configuration, as if it's property and value are indeed intended to be CSS properties and values. The list of CSS properties that will be tested against can be found in the [`_css-properties.scss` file](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss).
+
+So before we think any harder about this, we now know that in fact _any_ CSS property and value can be passed to a module (and indeed components and modifiers) through configuration. Before understanding how, let's just roll with  it and remove all trivial styles from our `_accordion.scss` file (but keeping them in the default configuration), leaving us with:
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'title': (
+            'line-height': 1,
+            'background': transparent,
+            'color': #FFFFFF,
+            'border': 1px solid rgba(black, 0.15),
+            'padding': 1em,
+            'transition': 0.4s
+            'active': (
+                'background': #F93983,
+                'color': #FFFFFF,
+                'border-color': transparent
+            )
+        ),
+        'content': (
+            'background': #FFFFFF,
+            'color': #444444,
+            'border': 1px solid rgba(black, 0.15),
+            'padding': 1.5em
+        )
+    ), $custom);
+
+    @include module('accordion') {
+
+        @include component('panel') {
+            position: relative;
+        }
+
+        @include component('title') {
+            display: block;
+            margin: 0;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @include component('content') {
+            margin: 0;
+            margin-top: -1px;
+
+            // hide by default
+            display: none;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @content;
+
+    }
+
+}
+```
