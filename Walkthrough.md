@@ -166,7 +166,7 @@ Ok, this is a little bit ugly, but nothing we can't live with. Let's add our tit
 
 `Invalid parent selector for "&_title": "[class*="accordion-"]"`. Oh. Let's convert it to a wildcard selector too.
 
-```scss
+```css
 .accordion, [class*="accordion-"] {
 
     [class*="_title"] {
