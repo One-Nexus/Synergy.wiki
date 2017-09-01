@@ -770,6 +770,9 @@ Imagine having heaps of modules with no trivial styles bound to them, giving you
 ```scss
 @import '../../app';
 
+@include accordion;
+
+/* Equivalent to:
 @include accordion((
     'title': (
         'line-height': 1,
@@ -795,6 +798,7 @@ Imagine having heaps of modules with no trivial styles bound to them, giving you
         'padding': 1.5em
     )
 ));
+*/
 ```
 
 ##### CSS Output
