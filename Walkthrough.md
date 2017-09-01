@@ -1,11 +1,9 @@
-> Before reading this page, ensure you have read the overview on the [repository homepage](https://github.com/esr360/Synergy).
-
 > Upon reading this page, you should already have a successful installation of Synergy in a new or existing project. If you haven't, head over to the [Installation](installation) page.
 
 #### Useful Pages To Read Before Continuing
 
 * [Repository Overview](https://github.com/esr360/Synergy)
-* [What-Is-Synergy](What-Is-Synergy)
+* [What Is Synergy](What-Is-Synergy)
 
 This page will guide you through how Synergy works, what it does, and how to get the most out of it.
 
