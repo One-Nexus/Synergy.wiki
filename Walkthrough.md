@@ -203,7 +203,7 @@ The main issue with this approach is that it would target the `card_title` eleme
 
 We could change it to:
 
-```scss
+```css
 .accordion, [class*="accordion-"] {
 
     [class*="accordion_title"] {
