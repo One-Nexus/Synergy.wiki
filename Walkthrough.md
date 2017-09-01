@@ -514,3 +514,11 @@ So before we think any harder about this, we now know that in fact _any_ CSS pro
 
 }
 ```
+
+At this point, it should be fairly clear that we have now abstracted a new layer on-top of our `accordion` module. We have separated cosmetic styles from structural and layout related styles. This is a good thing, we can do things with this. It's worth re-iterating at this point that we are also not tightly-coupling any styles to specific class names. We are treating the module as something with components and modifiers, which can then have configurable properties.
+
+So now to understand how to map properties in the default configuration to components and modifiers. This is covered in detail on the [Configuring a Module](Configuring-a-Module) page, but let's quickly reiterate by first looking at how to pass CSS to a component via configuration.
+
+When including a component in a module (e.g. including the `title` component inside `_accordion.scss`), the component will search the configuration for a key whose name corresponds to the name of the component. So in our example, including the `title` component will search the configuration and locate the `title` key. If the value for this key is a map, all CSS styles found in this map will be output in the component.
+
+Adding CSS to modifiers via configuration works in a similar way.
