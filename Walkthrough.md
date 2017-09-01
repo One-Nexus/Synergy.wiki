@@ -201,6 +201,20 @@ The main issue with this approach is that it would target the `card_title` eleme
 </div>
 ```
 
+We could change it to:
+
+```scss
+.accordion, [class*="accordion-"] {
+
+    [class*="accordion_title"] {
+        ...
+    }
+
+}
+```
+
+But this isn't DRY, and is unnecessarily specific.
+
 The selector we're really after is:
 
 ```css
