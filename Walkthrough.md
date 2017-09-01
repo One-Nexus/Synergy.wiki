@@ -2,6 +2,10 @@
 
 > Upon reading this page, you should already have a successful installation of Synergy in a new or existing project. If you haven't, head over to the [Installation](installation) page.
 
+> ** Useful Pages To Read Before Continuing
+> [Repository Overview](https://github.com/esr360/Synergy)
+> [What-Is-Synergy](What-Is-Synergy)
+
 This page will guide you through how Synergy works, what it does, and how to get the most out of it.
 
 Assuming your project (new or existing) is now importing/including the appropriate Synergy files, it's time to create a module. To understand how Synergy works, and why it can be useful, we'll start by creating a module using regular Sass and JavaScript, and then gradually apply Synergy features and functionality to it. How you use Synergy depends on several things including your desired workflow and comfort using various technologies and concepts.
