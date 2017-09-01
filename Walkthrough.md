@@ -415,9 +415,9 @@ To cut a long story short, Synergy uses techniques described by Hugo in this art
 So how does this work in the `accordion` module? Let's take a look:
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'title': (
             'line-height': 1,
             'background': transparent,
@@ -510,9 +510,9 @@ So with that in mind, as well as our goal, it's probably a good time to mention 
 So before we think any harder about this, we now know that in fact _any_ CSS property and value can be passed to a module (and indeed components and modifiers) through configuration. Before understanding how, let's just roll with  it and remove all trivial styles from our `accordion` module/components/modifiers (but keeping them in the default configuration), leaving us with:
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'title': (
             'line-height': 1,
             'background': transparent,
@@ -601,9 +601,9 @@ Would output the following:
 However, there are exceptions, as is demonstrated in our `accordion` example. `active` is a whitelisted key which does not need to be prepended with `-` to create a modifier. Now that we can inject styles into the module's components and modifiers via configuration, what about injecting styles into things like _pseudo elements_ and _pseudo states_?
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'title': (
             'hover': (
                 'background': #FF2B2B,
@@ -629,9 +629,9 @@ However, there are exceptions, as is demonstrated in our `accordion` example. `a
 We now run into several of the same old problems we've previously encountered. Synergy provides an elegant way to deal with situations like this using the [`get-styles()`](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-get-styles) mixin, allowing us to now do:
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'title': (
             'hover': (
                 'background': #FF2B2B,
@@ -656,9 +656,9 @@ We now run into several of the same old problems we've previously encountered. S
 And to go one step further, `hover` is a whitelisted key as well, meaning that the `get-styles` mixin does not need to be called within the `hover` pseudo element of a module or component:
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'title': (
             'hover': (
                 'background': #FF2B2B,
@@ -681,9 +681,9 @@ The only thing that is currently left hard coded is the `accordion` key name tha
 One more whitelisted key is `name`. If the module function is not passed a key, it will look for this `name` value in the module configuration, allowing us to now do:
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'name': 'accordion',
          ...
     ), $custom);
@@ -698,9 +698,9 @@ One more whitelisted key is `name`. If the module function is not passed a key, 
 Looking at the complete `_accordion.scss` file now, we have:
 
 ```scss
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: config((
+    $accordion: config((
         'name': 'accordion',
         'title': (
             'line-height': 1,
@@ -978,15 +978,43 @@ With these things in mind, consider an architecture than now resembles the follo
 Extracting the configuration from `_accordion.scss` and converting it to JSON leaves us with:
 
 ```json
-
+{
+    "accordion": {
+        "title": {
+            "line-height": 1,
+            "background": "transparent",
+            "color": "#82EF34",
+            "border": "1px solid rgba(black, 0.15)",
+            "padding": "1em",
+            "transition": "0.4s",
+            "active": {
+                "background": "#F93983",
+                "color": "#FFFFFF",
+                "border-color": "transparent"
+            },
+            "hover": {
+                "background": "#FF2B2B",
+                "color": "#FFFFFF"
+            }
+        },
+        "content": {
+            "background": "#FFFFFF",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "padding": "1.5em"
+        }
+    }
+}
 ```
 
+As long as we're using [sass-json-importer](https://github.com/Updater/node-sass-json-importer), we can now import the JSON file into our Sass file:
+
 ```scss
-@import '../../modules/accordions/accordions.json';
+@import '../../modules/accordion/accordion.json';
 
-@mixin accordions($custom: ()) {
+@mixin accordion($custom: ()) {
 
-    $accordions: $accordions, $custom);
+    $accordion: $accordion, $custom);
 
     @include module {
 
@@ -1022,4 +1050,7 @@ Extracting the configuration from `_accordion.scss` and converting it to JSON le
 }
 ```
 
-This is now merely 38 lines long, for the entire source code for an accordion Sass file (though at this still, still purely hypothetical), offering the flexibility of infinite cosmetic variations upon inclusion.
+This is now merely 38 lines long, for the entire source code for an accordion Sass file (though at this still, still purely hypothetical), offering the flexibility of infinite cosmetic variations upon inclusion. The configuration can also be imported into `accordion.js`, and hence can also used to store configuration relating to 
+the JavaScript.
+
+Synergy provides a JavaScript framework for selecting and manipulating modules, components and modifiers. Check out the [JavaScript Wiki Page](JavaScript) for more information.
