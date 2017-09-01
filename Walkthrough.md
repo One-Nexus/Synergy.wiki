@@ -63,6 +63,11 @@ If you are familiar with Sass and BEM, to create the corresponding styles for ou
             color: #FFFFFF;
             border-color: transparent;
         }
+
+        &:hover {
+            background: #FF2B2B;
+            color: #FFFFFF;
+        }
     }
 
     &_content {
@@ -106,6 +111,10 @@ So far, just regular Sass, no Synergy. The above would compile to:
   background: #F93983;
   color: #FFFFFF;
   border-color: transparent;
+}
+.accordion_title:hover {
+  background: #FF2B2B;
+  color: #FFFFFF;
 }
 .accordion_content {
   background: #FFFFFF;
@@ -160,7 +169,7 @@ Ok, this is a little bit ugly, but nothing we can't live with. Let's add our tit
 ```scss
 .accordion, [class*="accordion-"] {
 
-    [class*="_title" {
+    [class*="_title"] {
         ...
     }
 
@@ -215,6 +224,10 @@ You'd probably agree at this point we're fighting a losing battle, we're taking 
         @include modifier('active') {
             ...
         }
+
+        &:hover {
+            ...
+        }
     }
 
     @include component('content') {
@@ -237,6 +250,10 @@ With the resulting CSS being:
 }
 .accordion_title,
 [class*='accordion_title-'] {
+    ...
+}
+.accordion_title:hover,
+[class*='accordion_title-']:hover {
     ...
 }
 [class*='accordion_title-'][class*='-active'] {
@@ -264,6 +281,7 @@ As good as it is to follow a naming convention, it's no good if you ever decide 
     <div class="details_panel">
         <div class="details_title">Click to Toggle</div>
         <div class="details_content">
+            ...
         </div>
     </div>
     ...
@@ -298,6 +316,11 @@ Our complete `_accordion.scss` now looks like:
             background: #F93983;
             color: #FFFFFF;
             border-color: transparent;
+        }
+
+        &:hover {
+            background: #FF2B2B;
+            color: #FFFFFF;
         }
     }
 
@@ -343,6 +366,13 @@ When you have configuration, you remove hard coded properties from the source co
     border-color: transparent;
 ```
 
+#### Title Component With Hover Pseudo State
+
+```scss
+    background: #FF2B2B;
+    color: #FFFFFF;
+```
+
 #### Content Component
 
 ```scss
@@ -359,7 +389,7 @@ To cut a long story short, Synergy uses techniques described by Hugo in this art
 ```scss
 @include accordion((
     'title': (
-        'color': #82ef34,
+        'color': #82EF34,
         'padding': 1em 1.5em,
         'transition': 0.2s      
     )
@@ -377,7 +407,7 @@ So how does this work in the `accordion` module? Let's take a look:
         'title': (
             'line-height': 1,
             'background': transparent,
-            'color': #FFFFFF,
+            'color': #82EF34,
             'border': 1px solid rgba(black, 0.15),
             'padding': 1em,
             'transition': 0.4s
@@ -385,6 +415,10 @@ So how does this work in the `accordion` module? Let's take a look:
                 'background': #F93983,
                 'color': #FFFFFF,
                 'border-color': transparent
+            ),
+            'hover': (
+                'background': #FF2B2B,
+                'color': #FFFFFF
             )
         ),
         'content': (
@@ -416,6 +450,11 @@ So how does this work in the `accordion` module? Let's take a look:
                 background: this('title', 'active', 'background');
                 color: this('title', 'active', 'background');
                 border-color: this('title', 'active', 'border-color');
+            }
+
+            &:hover {
+                background: this('title', 'hover', 'background');
+                color: this('title', 'hover', 'color');
             }
         }
 
@@ -454,7 +493,7 @@ So just to clarify, we are rolling with the idea that, ultimately, applying a `f
 
 So with that in mind, as well as our goal, it's probably a good time to mention that one of the secret powers of the `config` function is process any valid CSS property found in a module's configuration, as if it's property and value are indeed intended to be CSS properties and values. The list of CSS properties that will be tested against can be found in the [`_css-properties.scss` file](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss).
 
-So before we think any harder about this, we now know that in fact _any_ CSS property and value can be passed to a module (and indeed components and modifiers) through configuration. Before understanding how, let's just roll with  it and remove all trivial styles from our `_accordion.scss` file (but keeping them in the default configuration), leaving us with:
+So before we think any harder about this, we now know that in fact _any_ CSS property and value can be passed to a module (and indeed components and modifiers) through configuration. Before understanding how, let's just roll with  it and remove all trivial styles from our `accordion` module/components/modifiers (but keeping them in the default configuration), leaving us with:
 
 ```scss
 @mixin accordions($custom: ()) {
@@ -463,7 +502,7 @@ So before we think any harder about this, we now know that in fact _any_ CSS pro
         'title': (
             'line-height': 1,
             'background': transparent,
-            'color': #FFFFFF,
+            'color': #82EF34,
             'border': 1px solid rgba(black, 0.15),
             'padding': 1em,
             'transition': 0.4s
@@ -471,6 +510,10 @@ So before we think any harder about this, we now know that in fact _any_ CSS pro
                 'background': #F93983,
                 'color': #FFFFFF,
                 'border-color': transparent
+            ),
+            'hover': (
+                'background': #FF2B2B,
+                'color': #FFFFFF
             )
         ),
         'content': (
@@ -521,4 +564,334 @@ So now to understand how to map properties in the default configuration to compo
 
 When including a component in a module (e.g. including the `title` component inside `_accordion.scss`), the component will search the configuration for a key whose name corresponds to the name of the component. So in our example, including the `title` component will search the configuration and locate the `title` key. If the value for this key is a map, all CSS styles found in this map will be output in the component.
 
-Adding CSS to modifiers via configuration works in a similar way.
+If you are not including the component in the module, you can still inject styles in-to a component by prepending the key with an underscore (e.g. `_title`).
+
+Adding CSS to modifiers via configuration works in a similar way, except they typically require the key to be prepended with hyphen, `-`, to signify that the key corresponds to a modifier, e.g:
+
+ ```scss
+@include accordion((
+    '-highlight': (
+        'background': pink
+    )
+));
+```
+
+Would output the following:
+
+```scss
+[class*='accordion-'][class*='-highlight'] {
+    background: pink;
+}
+```
+
+However, there are exceptions, as is demonstrated in our `accordion` example. `active` is a whitelisted key which does not need to be prepended with `-` to create a modifier. Now that we can inject styles into the module's components and modifiers via configuration, what about injecting styles into things like _pseudo elements_ and _pseudo states_?
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'title': (
+            'hover': (
+                'background': #FF2B2B,
+                'color': #FFFFFF
+            )
+        ),
+    ), $custom);
+
+    @include module('accordion') {
+
+        @include component('title') {
+            &:hover {
+                background: this('title', 'hover', 'background');
+                color: this('title', 'hover', 'color');
+            }
+        }
+
+    }
+
+}
+```
+
+We now run into several of the same old problems we've previously encountered. Synergy provides an elegant way to deal with situations like this using the [`get-styles()`](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-get-styles) mixin, allowing us to now do:
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'title': (
+            'hover': (
+                'background': #FF2B2B,
+                'color': #FFFFFF
+            )
+        ),
+    ), $custom);
+
+    @include module('accordion') {
+
+        @include component('title') {
+            &:hover {
+                @include get-styles(this('title', 'hover'));
+            }
+        }
+
+    }
+
+}
+```
+
+And to go one step further, `hover` is a whitelisted key as well, meaning that the `get-styles` mixin does not need to be called within the `hover` pseudo element of a module or component:
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'title': (
+            'hover': (
+                'background': #FF2B2B,
+                'color': #FFFFFF
+            )
+        ),
+    ), $custom);
+
+    @include module('accordion') {
+
+        @include component('title') {}
+
+    }
+
+}
+```
+
+The only thing that is currently left hard coded is the `accordion` key name that we pass to the `module` mixin. Ideally this value would also be configurable, since we don't want to tightly couple any styles or properties to just one possible public module name, allowing us to freely change `accordion` to `details` without having to touch the source code.
+
+One more whitelisted key is `name`. If the module function is not passed a key, it will look for this `name` value in the module configuration, allowing us to now do:
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'name': 'accordion',
+         ...
+    ), $custom);
+
+    @include module {
+        ...
+    }
+
+}
+```
+
+Looking at the complete `_accordion.scss` file now, we have:
+
+```scss
+@mixin accordions($custom: ()) {
+
+    $accordions: config((
+        'name': 'accordion',
+        'title': (
+            'line-height': 1,
+            'background': transparent,
+            'color': #82EF34,
+            'border': 1px solid rgba(black, 0.15),
+            'padding': 1em,
+            'transition': 0.4s
+            'active': (
+                'background': #F93983,
+                'color': #FFFFFF,
+                'border-color': transparent
+            ),
+            'hover': (
+                'background': #FF2B2B,
+                'color': #FFFFFF
+            )
+        ),
+        'content': (
+            'background': #FFFFFF,
+            'color': #444444,
+            'border': 1px solid rgba(black, 0.15),
+            'padding': 1.5em
+        )
+    ), $custom);
+
+    @include module {
+
+        @include component('panel') {
+            position: relative;
+        }
+
+        @include component('title') {
+            display: block;
+            margin: 0;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @include component('content') {
+            margin: 0;
+            margin-top: -1px;
+
+            // hide by default
+            display: none;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @content;
+
+    }
+
+}
+```
+
+Read the [Configuring a Module](Configuring-a-Module) page to learn more.
+
+So what position does that leave us in? We could now slightly restructure out architecture and create multiple themes using the same source code but with completely different results:
+
+```
+|-- modules
+|   |-- accordion
+|   |   |-- _accordion.scss
+|-- themes
+|   |-- Synergy
+|   |   |-- synergy.scss
+|   |-- Buzz
+|   |   |-- buzz.scss
+|-- _app.scss
+```
+
+Imagine having heaps of modules with no trivial styles bound to them, giving you the freedom to apply cosmetic updates with little to no risk of breaking anything of having any undesired effects. You could create entire new modifiers for modules using only configuration, for specific themes only etc.
+
+#### synergy.scss (default styles)
+
+```scss
+@import '../../app';
+
+@include accordion((
+    'title': (
+        'line-height': 1,
+        'background': transparent,
+        'color': #82EF34,
+        'border': 1px solid rgba(black, 0.15),
+        'padding': 1em,
+        'transition': 0.4s
+        'active': (
+            'background': #F93983,
+            'color': #FFFFFF,
+            'border-color': transparent
+        ),
+        'hover': (
+            'background': #FF2B2B,
+            'color': #FFFFFF
+        )
+    ),
+    'content': (
+        'background': #FFFFFF,
+        'color': #444444,
+        'border': 1px solid rgba(black, 0.15),
+        'padding': 1.5em
+    )
+));
+
+```
+#### buzz.scss (custom styles and modifiers)
+
+```scss
+@import '../../app';
+
+@include accordion((
+    '-round': (
+        '_title': (),
+        '_content': ()
+    ),
+    'title': (
+        'background': transparent,
+        'color': #82EF34,
+        'padding': 1.5em,
+        'active': (
+            'background': #F93983
+        ),
+        'hover': (
+            'background': #FF2B2B
+        )
+    ),
+    'content': (
+        'background': #FFFFFF,
+        'color': #444444,
+        'padding': 1em,
+        '-deep': (
+            'padding': 2em
+        )
+    )
+));
+```
+
+At this stage, if we're looking for ways to improve the module, we could think about isolating the default configuration from the source code - whilst at this stage this wouldn't add much value, down the line there is potential to expose/share the configuration with JavaScript, plus it cleans up the actual source code of the file.
+
+With these things in mind, consider an architecture than now resembles the following:
+
+```
+|-- modules
+|   |-- accordion
+|   |   |-- _accordion.scss
+|   |   |-- accordion.js
+|   |   |-- accordion.json
+|-- themes
+|   |-- Synergy
+|   |   |-- synergy.scss
+|   |   |-- synergy.js
+|-- _app.scss
+|-- app.js
+```
+
+Extracting the configuration from `_accordion.scss` and converting it to JSON leaves us with:
+
+```json
+
+```
+
+```scss
+@import '../../modules/accordions/accordions.json';
+
+@mixin accordions($custom: ()) {
+
+    $accordions: $accordions, $custom);
+
+    @include module {
+
+        @include component('panel') {
+            position: relative;
+        }
+
+        @include component('title') {
+            display: block;
+            margin: 0;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @include component('content') {
+            margin: 0;
+            margin-top: -1px;
+
+            // hide by default
+            display: none;
+
+            @include modifier('active') {
+                display: block;
+            }
+        }
+
+        @content;
+
+    }
+
+}
+```
+
+This is now merely 38 lines long, for the entire source code for an accordion Sass file, offering the flexibility of infinite cosmetic variations upon inclusion.
