@@ -410,7 +410,7 @@ So how does this work in the `accordion` module? Let's take a look:
             'color': #82EF34,
             'border': 1px solid rgba(black, 0.15),
             'padding': 1em,
-            'transition': 0.4s
+            'transition': 0.4s,
             'active': (
                 'background': #F93983,
                 'color': #FFFFFF,
@@ -505,7 +505,7 @@ So before we think any harder about this, we now know that in fact _any_ CSS pro
             'color': #82EF34,
             'border': 1px solid rgba(black, 0.15),
             'padding': 1em,
-            'transition': 0.4s
+            'transition': 0.4s,
             'active': (
                 'background': #F93983,
                 'color': #FFFFFF,
@@ -694,7 +694,7 @@ Looking at the complete `_accordion.scss` file now, we have:
             'color': #82EF34,
             'border': 1px solid rgba(black, 0.15),
             'padding': 1em,
-            'transition': 0.4s
+            'transition': 0.4s,
             'active': (
                 'background': #F93983,
                 'color': #FFFFFF,
@@ -777,7 +777,7 @@ Imagine having heaps of modules with no trivial styles bound to them, giving you
         'color': #82EF34,
         'border': 1px solid rgba(black, 0.15),
         'padding': 1em,
-        'transition': 0.4s
+        'transition': 0.4s,
         'active': (
             'background': #F93983,
             'color': #FFFFFF,
@@ -795,32 +795,81 @@ Imagine having heaps of modules with no trivial styles bound to them, giving you
         'padding': 1.5em
     )
 ));
-
 ```
-#### buzz.scss (custom styles and modifiers)
+
+##### CSS Output
+
+```css
+.accordion_panel,
+[class*='accordion_panel-'] {
+    position: relative;
+}
+.accordion_title,
+[class*='accordion_title-'] {
+    display: block;
+    margin: 0;
+    line-height: 1;
+    background: transparent;
+    color: #82EF34;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 1em;
+    transition: 0.4s;
+}
+[class*='accordion_title-'][class*='-active'] {
+    display: block;
+}
+[class*='accordion_title-'][class*='-active'] {
+    background: #F93983;
+    color: #FFFFFF;
+    border-color: transparent;
+}
+.accordion_title:hover,
+[class*='accordion_title-']:hover {
+    background: #FF2B2B;
+    color: #FFFFFF;
+}
+.accordion_content,
+[class*='accordion_content-'] {
+    margin: 0;
+    margin-top: -1px;
+    display: none;
+    background: #FFFFFF;
+    color: #444444;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 1.5em;
+}
+[class*='accordion_content-'][class*='-active'] {
+    display: block;
+}
+```
+
+#### buzz.scss (custom styles)
 
 ```scss
 @import '../../app';
 
 @include accordion((
     '-round': (
-        '_title': (),
-        '_content': ()
+        '_title': (
+            'border-top-left-radius': 6px,
+            'border-top-right-radius': 6px,
+        ),
+        '_content': (
+            'border-bottom-left-radius': 6px,
+            'border-bottom-right-radius': 6px,
+        )
     ),
     'title': (
-        'background': transparent,
-        'color': #82EF34,
-        'padding': 1.5em,
+        'background': #02EACF,
+        'color': #FFFFFF,
         'active': (
-            'background': #F93983
+            'background': #00C9B1
         ),
         'hover': (
-            'background': #FF2B2B
+            'background': #00D6B9
         )
     ),
     'content': (
-        'background': #FFFFFF,
-        'color': #444444,
         'padding': 1em,
         '-deep': (
             'padding': 2em
@@ -828,6 +877,67 @@ Imagine having heaps of modules with no trivial styles bound to them, giving you
     )
 ));
 ```
+
+##### CSS Output
+
+```css
+.accordion_panel,
+[class*='accordion_panel-'] {
+    position: relative;
+}
+.accordion_title,
+[class*='accordion_title-'] {
+    display: block;
+    margin: 0;
+    line-height: 1;
+    background: #02EACF;
+    color: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 1em;
+    transition: 0.4s;
+}
+[class*='accordion_title-'][class*='-active'] {
+    display: block;
+}
+[class*='accordion_title-'][class*='-active'] {
+    background: #00C9B1;
+    color: #FFFFFF;
+    border-color: transparent;
+}
+.accordion_title:hover,
+[class*='accordion_title-']:hover {
+    background: #00D6B9;
+    color: #FFFFFF;
+}
+.accordion_content,
+[class*='accordion_content-'] {
+    margin: 0;
+    margin-top: -1px;
+    display: none;
+    background: #FFFFFF;
+    color: #444444;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 1em;
+}
+[class*='accordion_content-'][class*='-active'] {
+    display: block;
+}
+[class*='accordion_content-'][class*='-deep'] {
+    padding: 2em;
+}
+[class*='accordion-'][class*='-round'] .accordion_title,
+[class*='accordion-'][class*='-round'] [class*='accordion_title-'] {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+[class*='accordion-'][class*='-round'] .accordion_content,
+[class*='accordion-'][class*='-round'] [class*='accordion_content-'] {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+```
+
+Looking at the differences in output demonstrates the power of being able to utilise a module's configuration to essentially create the cosmetic aspects of your UI.
 
 At this stage, if we're looking for ways to improve the module, we could think about isolating the default configuration from the source code - whilst at this stage this wouldn't add much value, down the line there is potential to expose/share the configuration with JavaScript, plus it cleans up the actual source code of the file.
 
@@ -894,4 +1004,4 @@ Extracting the configuration from `_accordion.scss` and converting it to JSON le
 }
 ```
 
-This is now merely 38 lines long, for the entire source code for an accordion Sass file, offering the flexibility of infinite cosmetic variations upon inclusion.
+This is now merely 38 lines long, for the entire source code for an accordion Sass file (though at this still, still purely hypothetical), offering the flexibility of infinite cosmetic variations upon inclusion.
