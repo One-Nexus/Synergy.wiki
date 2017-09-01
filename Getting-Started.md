@@ -123,4 +123,10 @@ So far, just regular Sass, no Synergy. The above would compile to:
 }
 ```
 
-All our JavaScript would need to do now is apply/remove the `accordion_content-active` and `accordion_title-active` appropriately. So how can Synergy be used to make this example more sane and manageable? 
+All our JavaScript would need to do now is apply/remove the `accordion_content-active` and `accordion_title-active` appropriately. So how can Synergy be used to make this example more sane and manageable? Let's think of a few scenarios:
+
+_When adding the `accordion_content-active` class to the element, we end up with `accordion_content accordion_content-active` - and the more modifiers, the more repition._
+
+_Your project's HTML follows the same structure as Synergy (module_component-modifier), but doesn't use Synergy. You decide that you want to strictly follow BEM, converting `module_component-modifier` into `module__component--modifier`. You have tens of UI components like the above `accordion` example which all need to be trawled through replacing `-` with `--` and `_` with `__`. This would probably never be worth the effort considering the regression testing involved. A large scale project which follows a specific naming convention will not be changing conventions until the next complete re-write._
+
+As good as it is to follow a naming convention, it's no good if you ever decide to adopt a different convention once you reach a certain depth. This is why Synergy uses _mixins_ to handle all styles; by completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility without introducing any repetition.
