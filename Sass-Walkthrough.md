@@ -287,7 +287,7 @@ Which actually makes sense when you look at it, we just needed a DRY way to conv
 
 As good as it is to follow a naming convention, it's no good if you ever decide to adopt a different convention once you reach a certain depth. This is why Synergy uses _mixins_ to handle all styles; by completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility without introducing any repetition. Essentially, no _strict_ naming conventions are ever enforced in the source code (though a modular philosophy is however enforced).
 
-**Problem 3:** _Your HTML has changed, and in your HTML instead of being called an `accordion`, it is now called `details`, based on the new [HTML5 tag](http://html5doctor.com/the-details-and-summary-elements/):
+**Problem 3:** _Your HTML has changed, and in your HTML instead of being called an `accordion`, it is now called `details`, based on the new [HTML5 tag](http://html5doctor.com/the-details-and-summary-elements/):_
 
 ```html
 <div class="details">
