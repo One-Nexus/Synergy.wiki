@@ -1,5 +1,3 @@
-## Changelog
-
 ### Version 3.6.0
 
 Released: 11th June 2017
