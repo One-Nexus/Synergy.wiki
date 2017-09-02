@@ -77,9 +77,9 @@ The theme's config is imported as well as the `app.js` exports. Each module's ma
 import * as app from '../../app';
 import config from './buzz.json';
 
-app.grid('grid', config.grid);
+app.grid('grid', config.app.grid);
 
-app.header('header', config.header);
+app.header('header', config.app.header);
 ```
 
 #### Inside themes/Buzz/buzz.json
