@@ -9,7 +9,7 @@ A component can be thought of as a "sub-module" of the main parent module. A com
 </div>
 ```
 
-Working with components ([read more](#component)):
+Working with components:
 
 ##### HTML
 
@@ -23,7 +23,7 @@ Working with components ([read more](#component)):
 
 ##### Sass
 
-> [Read More](#component)
+> [Read More](Sass-Mixin-–-Component)
 
 ```scss
 @include module('modal') {
@@ -35,7 +35,7 @@ Working with components ([read more](#component)):
 
 ##### JS
 
-> [Read More](#method---componentcomponent-set)
+> [Read More](JavaScript#method---componentcomponent-operator)
 
 ```js
 Synergy('modal', modal => {
