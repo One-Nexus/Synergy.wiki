@@ -7,7 +7,7 @@
 * [Getting Started](https://github.com/esr360/Synergy/wiki/Getting-Started)
 * [Sass Walkthrough](https://github.com/esr360/Synergy/wiki/Sass-Walkthrough)
 * [Sass Mixins](https://github.com/esr360/Synergy/wiki/Sass-Mixins)
-* [Sass Mixins](https://github.com/esr360/Synergy/wiki/Sass)
+* [Sass](https://github.com/esr360/Synergy/wiki/Sass)
 * [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript)
 * [Environment Configuration](https://github.com/esr360/Synergy/wiki/Environment-Configuration)
 * [Creating a Theme](https://github.com/esr360/Synergy/wiki/Creating-a-Theme)
