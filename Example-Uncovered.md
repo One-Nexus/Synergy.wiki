@@ -99,7 +99,6 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
             // CSS properties found within the 'dark' configuration
             // item will automatically be injected here because it
             // matches the name of this option
-            @include get-styles(this('dark'));
 
             // because 'text-color' isn't a valid CSS property, it won't be
             // automatically injected here - it needs to be mapped to a valid 
