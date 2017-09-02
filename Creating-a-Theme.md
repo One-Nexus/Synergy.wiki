@@ -152,10 +152,7 @@ Because we don't need to access these values in the JavaScript, the default conf
         //*********************************************************
 
         display: inline-block;
-        line-height: this('line-height');
         padding: 0 this('side-spacing');
-        background: this('background');
-        color: this('color');
 
         // Modifiers
         //*********************************************************
@@ -255,7 +252,7 @@ import * as app from '../../app';
 import defaults from './grid.json';
 
 export function grid(els, custom) {
-    app.config.grid = Object.assign(defaults.grid, custom);
+    app.config.grid = app.Synergy.deepextend(defaults.grid, custom);
 };
 ```
 
@@ -322,8 +319,6 @@ This is where the default configuration for the header module will be stored.
         // Core Styles
         //*********************************************************
 
-        background: this('background');
-
         @media (max-width: this('disable-top')) { 
             margin-top: this('top');
         }
@@ -373,16 +368,11 @@ export function header(els, custom) {
             console.log('Side header is enabled');
         }
 
-        if (options.dark) {
+        if (options.dark || app.Synergy(header).modifier('dark')) {
             console.log('Header is dark');
-        }
-
-        if (app.Synergy(header).modifier('dark')) {
-            console.log('header element has "dark" modifier');
         }
     }, defaults, custom);
 
-    app.config.header = Object.assign(defaults.header, custom);
 };
 ```
 
