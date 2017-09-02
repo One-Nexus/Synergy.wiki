@@ -188,14 +188,14 @@ header();
 
 /* Passing custom options
 header ({
-    'background': '#04E2C1',
-    'logo': (
-        'height': '30px',
-        'width': '170px'
-    ),
-    'dark': (
-        'enabled': true
-    )
+    background: '#04E2C1',
+    logo: {
+        height: '30px',
+        width: '170px'
+    },
+    dark: {
+        enabled: true
+    }
 });
 */
 ```
