@@ -96,14 +96,14 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
         }
 
         @include option('dark') {
-            // CSS properties are only injected by default into components,
-            // so to include CSS properties from the 'dark' config item here,
-            // the Synergy `get-styles()` mixin is used
+            // CSS properties found within the 'dark' configuration
+            // item will automatically be injected here because it
+            // matches the name of this option
             @include get-styles(this('dark'));
 
             // because 'text-color' isn't a valid CSS property, it won't be
-            // output when `get-styles()` is used above - it needs to be
-            // mapped to a valid CSS property - i.e. 'color'
+            // automatically injected here - it needs to be mapped to a valid 
+            // CSS property - i.e. 'color'
             color: this('dark', 'text-color');
 
             a {
@@ -133,9 +133,6 @@ Including the above `header()` mixin produces the following CSS:
 }
 .header_logo,
 [class*='header_logo-'] {
-    height: 50px;
-    width: 200px;
-    padding: 20px 0;
     background-image: url('../../images/header.png');
     background-size: cover;
     display: inline-block;
@@ -164,15 +161,24 @@ Modules, components and modifiers can easily be manipulated using the Synergy fu
 
 ```js
 import { Synergy } from '../../app';
+// 'config' is the default configuration
 import config from './header.json';
 
+// 'custom' is where custom configuration will be passed
 export function header(custom) {
 
+    // 'header' finds all header modules
     Synergy('header', (header, options) => {
 
+        // `header` is a single header module reference
+        // `options` is an object containing merged 'config' and 'custom'
+
         const stickyOffset = options.sticky.offset || header.offsetTop;
+        // `header.component('logo')` returns all logo components found 
+        // within the current 'header'
         const logo = header.component('logo')[0];
 
+        // `header.modifier('sticky')` returns a boolean value
         if (options.sticky.enabled || header.modifier('sticky')) {
             window.addEventListener('load', stickyHeaderHandler);
             window.addEventListener('scroll', stickyHeaderHandler);
@@ -181,6 +187,7 @@ export function header(custom) {
         function stickyHeaderHandler() {
             const operator = (window.scrollY > stickyOffset) ? 'set' : 'unset';
 
+            // you can 'set' or 'unset' a modifier using the `modifier()` method
             header.modifier('fixed', operator);
             logo.modifier('small', operator);
         }
