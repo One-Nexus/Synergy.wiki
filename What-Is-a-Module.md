@@ -33,7 +33,7 @@ Working with modules:
 
 ##### Sass
 
-> [Read More](#module)
+> [Read More](Sass-Mixin-–-Module)
 
 ```scss
 @include module('modal') {
@@ -43,7 +43,7 @@ Working with modules:
 
 ##### JS
 
-> [Read More](#documentation---js)
+> [Read More](JavaScript)
 
 ```js
 Synergy('modal', modal => {
