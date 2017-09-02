@@ -51,7 +51,7 @@ Synergy abstracts a new layer ontop of your UI module's styles and scripts to is
         "text-color": "#EFFCFA",
         "link-color": "#FFFFFF",
         "logo": {
-            "image-path": "../../images/header.png",
+            "image-path": "../../images/logo.png",
             "height": "50px",
             "width": "200px",
             "padding": "20px 0"
@@ -77,9 +77,9 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
 ```scss
 @import './modules/header/header.json';
 
-@mixin header() {
+@mixin header($custom: ()) {
 
-    $config: $header;
+    $header: config($header, $custom);
 
     @include module {
 
@@ -129,7 +129,7 @@ Modules, components and modifiers can easily be manipulated using the Synergy fu
 import { Synergy } from '../../app';
 import config from './header.json';
 
-export function header() {
+export function header(custom) {
 
     Synergy('header', (header, options) => {
 
@@ -148,7 +148,7 @@ export function header() {
             logo.modifier('small', operator);
         }
 
-    }, config);
+    }, config, custom);
 
 }
 ```
@@ -161,16 +161,43 @@ export function header() {
 @import './modules/header/header';
 
 @include header();
+
+/* Passing custom options
+@include header ((
+    'background': #04E2C1,
+    'logo': (
+        'height': 30px,
+        'width': 170px
+    ),
+    'dark': (
+        'enabled': true
+    )
+));
+*/
 ```
 
 #### app.js
 
 ```js
-export { Synergy } from 'Synergy';
+import { Synergy } from 'Synergy';
+export { Synergy };
 
 import { header } from './modules/header/header';
 
 header();
+
+/* Passing custom options
+header ({
+    'background': '#04E2C1',
+    'logo': (
+        'height': '30px',
+        'width': '170px'
+    ),
+    'dark': (
+        'enabled': true
+    )
+});
+*/
 ```
 
 #### HTML Usage
@@ -184,21 +211,21 @@ Given the above, we would now be able to use any of the following markup example
 ```
 
 ```html
-<!-- This is the equivilent of setting `dark.enabled` in `header.json` to `true` -->
+<!-- This is the equivilent of setting `dark.enabled` to `true` -->
 <header class="header-dark">
     <div class="header_logo"></div>
 </header>
 ```
 
 ```html
-<!-- This is the equivilent of setting `sticky.enabled` in `header.json` to `true` -->
+<!-- This is the equivilent of setting `sticky.enabled` to `true` -->
 <header class="header-sticky">
     <div class="header_logo"></div>
 </header>
 ```
 
 ```html
-<!-- This is the equivilent of setting both `dark.enabled` and `sticky.enabled` in `header.json` to `true` -->
+<!-- This is the equivilent of setting both `dark.enabled` and `sticky.enabled` to `true` -->
 <header class="header-dark-sticky">
     <div class="header_logo"></div>
 </header>
