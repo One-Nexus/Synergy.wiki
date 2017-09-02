@@ -1,37 +1,91 @@
+Environment configuration is global configuration used by all modules. 
+
+### Sass
+
 Environment configuration is handled by default variables stored in `src/scss/_config.scss`.
 
-##### $module-namespace
+<table>
+    <thead>
+        <tr>
+            <th>Property</th>
+            <th>Default Value</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>module-namespace</code></td>
+            <td>null</td>
+            <td>Prepend all selectors with a specified namespace</td>
+        </tr>
+        <tr>
+            <td><code>modifier-glue</code></td>
+            <td>'-'</td>
+            <td>The glue to use when appending modifiers to a selector</td>
+        </tr>
+        <tr>
+            <td><code>component-glue</code></td>
+            <td>'_'</td>
+            <td>The glue to use when appending components to a selector</td>
+        </tr>
+        <tr>
+            <td><code>selector-type</code></td>
+            <td>'flex'</td>
+            <td>The <a href="Sass-Mixin---Module#flex">default selector type</a> ('flex'|'chain'|'static')</td>
+        </tr>
+        <tr>
+            <td><code>extend-options</code></td>
+            <td>true</td>
+            <td>Enable to create an modifier when using the <a href"Sass-Mixin---Option">Option mixin</a></td>
+        </tr>
+        <tr>
+            <td><code>sass-config-parser</code></td>
+            <td>null</td>
+            <td>Name of optional custom Sass function to parse module configuration</td>
+        </tr>
+    </tbody>
+</table>
 
-Prepend all selectors with a specified namespace
+To change any of these values in your project, call the variable with your desired value:
 
-Before:
+```scss
+@import 'PATH/TO/Synergy/dist/synergy';
 
-```css
-.header_wrapper-large {...}
+$modifier-glue: '--';
+$component-glue: '__';
+$extend-options: false;
+
+// import Synergy modules
+...
 ```
 
-After setting `$module-namespace` to `FIZZ-`:
+### JavaScript
 
-```css
-.FIZZ-header_wrapper-large {...}
-```
+Environment configuration is handled by `src/js/config.json`.
 
-##### $modifier-glue
-
-The glue to use when appending modifiers to a selector
-
-##### $component-glue
-
-The glue to use when appending components to a selector
-
-##### $selector-type
-
-The default selector type to use when creating a module
-
-##### $extend-options
-
-Enabled to create a modifier for each option
-
-##### $sass-config-parser
-
-Placeholder for custom configuration parsers
+<table>
+    <thead>
+        <tr>
+            <th>Property</th>
+            <th>Default Value</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>module-namespace</code></td>
+            <td>null</td>
+            <td>Prepend all selectors with a specified namespace</td>
+        </tr>
+        <tr>
+            <td><code>modifier-glue</code></td>
+            <td>'-'</td>
+            <td>The glue to use when appending modifiers to a selector</td>
+        </tr>
+        <tr>
+            <td><code>component-glue</code></td>
+            <td>'_'</td>
+            <td>The glue to use when appending components to a selector</td>
+        </tr>
+    </tbody>
+</table>
