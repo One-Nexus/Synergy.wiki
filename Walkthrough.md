@@ -7,22 +7,18 @@
 
 This page will guide you through how Synergy works, what it does, and how to get the most out of it.
 
-Assuming your project (new or existing) is now importing/including the appropriate Synergy files, it's time to create a module. To understand how Synergy works, and why it can be useful, we'll start by creating a module using regular Sass and JavaScript, and then gradually apply Synergy features and functionality to it. How you use Synergy depends on several things including your desired workflow and comfort using various technologies and concepts.
+Assuming your project (new or existing) is now importing/including the appropriate Synergy files, it's time to create a module. To understand how Synergy works, and why it can be useful, we'll start by creating a module using regular Sass, and then gradually apply Synergy features and functionality to it. How you use Synergy depends on several things including your desired workflow and comfort using various technologies and concepts.
 
-Synergy is used for creating configurable UI modules for web apps in a sane and manageable way, so for our example module we will create an `accordion`. It is best to keep all Synergy modules in a specific folder of your project, for our example it will just be `/modules`:
+For our example module we will create an `accordion`. It is best to keep all Synergy modules in a specific folder of your project, for our example it will just be `/modules`:
 
 ```
 |-- modules
 |   |-- accordion
 |   |   |-- _accordion.scss
-|   |   |-- accordion.js
 |-- app.scss
-|-- app.js
 ```
 
 If you have installed Synergy on an existing project, you should have some main `.scss` file where all your Sass partials are imported. Go ahead and import `modules/accordion/_accordion.scss`. If you're creating a new project, create a folder structure similar to above.
-
-Likewise with `accordion.js`, this file should be imported or included into your project's JavaScript.
 
 The markup for our example accordion will following Synergy's default naming convention of using [Modules](What-Is-a-Module), [Components](What-Is-a-Component) and [Modifiers](What-Is-a-Modifier). For all intents and purposes, it is exactly the same as BEM, except it uses a single modifier and underscore instead of double ones.
 
@@ -133,11 +129,11 @@ So far, just regular Sass, no Synergy. The above would compile to:
 }
 ```
 
-All our JavaScript would need to do now is apply/remove the `accordion_content-active` and `accordion_title-active` appropriately. So how can Synergy be used to make this example more sane and manageable? Let's think of a few scenarios:
+So how can Synergy be used to make this example more sane and manageable? Let's think of a few scenarios:
 
-*Problem 1:* _This naming convention results in ugly markup. When adding the `accordion_title-active` class to the element, we end up with `<div class="accordion_title accordion_title-active">` - and the more modifiers, the more repetition
+**Problem 1:** _This naming convention results in ugly markup. When adding the `accordion_title-active` class to the element, we end up with `<div class="accordion_title accordion_title-active">` - and the more modifiers, the more repetition_
 
-So we want the markup to be as DRY as possible, this would involve relying purely on the `accordion_title-active` class to provide both the core `accordion_title` styles as well as the `active` styles. And again consider that there may be more than one modifier on an element. We may be wanting to convert `<div class="accordion_title accordion_title-popular accordion_title-active">` into just `<div class="accordion_title-popular-active">`. This gives the benefits of naming conventions like BEM, without any of the repetitiveness.
+So we want the markup to be as DRY as possible, whilst also keeping just one class. This would involve relying purely on the `accordion_title-active` class to provide both the core `accordion_title` styles as well as the `active` styles. And again consider that there may be more than one modifier on an element. We may be wanting to convert `<div class="accordion_title accordion_title-popular accordion_title-active">` into just `<div class="accordion_title-popular-active">`. This gives the benefits of naming conventions like BEM, without any of the repetitiveness.
 
 This can be achieved by using wildcard attribute selectors, so instead of applying styles to specific class names, styles are applied to elements whose class name contains certain strings. Considering our `accordion` example, we would need one selector to target both `accordion` and `accordion-myModifier` classes:
 
@@ -147,7 +143,7 @@ This can be achieved by using wildcard attribute selectors, so instead of applyi
 }
 ```
 
-As good as this is, it is far too generic, especially if using a generic module name like `header`. This would target every single element which contain any class which contains the word `accordion`. What we really want is to target elements whose class name is either exactly `accordion`, or contains `accordion-`, leaving us with:
+As good as this is, it is far too generic, especially if the module name is something generic like `header`. This would target every single element which contain any class which contains the word `accordion` / `header`. What we really want is to target elements whose class name is either exactly `accordion`, or contains `accordion-`, leaving us with:
 
 ```css
 .accordion, [class*="accordion-"] {
@@ -167,7 +163,7 @@ Ok, this is a little bit ugly, but nothing we can't live with. Let's add our tit
 }
 ```
 
-`Invalid parent selector for "&_title": "[class*="accordion-"]"`. Oh. Let's convert it to a wildcard selector too.
+`Invalid parent selector for "&_title": "[class*="accordion-"]"`. Oh. Let's also convert it to a wildcard selector too, then.
 
 ```css
 .accordion, [class*="accordion-"] {
@@ -226,7 +222,7 @@ The selector we're really after is:
 }
 ```
 
-You'd probably agree at this point we're fighting a losing battle, we're taking two steps backwards for each step forward, resulting in uglier code with each step. There isn't really any elegant solution to solve this problem at scale using native Sass. Hence why people live with WET markup. This is why Synergy uses predefined mixins to generate styles. It does all of the above logic and outputs the required selectors. Taking the `accordion` example from earlier, using the Synergy mixins it would now look like:
+You'd probably agree at this point we're fighting a losing battle, we're taking two steps backwards for each step forward, resulting in uglier code with each step. There isn't really any elegant solution to solve this problem at scale using native Sass. Hence why people live with WET markup using BEM. This is why Synergy uses predefined mixins to generate styles. It does all of the above logic and outputs the required selectors. Taking the `accordion` example from earlier, using the Synergy mixins it would now look like:
 
 ```scss
 @include module('accordion') {
@@ -287,9 +283,9 @@ With the resulting CSS being:
 
 Which actually makes sense when you look at it, we just needed a DRY way to convey it with Sass.
 
-*Problem 2:* _Your project's HTML follows the same structure as Synergy (module_component-modifier), but doesn't use Synergy. You decide that you want to strictly follow BEM, converting `module_component-modifier` into `module__component--modifier`. You have tens of UI components like the above `accordion` example which all need to be trawled through replacing `-` with `--` and `_` with `__`. This would probably never be worth the effort considering the regression testing involved. A large scale project which follows a specific naming convention will not be changing conventions until the next complete re-write._
+*Problem 2:* _Your project's HTML follows the same naming convention as Synergy (module_component-modifier), but doesn't use Synergy. You decide that you want to strictly follow BEM, converting `module_component-modifier` into `module__component--modifier`. You have tens of UI components like the above `accordion` example which all need to be trawled through replacing `-` with `--` and `_` with `__`. This would probably never be worth the effort considering the regression testing involved. A large scale project which follows a specific naming convention will probably not be in a position to be able to change the convention._
 
-As good as it is to follow a naming convention, it's no good if you ever decide to adopt a different convention once you reach a certain depth. This is why Synergy uses _mixins_ to handle all styles; by completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility without introducing any repetition.
+As good as it is to follow a naming convention, it's no good if you ever decide to adopt a different convention once you reach a certain depth. This is why Synergy uses _mixins_ to handle all styles; by completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility without introducing any repetition. Essentially, no _strict_ naming conventions are ever enforced in the source code (though a modular philosophy is however enforced).
 
 *Problem 3:* _Your HTML has changed, and in your HTML instead of being called an `accordion`, it is now called `details`, based on the new [HTML5 tag](http://html5doctor.com/the-details-and-summary-elements/):
 
@@ -305,9 +301,9 @@ As good as it is to follow a naming convention, it's no good if you ever decide 
 </div>
 ```
 
-A tedious task lies ahead, trawling through the Sass and JS codebase to rename all instances. Unless, the module name was declared just once, as in the Sass solution from the previous problem using the Synergy mixins. After all, this really is the fundamental point of having DRY code - making it easier to update and manage. So absolute dryness should never be strayed away from.
+A tedious task lies ahead, trawling through the Sass and JS codebase to rename all instances. Unless, the module name was declared just once, as in the Sass solution from the previous problem using the Synergy mixins. After all, this really is the fundamental point of having DRY code - making it easier to update and manage. So absolute dryness should never be strayed away from. In an ideal world, the module name would never have to be duplicated in the source code.
 
-So apart from enforcing sensible naming conventions, hopefully the above problems have convinced you why the Synergy mixins are useful for creating a sane and manageable CSS at scale.
+So apart from enforcing sensible naming conventions, hopefully the above problems have convinced you why the Synergy mixins could be useful for creating a sane and manageable CSS at scale.
 
 Our complete `_accordion.scss` now looks like:
 
@@ -360,7 +356,7 @@ Our complete `_accordion.scss` now looks like:
 }
 ```
 
-What else could be do to improve the maintainability and sanity of our `accordion` module? It's likely at some point or another, you will want to change some styles of the accordion. Let's imagine for a moment you live in a perfect world, and the only changes you need to make to your app are cosmetic updates, changes and improvements, i.e - no bug fixes. I'm talking about things like making the header sticky or not, and changing the color of the header background etc; stuff that could be thought of as 'configuration'.
+What else could be done to improve the maintainability and sanity of our `accordion` module? It's likely at some point or another, you will want to change some styles of the accordion. Let's imagine for a moment you live in a perfect world, and the only changes you need to make to your app are cosmetic updates, changes and improvements, i.e - no bug fixes. I'm talking about things like making the header sticky or not, and changing the color of the header background etc; stuff that could be thought of as 'configuration'.
 
 When you have configuration, you remove hard coded properties from the source code, opening up a world of flexibility. In our `accordion` example, the styles which are trivial and could be considered "configurable" might be:
 
@@ -399,9 +395,11 @@ When you have configuration, you remove hard coded properties from the source co
     padding: 1.5em;
 ```
 
-All other styles are either very likely or 100% likely to never change, and thus can be considered 'core' styles for the module's structure and layout, as opposed to visual and cosmetic. I read an interesting article by [Hugo Giraudel](https://twitter.com/HugoGiraudel) entitled [Bringing configuration objects to Sass](https://hugogiraudel.com/2014/05/05/bringing-configuration-objects-to-sass/). 
+Make no mistake, many CSS properties can break functionality, especially the `display` and `position` properties. If we removed the above styles, we would still have a working accordion. All other styles are either very likely or 100% likely to never change, and thus can be considered 'core' styles for the module's structure and layout (and even functionality), as opposed to visual and cosmetic. 
 
-To cut a long story short, Synergy uses techniques described by Hugo in this article to, well, bring configuration to Sass. To fast-forward to the end result of this, each module would have it's own mixin, would would be called like a JS function, passing parameters to it. So we might have something like...
+I read an interesting article by [Hugo Giraudel](https://twitter.com/HugoGiraudel) entitled [Bringing configuration objects to Sass](https://hugogiraudel.com/2014/05/05/bringing-configuration-objects-to-sass/). To cut a long story short, Synergy uses techniques described by Hugo in this article to, well, bring configuration to Sass. 
+
+To fast-forward to the end result of this, each module would have it's own mixin, which would be called like a JS function, passing parameters to it. So we might have something like...
 
 ```scss
 @include accordion((
@@ -498,17 +496,17 @@ So how does this work in the `accordion` module? Let's take a look:
 }
 ```
 
-So far so good, but we're not finished yet. Above we've introduced the `config` function and the `this` function. These are both Synergy functions and are both documented in the SassDocs page ([config()](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config), [this](http://esr360.github.io/Synergy/docs/sass/#undefined-function-this)). All `config` boils down to ultimately is a `map-merge-deep` function, and `this` ultimately boils down to a `map-get-deep`, just with a few enhancements. All they're doing is merging configuration and fetching configuration respectively.
+Above we've introduced the `config` function and the `this` function. These are both Synergy functions and are both documented in the SassDocs page ([config()](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config), [this()](http://esr360.github.io/Synergy/docs/sass/#undefined-function-this)). All `config` boils down to ultimately is a `map-merge-deep` function, and `this` ultimately boils down to a `map-get-deep` function, just with a few enhancements. All they're doing is merging configuration and fetching configuration respectively. So far so good, but we're not finished yet.
 
-So we now have a configurable module whose CSS properties can be configured when including it, with no 'trivial' values bound to the core module code. This is pretty good for maintainability - we can configure any CSS property at will, so long as it exists in the module. But we can do better.
+So we now have a configurable module whose CSS properties can be configured when including it, with no 'trivial' values bound to the core module code. This is pretty good for maintainability - we can configure any CSS property at will, so long as it exists in the module. But we can do better, as we are still binding trivial _properties_ to the module.
 
-There are still plenty of 'trivial' CSS properties that we haven't included in our `accordion` module, such as 'font-family' and 'font-size' etc. And conversely, many of the default configurable styles may not ultimately be required, resulting in values of `none` and `0` for these properties. So both adding trivial styles to the module as well as ensuring that unused default configuration styles are not output present areas that can still be improved.
+There are still plenty of 'trivial' CSS properties that we haven't included in our `accordion` module, such as 'font-family' and 'border-radius' etc. And conversely, many of the default configurable styles may not ultimately be required, resulting in values of `none` and `0` for these properties. So both adding trivial styles to the module as well as ensuring that unused default configuration styles are not output present areas that can still be improved.
 
-The first issue of adding a new 'trivial' (i.e. 'configurable') style is that it involves adding the value to the default configuration in the Sass file, and adding the property in the correct place in the Sass file, referencing the value using the `this` function. The bottom line being, this is a _code_ change for something that we are deeming to be a _configuration_ change.
+The first issue of adding a new 'trivial' (i.e. 'configurable') style is that it involves adding the value to the default configuration in the Sass file, and then adding the property in the correct place in the Sass file, referencing the value using the `this` function. The bottom line being, this is a _code_ change for something that we are deeming to be a _configuration_ change.
 
-So just to clarify, we are rolling with the idea that, ultimately, applying a `font-family` CSS property to an element shouldn't require a code change. Why? Because with our new way of thinking, we aren't making a code change, we are updating a property of a module. A code change implies that something could break. We have the utmost faith that we won't break something when changing a value in a module's configuration.
+So just to clarify, we are rolling with the idea that, ultimately, applying a `border-radius` CSS property to an element shouldn't require a code change. Why? Because with our new way of thinking, we aren't making a code change, we are updating a property of a module. A code change implies that something could break. We have the utmost faith that we won't break something when changing a value in a module's configuration.
 
-So with that in mind, as well as our goal, it's probably a good time to mention that one of the secret powers of the `config` function is process any valid CSS property found in a module's configuration, as if it's property and value are indeed intended to be CSS properties and values. The list of CSS properties that will be tested against can be found in the [`_css-properties.scss` file](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss).
+So with that in mind, as well as our goal, it's probably a good time to mention that one of the secret powers of the `config` function is to process any valid CSS properties found in a module's configuration, as if its property and value are indeed intended to be CSS properties and values. The list of CSS properties that will be tested against can be found in the [`_css-properties.scss` file](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss).
 
 So before we think any harder about this, we now know that in fact _any_ CSS property and value can be passed to a module (and indeed components and modifiers) through configuration. Before understanding how, let's just roll with  it and remove all trivial styles from our `accordion` module/components/modifiers (but keeping them in the default configuration), leaving us with:
 
@@ -601,7 +599,7 @@ Would output the following:
 }
 ```
 
-However, there are exceptions, as is demonstrated in our `accordion` example. `active` is a whitelisted key which does not need to be prepended with `-` to create a modifier. Now that we can inject styles into the module's components and modifiers via configuration, what about injecting styles into things like _pseudo elements_ and _pseudo states_?
+However, there are exceptions, as is demonstrated in our `accordion` example. `active` is a special whitelisted key which does not need to be prepended with `-` to create a modifier. Now that we can inject styles into the module's components and modifiers via configuration, what about injecting styles into things like _pseudo elements_ and _pseudo states_?
 
 ```scss
 @mixin accordion($custom: ()) {
@@ -629,7 +627,7 @@ However, there are exceptions, as is demonstrated in our `accordion` example. `a
 }
 ```
 
-We now run into several of the same old problems we've previously encountered. Synergy provides an elegant way to deal with situations like this using the [`get-styles()`](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-get-styles) mixin, allowing us to now do:
+We now run into several of the same old problems we've previously encountered (i.e. hard-coding trivial properties despite their values being configurable). Synergy provides an elegant way to deal with situations like this using the [`get-styles()`](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-get-styles) mixin, allowing us to now do:
 
 ```scss
 @mixin accordion($custom: ()) {
@@ -656,7 +654,7 @@ We now run into several of the same old problems we've previously encountered. S
 }
 ```
 
-And to go one step further, `hover` is a whitelisted key as well, meaning that the `get-styles` mixin does not need to be called within the `hover` pseudo element of a module or component:
+And to go one step further, `hover` is a whitelisted key as well, meaning that the `get-styles` mixin does not need to be called within the `hover` pseudo state of a module or component:
 
 ```scss
 @mixin accordion($custom: ()) {
@@ -679,7 +677,7 @@ And to go one step further, `hover` is a whitelisted key as well, meaning that t
 }
 ```
 
-The only thing that is currently left hard coded is the `accordion` key name that we pass to the `module` mixin. Ideally this value would also be configurable, since we don't want to tightly couple any styles or properties to just one possible public module name, allowing us to freely change `accordion` to `details` without having to touch the source code.
+The only thing that is currently left hard-coded is the `accordion` key name that we pass to the `module` mixin. Ideally this value would also be configurable, since we don't want to tightly couple any styles or properties to just one possible public module name, allowing us to freely change `accordion` to `details` without having to touch the source code...
 
 One more whitelisted key is `name`. If the module function is not passed a key, it will look for this `name` value in the module configuration, allowing us to now do:
 
@@ -780,7 +778,7 @@ So what position does that leave us in? We could now slightly restructure out ar
 |-- _app.scss
 ```
 
-Imagine having heaps of modules with no trivial styles bound to them, giving you the freedom to apply cosmetic updates with little to no risk of breaking anything of having any undesired effects. You could create entire new modifiers for modules using only configuration, for specific themes only etc.
+Imagine having heaps of modules with no trivial styles bound to them, giving you the freedom to apply cosmetic updates with little to no risk of breaking anything or having any undesired effects. You could create entire new modifiers for modules using only configuration, for specific themes only etc.
 
 #### synergy.scss (default styles)
 
@@ -960,7 +958,7 @@ Imagine having heaps of modules with no trivial styles bound to them, giving you
 
 Looking at the differences in output demonstrates the power of being able to utilise a module's configuration to essentially create the cosmetic aspects of your UI.
 
-At this stage, if we're looking for ways to improve the module, we could think about isolating the default configuration from the source code - whilst at this stage this wouldn't add much value, down the line there is potential to expose/share the configuration with JavaScript, plus it cleans up the actual source code of the file.
+At this stage, if we're looking for ways to improve the module, we could think about isolating the default configuration from the source code - whilst at this stage this wouldn't add much value, down the line there is potential to expose/share the configuration with JavaScript, plus it cleans up the source code of the file.
 
 With these things in mind, consider an architecture than now resembles the following:
 
@@ -1053,7 +1051,11 @@ As long as we're using [sass-json-importer](https://github.com/Updater/node-sass
 }
 ```
 
-This is now merely 38 lines long, for the entire source code for an accordion Sass file (though at this still, still purely hypothetical), offering the flexibility of infinite cosmetic variations upon inclusion. The configuration can also be imported into `accordion.js`, and hence can also used to store configuration relating to 
+This is now merely 38 lines long, for the entire source code for an accordion Sass file (albeit a purely hypothetical one), offering the flexibility of infinite cosmetic variations upon inclusion. The configuration can also be imported into `accordion.js`, and hence can also used to store configuration relating to 
 the JavaScript.
+
+Abstracting this new layer from your project's styles allows you to keep all the CSS logic and functionality in the Sass files, using the Synergy mixins to define the layout and structure, leaving you to style the look and feel agnostically.
+
+For a more complete, real example of this, checkout the [Sass source](https://github.com/esr360/One-Nexus/blob/master/assets/modules/objects/dropdown/_dropdown.scss) and the corresponding [https://github.com/esr360/One-Nexus/blob/master/assets/modules/objects/dropdown/dropdown.json](JSON configuration) for a Dropdown Menu module.
 
 Synergy provides a JavaScript framework for selecting and manipulating modules, components and modifiers. Check out the [JavaScript Wiki Page](JavaScript) for more information.
