@@ -40,7 +40,7 @@
 
 #### header.json
 
-Synergy abstracts a new layer ontop of your UI module's styles and scripts to isolate all configurable aspects in the form of a JSON file:
+Synergy abstracts a new layer on-top of your UI module's styles and scripts to isolate all configurable aspects in the form of a JSON file:
 
 ```json
 {
@@ -72,7 +72,7 @@ Synergy abstracts a new layer ontop of your UI module's styles and scripts to is
 
 #### _header.scss
 
-Using the Synergy Sass mixins, the foundation for the module's CSS can be written, hard-coding only the core styles for the module - with a goal of being to be able to change anything about the header without ever touching this file again (toucing only the above `header.json` file):
+Using the Synergy Sass mixins, the foundation for the module's CSS can be written, hard-coding only the core styles for the module - with a goal of being to be able to change anything about the header without ever touching this file again (touching only the above `header.json` file):
 
 ```scss
 @import './modules/header/header.json';
@@ -90,8 +90,6 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
         }
 
         @include component('logo') {
-            @include get-styles(this('logo'));
-
             background-image: url(this('logo', 'image-path'));
             background-size: cover;
             display: inline-block;
@@ -105,8 +103,6 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
         }
 
         @include option('dark') {
-            @include get-styles(this('dark'));
-
             color: this('dark', 'text-color');
 
             a {
