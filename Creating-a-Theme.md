@@ -1,5 +1,5 @@
 
-All JavaScript for this example will be written in ES6 using imports and exports. The project will consit of 4 modules and 1 theme. The complete folder structure will be as follows:
+All JavaScript for this example will be written in ES6 using imports and exports. The project will consist of 4 modules and 1 theme. The complete folder structure will be as follows:
 
 ```
 |-- modules
@@ -20,13 +20,13 @@ All JavaScript for this example will be written in ES6 using imports and exports
 |   |   |-- buzz.scss
 |   |   |-- buzz.js
 |   |   |-- buzz.json
-|-- app.scss
+|-- _app.scss
 |-- app.js
 ```
 
 The goal is to be able to configure all modules via `themes/Buzz/buzz.json`. From the above structure it can be seen that not all modules have a `.json` file, which is where a module's default configuration is stored. This is only required if access to the configuration is required in both the app's JavaScript and Sass realms. Otherwise, the default configuration can be contained within the module's `.scss` file.
 
-#### Inside app.scss
+#### Inside _app.scss
 
 Firstly, Synergy is imported, followed by each module.
 
@@ -46,29 +46,27 @@ Firstly, Synergy is imported, followed by each module.
 ```js
 import Synergy from 'Synergy';
 
-import { grid } from './modules/grid/grid';
+import { grid   } from './modules/grid/grid';
 import { header } from './modules/header/header';
 
-const config = {};
-
-export { config, Synergy, grid, header }
+export { Synergy, grid, header }
 ```
 
 #### Inside themes/Buzz/buzz.scss
 
-The first thing to do is import the app. Then the theme's config is imported (which, thanks to Sass Json Vars, will be accessible via the `$app` variable) and each module is included to output the CSS based off the config from `buzz.json` (the [`custom()`](http://esr360.github.io/Synergy/docs/sass/#undefined-function-custom) function seen below retreives the module's custom config from the `$app` variable).
+The first thing to do is import the app. Then the theme's config is imported (which, thanks to Sass Json Vars, will be accessible via the `$app` variable) and each module is included to output the CSS based off the config from `buzz.json`.
 
 ```scss
 @import '../../app';
 @import './buzz.json';
 
-@include typography(custom('typography'));
+@include typography(map-get($app, 'typography'));
 
-@include buttons(custom('buttons'));
+@include buttons(map-get($app, 'buttons'));
 
-@include grid(custom('grid'));
+@include grid(map-get($app, 'grid'));
 
-@include header(custom('header'));
+@include header(map-get($app, 'header'));
 ```
 
 #### Inside themes/Buzz/buzz.js
