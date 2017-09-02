@@ -1,1 +1,0 @@
-Explanation of 60 second example
