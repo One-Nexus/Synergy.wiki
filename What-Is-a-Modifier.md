@@ -5,7 +5,7 @@ A modifier can be applied to both modules and components, and allows for variant
 <button class="button-round-large">Button</button>
 ```
 
-Working with modifiers ([read more](#modifier)):
+Working with modifiers:
 
 ##### HTML
 
@@ -17,7 +17,7 @@ Working with modifiers ([read more](#modifier)):
 
 ##### Sass
 
-> [Read More](#modifier)
+> [Read More](Sass-Mixin-–-Modifier)
 
 ```scss
 @include module('modal') {
@@ -29,7 +29,7 @@ Working with modifiers ([read more](#modifier)):
 
 ##### JS
 
-> [Read More](#method---modifiermodifier-set)
+> [Read More](JavaScript#method---modifiermodifier-operator)
 
 ```js
 Synergy('modal', modal => {
