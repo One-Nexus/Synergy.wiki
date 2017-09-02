@@ -249,6 +249,7 @@ By limiting ourselves to the concept of Modules, Components, and Modifiers, we c
 This page has been a brief introduction on what Synergy _is_, the examples used to demonstrate this barely scrape the surface of what Synergy can do. To find out more, checkout the other pages of this wiki.
 
 #### Pages To Checkout Next
+
 * [Why Use Synergy](Why-Use-Synergy)
 * [Installation](Installation)
 * [Sass Walkthrough](Walkthrough)
