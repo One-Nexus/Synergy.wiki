@@ -74,6 +74,8 @@ Synergy abstracts a new layer on-top of your UI module's styles and scripts to i
 
 Using the Synergy Sass mixins, the foundation for the module's CSS can be written, hard-coding only the core styles for the module - with a goal of being to be able to change anything about the header without ever touching this file again (touching only the above `header.json` file):
 
+> Keys within `header.json` which correspond to CSS properties do not need to be added to `_header.scss`
+
 ```scss
 @import './modules/header/header.json';
 
