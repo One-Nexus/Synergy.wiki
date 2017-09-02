@@ -1056,6 +1056,6 @@ the JavaScript.
 
 Abstracting this new layer from your project's styles allows you to keep all the CSS logic and functionality in the Sass files, using the Synergy mixins to define the layout and structure, leaving you to style the look and feel agnostically.
 
-For a more complete, real example of this, checkout the [Sass source](https://github.com/esr360/One-Nexus/blob/master/assets/modules/objects/dropdown/_dropdown.scss) and the corresponding [https://github.com/esr360/One-Nexus/blob/master/assets/modules/objects/dropdown/dropdown.json](JSON configuration) for a Dropdown Menu module.
+For a more complete, real example of this, checkout the [Sass source](https://github.com/esr360/One-Nexus/blob/master/assets/modules/objects/dropdown/_dropdown.scss) and the corresponding [JSON Configuration](https://github.com/esr360/One-Nexus/blob/master/assets/modules/objects/dropdown/dropdown.json) for a Dropdown Menu module.
 
 Synergy provides a JavaScript framework for selecting and manipulating modules, components and modifiers. Check out the [JavaScript Wiki Page](JavaScript) for more information.
