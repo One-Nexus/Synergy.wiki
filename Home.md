@@ -36,7 +36,7 @@
 |-- app.js
 ```
 
-> For a detailed analysis of this example, checkout the [Example Uncovered](#TODO) wiki page
+> For a detailed analysis of this example, checkout the [Example Uncovered](https://github.com/esr360/Synergy/wiki/Example-Uncovered) wiki page
 
 #### header.json
 
@@ -46,21 +46,21 @@ Synergy abstracts a new layer ontop of your UI module's styles and scripts to is
 {
     "header": {
         "name": "header",
-        "background": "",
+        "background": "#04E2C1",
         "height": "100px",
-        "text-color": "",
-        "link-color": "",
+        "text-color": "#EFFCFA",
+        "link-color": "#FFFFFF",
         "logo": {
-            "image-path": "",
+            "image-path": "../../images/header.png",
             "height": "50px",
             "width": "200px",
             "padding": "20px 0"
         },
         "dark": {
             "enabled": false,
-            "background": "",
-            "text-color": "",
-            "link-color": ""
+            "background": "#353535",
+            "text-color": "#F7F7F7",
+            "link-color": "#04E2C1"
         },
         "sticky": {
             "enabled": false,
@@ -119,7 +119,7 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
 }
 ```
 
-> For the compiled CSS result checkout the [Example Uncovered](#TODO) page
+> For the compiled CSS result checkout the [Example Uncovered](https://github.com/esr360/Synergy/wiki/Example-Uncovered) page
 
 #### header.js
 
@@ -208,7 +208,7 @@ Given the above, we would now be able to use any of the following markup example
 
 ### Version 3.8.0
 
-Released: * September 2017
+Released: 4 September 2017
 
 ###### Release Notes
 
