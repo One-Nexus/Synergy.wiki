@@ -116,7 +116,47 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
 }
 ```
 
-> For the compiled CSS result checkout the [Example Uncovered](https://github.com/esr360/Synergy/wiki/Example-Uncovered) page
+##### CSS Output
+
+Including the above `header()` mixin produces the following CSS:
+
+```css
+.header,
+[class*='header-'] {
+    color: #EFFCFA;
+    background: #04E2C1;
+    height: 100px;
+}
+.header a,
+[class*='header-'] a {
+    color: #FFFFFF;
+}
+.header_logo,
+[class*='header_logo-'] {
+    height: 50px;
+    width: 200px;
+    padding: 20px 0;
+    background-image: url('../../images/header.png');
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    height: 50px;
+    width: 200px;
+    padding: 20px 0;
+}
+[class*='header-'][class*='-fixed'] {
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+[class*='header-'][class*='-dark'] {
+    background: #353535;
+    color: #F7F7F7;
+}
+[class*='header-'][class*='-dark'] a {
+    color: #04E2C1;
+}
+```
 
 #### header.js
 
