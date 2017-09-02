@@ -1,4 +1,4 @@
-Synergy requires several utility mixins and functions for the main mixins to function. These are all documented on the [Synergy SassDocs](http://esr360.github.io/Synergy/docs/sass/). Whilst they are mostly intended to be used privately by Synergy, any project which imports Synergy will also have access to these utility mixins and functions anywhere in their project after Synergy is imported.
+Synergy requires several utility mixins and functions for the main mixins to function. These are all documented on the [Synergy SassDocs](http://esr360.github.io/Synergy/docs/sass/). Whilst many of these are intended to be used privately by Synergy, any project which imports Synergy will also have access to all of these utility mixins and functions anywhere in their project after Synergy is imported.
 
 * [Config](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config)
 * [CSS Properties](http://esr360.github.io/Synergy/docs/sass/#undefined-variable-css-properties)
@@ -11,4 +11,4 @@ Synergy requires several utility mixins and functions for the main mixins to fun
 * [Selector](http://esr360.github.io/Synergy/docs/sass/#undefined-function-selector)
 * [Setting](http://esr360.github.io/Synergy/docs/sass/#undefined-function-setting)
 * [This](http://esr360.github.io/Synergy/docs/sass/#undefined-function-this)
-* [Value Enabled(http://esr360.github.io/Synergy/docs/sass/#undefined-function-value-enabled)
+* [Value Enabled](http://esr360.github.io/Synergy/docs/sass/#undefined-function-value-enabled)
