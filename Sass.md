@@ -1,6 +1,6 @@
 Synergy requires Sass 3.4+. For 100% compatibility, it is essential to use Ruby Sass. Using Synergy with LibSass (and hence Node-Sass/Gulp-Sass) is unsupported.
 
-If you are using Gulp, you may considered switching to [gulp-ruby-sass](https://github.com/sindresorhus/gulp-ruby-sass). And likewise for Grunt, you can use [grunt-contrib-sass](https://github.com/gruntjs/grunt-contrib-sass).
+If you are using Gulp, you may consider switching to [gulp-ruby-sass](https://github.com/sindresorhus/gulp-ruby-sass). And likewise for Grunt, you can use [grunt-contrib-sass](https://github.com/gruntjs/grunt-contrib-sass).
 
 > Ensure you have also installed [sass-json-vars](sass-json-vars) if you intend on importing JSON files into your modules' Sass
 
