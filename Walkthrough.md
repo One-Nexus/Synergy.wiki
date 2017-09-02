@@ -283,11 +283,11 @@ With the resulting CSS being:
 
 Which actually makes sense when you look at it, we just needed a DRY way to convey it with Sass.
 
-*Problem 2:* _Your project's HTML follows the same naming convention as Synergy (module_component-modifier), but doesn't use Synergy. You decide that you want to strictly follow BEM, converting `module_component-modifier` into `module__component--modifier`. You have tens of UI components like the above `accordion` example which all need to be trawled through replacing `-` with `--` and `_` with `__`. This would probably never be worth the effort considering the regression testing involved. A large scale project which follows a specific naming convention will probably not be in a position to be able to change the convention._
+**Problem 2:** _Your project's HTML follows the same naming convention as Synergy (module_component-modifier), but doesn't use Synergy. You decide that you want to strictly follow BEM, converting `module_component-modifier` into `module__component--modifier`. You have tens of UI components like the above `accordion` example which all need to be trawled through replacing `-` with `--` and `_` with `__`. This would probably never be worth the effort considering the regression testing involved. A large scale project which follows a specific naming convention will probably not be in a position to be able to change the convention._
 
 As good as it is to follow a naming convention, it's no good if you ever decide to adopt a different convention once you reach a certain depth. This is why Synergy uses _mixins_ to handle all styles; by completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility without introducing any repetition. Essentially, no _strict_ naming conventions are ever enforced in the source code (though a modular philosophy is however enforced).
 
-*Problem 3:* _Your HTML has changed, and in your HTML instead of being called an `accordion`, it is now called `details`, based on the new [HTML5 tag](http://html5doctor.com/the-details-and-summary-elements/):
+**Problem 3:** _Your HTML has changed, and in your HTML instead of being called an `accordion`, it is now called `details`, based on the new [HTML5 tag](http://html5doctor.com/the-details-and-summary-elements/):
 
 ```html
 <div class="details">
