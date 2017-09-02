@@ -32,9 +32,9 @@ git submodule add https://github.com/esr360/Synergy.git vendor
 
 #### Download
 
-> [Download _synergy.scss](dist/_Synergy.scss)
+> [Download _synergy.scss](https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss)
 
-> [Download synergy.min.js](dist/synergy.min.js)
+> [Download synergy.min.js](https://github.com/esr360/Synergy/blob/master/dist/synergy.min.js)
 
 ---
 
