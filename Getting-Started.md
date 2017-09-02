@@ -31,5 +31,5 @@ If Synergy has been successfully installed, upon compilation you should should b
 #### Pages To Checkout Next
 
 * [Sass Mixins](Sass-Mixins)
-* [JavaScript](Installation)
+* [JavaScript](JavaScript)
 * [Creating a Theme](Creating-a-Theme)
