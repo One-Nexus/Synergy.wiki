@@ -3,7 +3,7 @@ When using Synergy, it helps if the files which use Synergy are architectured in
 The recommend structure of your UI elements' files is:
 
 ```
-|-- src
+|-- UI
 |   |-- modules
 |   |   |-- header
 |   |   |   |-- _header.scss
