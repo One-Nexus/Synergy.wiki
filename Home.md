@@ -40,7 +40,7 @@
 
 #### header.json
 
-Synergy abstracts a new layer on-top of your UI module's styles and scripts to isolate all configurable aspects in the form of a JSON file:
+Synergy abstracts a new layer on-top of your UI module's styles and scripts to isolate all potentially configurable aspects in the form of a JSON file:
 
 ```json
 {
@@ -233,7 +233,7 @@ Given the above, we would now be able to use any of the following markup example
 
 ### Version 3.8.0
 
-Released: 4 September 2017
+Released: @TODO September 2017
 
 ###### Release Notes
 
