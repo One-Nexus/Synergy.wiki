@@ -1,5 +1,8 @@
+Synergy allows you to configure your modules with customizable options. Configuration can be contained at a Sass/JavaScript level, with each module's `.scss` and `.js` files having their own configuration, or you can store a module's configuration in a JSON file, and have it be shared between the Sass and JavaScript.
 
-As outlined in the [overview](#overview) section, Synergy allows you to configure your modules with customizable options.
+### Separate Configuration
+
+#### Sass (_header.scss)
 
 ```scss
 @mixin header($custom: ()) {
@@ -10,21 +13,124 @@ As outlined in the [overview](#overview) section, Synergy allows you to configur
     ), $custom);
 
     @include module('header') {
+        display: block;
         background-color: this('bg-color');
         margin-top: this('top');
     }
-        
+
 }
+```
+
+```scss
+@include header((
+    'bg-color' : blue,
+    'top'      : 30px
+));
 ```
 
 ###### CSS Output
 
 ```css
 .header, [class*='header-'] {
-    background-color: black;
-    margin-top: 50px;
+    display: block;
+    background-color: blue;
+    margin-top: 30px;
 }
 ```
+
+#### JavaScript (header.js)
+
+```js
+function header(custom) {
+
+    const defaults = {
+        sticky: true
+        top: 50px
+    }
+
+    app.Synergy('header', (header, options) => {
+        ...
+    }, defaults, custom);
+
+}
+```
+
+**Tip:** Configuration can be infinitely nested, like so:
+
+```scss
+@mixin global($custom: ()) {
+
+    $global: config((
+        
+        // Options
+        'typography': (
+            'sizes': (
+                'size-1'      : 1em,
+                'size-2'      : 1.2em,
+                'size-3'      : 1.6em
+            ),
+            'colors': (
+                'primary'     : red,
+                'secondary'   : blue,
+                'validation'  : (
+                    'valid'   : #19d36d,
+                    'invalid' : #d32828
+                )
+            )
+        )
+        
+    ), $custom) !global;
+    
+    ...
+        
+}
+```
+
+### Shared Configuration
+
+#### header.json
+
+```json
+{
+    "header": {
+        "bg-color": "black",
+        "top": "50px"
+        "sticky": true
+    }
+}
+```
+#### Sass (_header.scss)
+
+```scss
+@import './modules/header/header.json';
+
+@mixin header($custom: ()) {
+
+    $header: config($header, $custom);
+
+    @include module('header') {
+        display: block;
+        background-color: this('bg-color');
+        margin-top: this('top');
+    }
+
+}
+```
+#### JavaScript (header.js)
+
+```js
+import defaults from './header.json';
+
+function header(custom) {
+
+    app.Synergy('header', (header, options) => {
+        ...
+    }, defaults, custom);
+
+}
+```
+
+### Configuration Types
 
 For all intents and purposes, there are 2 types of options; bools and non-bools. A bool option is one whose value determines whether or not some styles should be applied. A non-bool option is one whose value is used as a value for a CSS property. In the below example there is one of each.
 
@@ -60,46 +166,18 @@ For all intents and purposes, there are 2 types of options; bools and non-bools.
 }
 ```
 
-Your configuration can be infinitely nested, like so:
-
-```scss
-@mixin global($custom: ()) {
-
-    $global: config((
-        
-        // Options
-        'typography': (
-            'sizes': (
-                'size-1'      : 1em,
-                'size-2'      : 1.2em,
-                'size-3'      : 1.6em
-            ),
-            'colors': (
-                'primary'     : red,
-                'secondary'   : blue,
-                'validation'  : (
-                    'valid'   : #19d36d,
-                    'invalid' : #d32828
-                )
-            )
-        )
-        
-    ), $custom) !global;
-    
-    ...
-        
-}
-```
 
 #### Bool Options
 
+To conditionally apply styles when a certain option's value is `true`, checkout the [`option` mixin](Sass-Mixin-–-Option).
 
 #### Non-Bool Options
 
+To conditionally apply styles when a certain option's value is set to a specified value, checkout the [`value` mixin](Sass-Mixin-–-Value).
 
 #### Pass Custom CSS to Modules
 
-CSS can be passed straight to modules, components and modifers when including them, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
+CSS can be passed straight to modules, components and modifiers when including them, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
 
 ```scss
 @include buttons((
@@ -198,7 +276,7 @@ The above styles will only be output if the source `buttons()` mixin includes th
 
 ##### Pass CSS to a Modifier
 
-Pass CSS to a modifier by preprending the key of they property with the modifier glue (default is '-'):
+Pass CSS to a modifier by prepending the key of they property with the modifier glue (default is '-'):
 
 ```scss
 @include buttons((
