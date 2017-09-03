@@ -204,16 +204,43 @@ export function header(custom) {
 @import './modules/header/header';
 
 @include header();
+
+// Custom values can be passed to the header
+// mixin when including it 
+@include header ((
+    'background': #04E2C1,
+    'logo': (
+        'height': 30px,
+        'width': 170px
+    ),
+    'dark': (
+        'enabled': true
+    )
+));
 ```
 
 #### app.js
 
 ```js
-export { Synergy } from 'Synergy';
+import { Synergy } from 'Synergy';
+export { Synergy };
 
 import { header } from './modules/header/header';
 
 header();
+
+// Custom values can be passed to the header
+// function when calling it
+header ({
+    background: '#04E2C1',
+    logo: {
+        height: '30px',
+        width: '170px'
+    },
+    dark: {
+        enabled: true
+    }
+});
 ```
 
 #### HTML Usage
