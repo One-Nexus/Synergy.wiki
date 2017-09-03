@@ -45,7 +45,7 @@ function header(custom) {
 
     const defaults = {
         sticky: true
-        top: 50px
+        top: '50px'
     }
 
     app.Synergy('header', (header, options) => {
