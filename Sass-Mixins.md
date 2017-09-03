@@ -3,9 +3,9 @@ Synergy comes with several Sass mixins to help write CSS for your UI modules. Al
 * [Module](Sass-Mixin-–-Module)
 * [Component](Sass-Mixin-–-Component)
 * [Modifier](Sass-Mixin-–-Modifier)
-* [Option](Sass-Mixin-–-Modifier)
-* [Value](Sass-Mixin-–-Modifier)
-* [Extend](Sass-Mixin-–-Modifier)
+* [Option](Sass-Mixin-–-Option)
+* [Value](Sass-Mixin-–-Value)
+* [Extend](Sass-Mixin-–-Extend)
 * [Context](Sass-Mixin-–-Context)
 
 > Checkout the Sass [Utility Mixins & Functions](Sass-Utilities)
