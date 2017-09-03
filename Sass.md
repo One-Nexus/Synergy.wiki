@@ -9,9 +9,9 @@ If you are using Gulp, you may consider switching to [gulp-ruby-sass](https://gi
 * [Module](Sass-Mixin-–-Module)
 * [Component](Sass-Mixin-–-Component)
 * [Modifier](Sass-Mixin-–-Modifier)
-* [Option](Sass-Mixin-–-Modifier)
-* [Value](Sass-Mixin-–-Modifier)
-* [Extend](Sass-Mixin-–-Modifier)
+* [Option](Sass-Mixin-–-Option)
+* [Value](Sass-Mixin-–-Value)
+* [Extend](Sass-Mixin-–-Extend)
 * [Context](Sass-Mixin-–-Context)
 
 #### [Utility Mixins & Functions](Sass-Utilities)
