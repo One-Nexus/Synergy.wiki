@@ -94,7 +94,7 @@ function header(custom) {
 {
     "header": {
         "bg-color": "black",
-        "top": "50px"
+        "top": "50px",
         "sticky": true
     }
 }
