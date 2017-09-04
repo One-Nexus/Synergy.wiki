@@ -21,7 +21,7 @@ The first most basic form of a Synergy module is:
 ##### JavaScript
 
 ```javascript
-Synergy('foo', function() {
+Synergy('foo', function(foo) {
     ...
 });
 ```
