@@ -45,7 +45,7 @@ This returns a merged object of the objects retreived by the original `config` a
 
 ##### Paramater - `exports`
 
-This returns the available [exports](#methods) of the Synergy module (currently ['modifier'](#method---modifiermodifier-set) and ['component'](#method---componentcomponent-set)).
+This returns the available [exports](#methods) of the Synergy module (currently ['modifier'](#method---modifiermodifier-operator) and ['component'](#method---componentcomponent-operator)).
 
 ##### Examples
 
