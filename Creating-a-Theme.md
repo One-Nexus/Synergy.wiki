@@ -1,3 +1,4 @@
+> Checkout the [Creating a Module](Creating-a-Module) page before getting started
 
 All JavaScript for this example will be written in ES6 using imports and exports. The project will consist of 4 modules and 1 theme. The complete folder structure will be as follows:
 
