@@ -43,7 +43,7 @@ The purpose of the this example is to generate CSS styles and JS interactions fo
 > The below JavaScript example assumes you have a global `app` object
 
 ```javascript
-function foo(custom) {
+export function foo(custom) {
     app.foo = deepextend({
         ...
     }, custom);
@@ -71,7 +71,7 @@ Naturally, the two can be combined to create a module whose purpose is to genera
 ##### JavaScript
 
 ```javascript
-function foo(custom) {
+export function foo(custom) {
 
     app.foo = deepextend({
         ...
