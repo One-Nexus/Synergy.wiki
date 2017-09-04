@@ -52,6 +52,8 @@ function foo(custom) {
 
 Naturally, the two can be combined to create a module whose purpose is to generate styles for a UI element whilst also exposing its configuration globally:
 
+##### Sass
+
 ```scss
 @mixin foo($custom:()) {
 
@@ -65,6 +67,8 @@ Naturally, the two can be combined to create a module whose purpose is to genera
 
 }
 ```
+
+##### JavaScript
 
 ```javascript
 function foo(custom) {
