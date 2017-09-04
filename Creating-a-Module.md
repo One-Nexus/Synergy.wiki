@@ -18,7 +18,7 @@ The first most basic form of a Synergy module is:
 }
 ```
 
-##### JS
+##### JavaScript
 
 ```javascript
 Synergy('foo', function() {
@@ -26,7 +26,9 @@ Synergy('foo', function() {
 });
 ```
 
-The purpose of the this example is to generate CSS styles for a UI element. The purpose of the second example is to create a global variable to store configuration to be accessed by other modules - such as global project colors, breakpoints and typography.
+The purpose of the this example is to generate CSS styles for a UI element. The purpose of the second example is to globally expose configuration to other modules - such as global project colors, breakpoints and typography.
+
+##### Sass
 
 ```scss
 @mixin foo($custom:()) {
@@ -35,6 +37,8 @@ The purpose of the this example is to generate CSS styles for a UI element. The 
     ), $custom) !global;
 }
 ```
+
+##### JavaScript
 
 > The below JavaScript example assumes you have a global `app` object
 
