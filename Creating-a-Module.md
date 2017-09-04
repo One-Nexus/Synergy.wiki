@@ -26,7 +26,7 @@ Synergy('foo', function(foo) {
 });
 ```
 
-The purpose of the this example is to generate CSS styles for a UI element. The purpose of the second example is to globally expose configuration to other modules - such as global project colors, breakpoints and typography.
+The purpose of the this example is to generate CSS styles and JS interactions for a UI element. The purpose of the second example is to globally expose configuration to other modules - such as global project colors, breakpoints and typography.
 
 ##### Sass
 
