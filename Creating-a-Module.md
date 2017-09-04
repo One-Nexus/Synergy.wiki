@@ -77,7 +77,7 @@ export function foo(custom) {
         ...
     }, custom);
 
-    Synergy('foo', function() {
+    Synergy('foo', function(foo) {
         ...
     });
 
