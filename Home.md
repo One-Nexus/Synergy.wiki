@@ -24,6 +24,8 @@
 
 [View SassDoc Documentation](http://esr360.github.io/Synergy/docs/sass) | [View JSDoc Documentation](http://esr360.github.io/Synergy/docs/js)
 
+### Quick Look
+
 ```html
 <div class="header-fixed">
     <div class="header_logo">
