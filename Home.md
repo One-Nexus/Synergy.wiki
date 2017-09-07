@@ -284,7 +284,7 @@ Released: @TODO September 2017
 * adding selector() function
 * allow passing of customer parser to parse configuration
 * adding deepextend JS module
-* making component and modifier glue configuable
+* making component and modifier glue configurable
 
 ### Version 3.7.0
 
