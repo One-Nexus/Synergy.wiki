@@ -37,11 +37,11 @@
 ```scss
 @include module('header') {
 
-    @include component('logo') {
+    @include modifier('fixed') {
         ...
     }
 
-    @include modifier('fixed') {
+    @include component('logo') {
         ...
     }
 
@@ -50,8 +50,8 @@
 
 ```js
 Synergy('header', function(header) {
-    const logo = header.component('logo')[0]; // returns HTMLElement
     const fixed = header.modifier('fixed'); // returns Bool
+    const logo = header.component('logo')[0]; // returns HTMLElement
 
     ...
 });
