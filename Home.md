@@ -24,6 +24,37 @@
 
 [View SassDoc Documentation](http://esr360.github.io/Synergy/docs/sass) | [View JSDoc Documentation](http://esr360.github.io/Synergy/docs/js)
 
+```html
+<div class="header-fixed">
+    <div class="header_logo">
+        ...
+    </div>
+</div>
+```
+
+```scss
+@include module('header') {
+
+    @include component('logo') {
+        ...
+    }
+
+    @include modifier('fixed') {
+        ...
+    }
+
+}
+```
+
+```js
+Synergy('header', function(header) {
+    const logo = header.component('logo')[0]; // returns HTMLElement
+    const fixed = header.modifier('fixed'); // returns Bool
+
+    ...
+});
+```
+
 ### Module Example
 
 ```
@@ -40,7 +71,7 @@
 
 #### header.json
 
-Synergy abstracts a new layer on-top of your UI module's styles and scripts to isolate all potentially configurable aspects in the form of a JSON file:
+Synergy allows you to abstract a new layer on-top of your UI module's styles and scripts to isolate all potentially configurable aspects in the form of a JSON file:
 
 ```json
 {
