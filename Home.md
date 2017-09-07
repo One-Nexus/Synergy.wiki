@@ -8,7 +8,7 @@
 
 > A front-end framework for creating modular, configurable and scalable UI modules
 
-#### Useful Wiki Pages
+### Useful Wiki Pages
 
 * [What Is Synergy](https://github.com/esr360/Synergy/wiki/What-Is-Synergy)
 * [Why Use Synergy](https://github.com/esr360/Synergy/wiki/Why-Use-Synergy)
