@@ -56,8 +56,8 @@
 
 ```js
 Synergy('header', function(header) {
-    const fixed = header.modifier('fixed'); // returns Bool
-    const logo = header.component('logo')[0]; // returns HTMLElement
+    var fixed = header.modifier('fixed'); // returns Bool
+    var logo = header.component('logo')[0]; // returns HTMLElement
 
     ...
 });
