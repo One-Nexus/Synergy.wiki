@@ -293,3 +293,5 @@ Released: 30th July 2017
 ###### Release Notes
 
 * Splitting JS into smaller functions
+
+[View complete changelog](https://github.com/esr360/Synergy/wiki/Changelog)
