@@ -26,6 +26,8 @@
 
 ### Quick Look
 
+###### HTML
+
 ```html
 <div class="header-fixed">
     <div class="header_logo">
@@ -33,6 +35,8 @@
     </div>
 </div>
 ```
+
+###### Sass
 
 ```scss
 @include module('header') {
@@ -47,6 +51,8 @@
 
 }
 ```
+
+###### JavaScript
 
 ```js
 Synergy('header', function(header) {
