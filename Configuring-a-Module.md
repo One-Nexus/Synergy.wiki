@@ -338,3 +338,54 @@ You can target modules and components to an infinite depth:
     content: 'delta';
 }
 ```
+
+### Keyword Options
+
+Certain keywords unlock special behaviour for configuration. 
+
+#### Hover
+
+Apply CSS to the `hovered` state of a module/component by passing CSS keys and values to the `hover` option:
+
+```json
+{
+    "buttons": {
+        ...
+        "hover": {
+            "background": "blue"
+        }
+    }
+}
+```
+###### CSS Output
+
+```css
+.button:hover, [class*="button-"]:hover {
+    background: blue;
+}
+```
+
+#### Active
+
+Apply CSS to a module/component with an applied `active` modifier:
+
+```html
+<div class="button-active">Active Button</div>
+```
+
+```json
+{
+    "buttons": {
+        ...
+        "active": {
+            "background": "blue"
+        }
+    }
+}
+```
+###### CSS Output
+
+```css
+[class*="button-"][class*="-active"] {
+    background: blue;
+}
