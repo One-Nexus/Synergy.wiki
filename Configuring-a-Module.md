@@ -166,7 +166,6 @@ For all intents and purposes, there are 2 types of options; bools and non-bools.
 }
 ```
 
-
 #### Bool Options
 
 To conditionally apply styles when a certain option's value is `true`, checkout the [`option` mixin](Sass-Mixin-–-Option).
@@ -179,19 +178,19 @@ To conditionally apply styles when a certain option's value is set to a specifie
 
 CSS can be passed straight to modules, components and modifiers when including them, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
 
-```scss
-@include buttons((
-    ...
-    'letter-spacing' : -1px,
-    'text-transform' : uppercase
-));
+```json
+{
+    "buttons": {
+        "letter-spacing": "-1px",
+        "text-transform": "uppercase"
+    }
+}
 ```
 
 ###### CSS Output
 
 ```css
 .button, [class*="button-"] {
-    ...
     letter-spacing: -1px;
     text-transform: uppercase;
 }
@@ -201,22 +200,20 @@ CSS can be passed straight to modules, components and modifiers when including t
 
 There are two ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '_'):
 
-```scss
-@include buttons((
-    ...
-    '_wrapper': (
-        'overflow': hidden,
-        'margin-bottom': 10px
-    )
-));
+```json
+{
+    "buttons": {
+        "_wrapper": {
+            "overflow": "hidden",
+            "margin-bottom": "10px"
+        }
+    }
+}
 ```
 
 ###### CSS Output
 
 ```css
-.button, [class*="button-"] {
-    ...
-}
 .button_wrapper, [class*="button_wrapper-"] {
     overflow: hidden;
     margin-bottom: 10px;
@@ -225,14 +222,15 @@ There are two ways to pass CSS to a component using configuration. The first way
 
 The second way involves passing the same key (e.g. `_wrapper`) without the prepended glue:
 
-```scss
-@include buttons((
-    ...
-    'wrapper': (
-        'overflow': hidden,
-        'margin-bottom': 10px
-    )
-));
+```json
+{
+    "buttons": {
+        "wrapper": {
+            "overflow": "hidden",
+            "margin-bottom": "10px"
+        }
+    }
+}
 ```
 
 The above styles will only be output if the source `buttons()` mixin includes the `wrapper` component:
@@ -278,21 +276,19 @@ The above styles will only be output if the source `buttons()` mixin includes th
 
 Pass CSS to a modifier by prepending the key of they property with the modifier glue (default is '-'):
 
-```scss
-@include buttons((
-    ...
-    '-foo': (
-        'text-transform': uppercase
-    )
-));
+```json
+{
+    "buttons": {
+        "-foo": {
+            "text-transform": "uppercase"
+        }
+    }
+}
 ```
 
 ###### CSS Output
 
 ```css
-.button, [class*="button-"] {
-    ...
-}
 [class*='button-'][class*='-foo'] {
     text-transform: uppercase;
 }
@@ -300,22 +296,23 @@ Pass CSS to a modifier by prepending the key of they property with the modifier 
 
 You can target modules and components to an infinite depth:
 
-```scss
-@include buttons((
-    ...
-    '_foo': (
-        'content': 'alpha' ,
-        '-bar': (
-            'content': 'beta',
-            '-baz': (
-                'content': 'gamma',
-                '_fizz': (
-                    'content': 'delta'
-                )
-            )
-        )
-    )
-));
+```json
+{
+    "buttons": {
+        "_foo": {
+            "content": "alpha",
+            "-bar": {
+                "content": "beta",
+                "-baz": {
+                    "content": "gamma",
+                    "_fizz": {
+                        "content": "delta"
+                    }
+                }
+            }
+        }
+    }
+}
 ```
 
 ###### CSS Output
@@ -350,7 +347,6 @@ Apply CSS to the `hovered` state of a module/component by passing CSS keys and v
 ```json
 {
     "buttons": {
-        ...
         "hover": {
             "background": "blue"
         }
@@ -376,13 +372,13 @@ Apply CSS to a module/component with an applied `active` modifier:
 ```json
 {
     "buttons": {
-        ...
         "active": {
             "background": "blue"
         }
     }
 }
 ```
+
 ###### CSS Output
 
 ```css
