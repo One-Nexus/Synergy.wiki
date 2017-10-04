@@ -1,3 +1,27 @@
+### Version 3.8.0
+
+Released: 4th October 2017
+
+###### Release Notes
+
+* add sass warn message when this('option') doesn't exist
+* fixing issues of module-tree functon stripping hyphens from module name
+* improving how CSS styles are passed to modules
+* processes values in "active" and "hover" entries in config
+* refactoring Synergy.js
+* adding selector() function
+* allow passing of customer parser to parse configuration
+* adding deepextend JS module
+* making component and modifier glue configurable
+
+### Version 3.7.0
+
+Released: 30th July 2017
+
+###### Release Notes
+
+* Splitting JS into smaller functions
+
 ### Version 3.6.0
 
 Released: 11th June 2017
