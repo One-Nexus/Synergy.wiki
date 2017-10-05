@@ -41,6 +41,9 @@
 ```scss
 @include module('header') {
 
+    // Core header styles
+    ...
+
     @include modifier('fixed') {
         ...
     }
