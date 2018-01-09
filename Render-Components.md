@@ -1,0 +1,1 @@
+New in version 3.9: Render Synergy modules using React!
