@@ -29,7 +29,7 @@
 #### New in version 3.9: Render Synergy modules using React! [Learn More](https://github.com/esr360/Synergy/wiki/Render-Components)
 ***
 
-```js
+```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Module, Component } from 'Synergy';
