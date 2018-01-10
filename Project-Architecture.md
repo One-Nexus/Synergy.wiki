@@ -24,10 +24,10 @@ Or if using _themes_:
 |   |   |   |-- header.json
 |   |-- themes
 |   |   |-- Synergy
-|   |   |   |-- synergy.scss
-|   |   |   |-- synergy.js
-|   |   |   |-- synergy.json
-|   |-- _app.scss
+|   |   |   |-- _theme.scss
+|   |   |   |-- theme.js
+|   |   |   |-- theme.json
+|   |-- app.scss
 |   |-- app.js
 ```
 
