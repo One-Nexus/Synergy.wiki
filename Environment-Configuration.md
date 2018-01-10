@@ -31,7 +31,7 @@ Environment configuration is handled by default variables stored in `src/scss/_c
         <tr>
             <td><code>selector-type</code></td>
             <td>'flex'</td>
-            <td>The <a href="Sass-Mixin---Module#flex">default selector type</a> ('flex'|'chain'|'static')</td>
+            <td>The <a href="https://github.com/esr360/Synergy/wiki/Sass-Mixin-%E2%80%93-Module#flex">default selector type</a> ('flex'|'chain'|'static')</td>
         </tr>
         <tr>
             <td><code>extend-options</code></td>
