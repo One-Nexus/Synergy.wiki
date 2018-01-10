@@ -12,7 +12,7 @@ This page will breakdown the module example from the Overview section.
 
 #### header.json
 
-Synergy abstracts a new layer on-top of your UI module's styles and scripts to isolate all configurable aspects in the form of a JSON file:
+Synergy allows you to abstract a new layer on-top of your UI module's styles and scripts to isolate all potentially configurable aspects in the form of a JSON file:
 
 ```json
 {
@@ -23,7 +23,7 @@ Synergy abstracts a new layer on-top of your UI module's styles and scripts to i
         "text-color": "#EFFCFA",
         "link-color": "#FFFFFF",
         "logo": {
-            "image-path": "../../images/header.png",
+            "image-path": "../../images/logo.png",
             "height": "50px",
             "width": "200px",
             "padding": "20px 0"
@@ -49,8 +49,7 @@ Any items in the above configuration which correspond to a valid CSS property na
 Using the Synergy Sass mixins, the foundation for the module's CSS can be written, hard-coding only the core styles for the module - with a goal of being to be able to change anything about the header without ever touching this file again (touching only the above `header.json` file):
 
 ```scss
-// This path is relative to `app.scss`
-@import './modules/header/header.json';
+@import 'header.json';
 // importing the above file now exposes the $header variable
 // which is where the default header config is stored
 
@@ -58,8 +57,8 @@ Using the Synergy Sass mixins, the foundation for the module's CSS can be writte
 // is passed when the mixin is included
 @mixin header($custom: ()) {
 
-    // update the $header variable to store merged default and 
-    // custom configuration using the custom `config()` function
+    // update the $header variable to store merged default and custom 
+    // configuration using the `config()` function from Synergy
     $header: config($header, $custom);
 
     @include module {
@@ -159,7 +158,7 @@ Including the above `header()` mixin produces the following CSS:
 Modules, components and modifiers can easily be manipulated using the Synergy function and methods:
 
 ```js
-import { Synergy } from '../../app';
+import { Synergy } from 'Synergy';
 // 'config' is the default configuration
 import config from './header.json';
 
@@ -222,9 +221,6 @@ export function header(custom) {
 #### app.js
 
 ```js
-import { Synergy } from 'Synergy';
-export { Synergy };
-
 import { header } from './modules/header/header';
 
 header();
