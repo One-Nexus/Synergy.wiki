@@ -8,7 +8,7 @@ The below pseudocode represents the structure of a module:
 </module>
 ```
 ___
-**As of version 3.9, the above hypothetical pseudocode is now a reality thanks to React!** [Read More](Render-Components)
+**As of [version 3.9](Render-Components), the above hypothetical pseudocode is now a reality thanks to React!** 
 ___
 
 A module will typically resemble the following structure:
