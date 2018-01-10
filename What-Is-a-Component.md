@@ -43,3 +43,19 @@ Synergy('modal', modal => {
     const content = modal.component('content')[0];
 });
 ```
+
+##### React JSX
+
+Render the above HTML using React:
+
+```jsx
+const Modal = ({content, modifiers}) => (
+    <Module name='modal' modifiers={modifiers}>
+        <Component name='content'>{content}</Component>
+    </Module>
+);
+```
+
+```jsx
+ReactDOM.render(<Modal content={...} />, document.getElementById('app'));
+```
