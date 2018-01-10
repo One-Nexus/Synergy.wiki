@@ -1,6 +1,6 @@
 #### Requirements
 
-* [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
+* Ruby Sass or [Node.js](https://nodejs.org/en/)
 
 #### Via NPM
 
