@@ -15,7 +15,7 @@
 * [Creating a Theme](https://github.com/esr360/Synergy/wiki/Creating-a-Theme)
 * [Developing Synergy](https://github.com/esr360/Synergy/wiki/Developing-Synergy)
 
-#### Mixins
+#### Sass Mixins
 
 * [Module](Sass-Mixin-–-Module)
 * [Component](Sass-Mixin-–-Component)
