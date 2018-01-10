@@ -1,11 +1,9 @@
 ##### Requirements
 
-* Ruby Sass 3.4+
 * Nods.js 6+
 
 ##### Development Tools
 
-* Grunt
 * Babel
 * Mocha
 
@@ -24,38 +22,43 @@ git clone https://github.com/esr360/Synergy.git
 npm install
 ```
 
-#### Install Grunt
-
-```bash
-npm install -g grunt-cli
-```
-
-#### Install Sass JSON Vars
-
-```bash
-gem install sass-json-vars
-```
-
 ---
 
-You should now be able to use Grunt to run the various development tasks:
+You should now be able to use the provided NPM scripts to run the various development tasks:
 
 ```bash
+# Lint JS files
+npm run lint:js
+
+# Lint Scss files
+npm run lint:scss
+
 # Lint JS & Scss files
-grunt lint
+npm run lint
+
+# Run JS unit tests
+npm run test:js
+
+# Run Scss unit tests
+npm run test:css
 
 # Run JS & Scss unit tests
-grunt test
+npm test
+
+# Generate JS docs using JSDoc
+npm run docs:js
+
+# Generate Sass docs using SassDoc
+npm run docs:sass
+
+# Generate JSDoc and SassDoc pages
+npm run docs
 
 # Generate distribution file (Scss)
-grunt concat
+npm run sass
 
-# Generate SassDoc and JSDoc pages
-grunt docs
+# Generate distribution file (JS)
+npm run js
 
 # Run all of the above
-grunt compile
-
-# Run `compile` and set up a watch task for JS and Scss files
-grunt
-```
+npm run compile
