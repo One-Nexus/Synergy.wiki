@@ -1,3 +1,23 @@
+### Version 3.9.0
+
+Released: 10th January 2018
+
+###### Release Notes
+
+* Now compatible with Node-Sass/Libsass (hence no longer dependent on Ruby) 👯‍♂️
+* Ability to render components with React 😎
+* Replacing Grunt with Webpack 🙏
+* Replacing scss-lint with stylelint
+* General minor improvements
+
+### Version 3.8.1
+
+Released: 6th October 2017
+
+###### Release Notes
+
+* Fixing issue with `this()` function error warning
+
 ### Version 3.8.0
 
 Released: 4th October 2017
