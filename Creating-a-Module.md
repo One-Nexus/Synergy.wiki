@@ -30,13 +30,13 @@ Synergy('foo', function(foo) {
 
 ##### (optional) React component to render above HTML
 
-```js
+```jsx
 const Foo = ({content, modifiers}) => (
     <Module name='foo' modifiers={modifiers}>{content}</Module>
 );
 ```
 
-```js
+```jsx
 ReactDOM.render(<Foo content={...} />, document.getElementById('app'));
 ```
 
