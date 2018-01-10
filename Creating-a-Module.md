@@ -34,7 +34,9 @@ Synergy('foo', function(foo) {
 const Foo = ({content, modifiers}) => (
     <Module name='foo' modifiers={modifiers}>{content}</Module>
 );
+```
 
+```js
 ReactDOM.render(<Foo content={...} />, document.getElementById('app'));
 ```
 
