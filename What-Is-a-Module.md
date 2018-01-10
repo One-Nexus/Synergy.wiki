@@ -7,9 +7,8 @@ The below pseudocode represents the structure of a module:
     <component class="module_component-modifier">{content}</component>
 </module>
 ```
-
 ___
-As of version 3.9, the above hypothetical pseudocode is now a reality thanks to React! [Read More](Render-Components)
+**As of version 3.9, the above hypothetical pseudocode is now a reality thanks to React!** [Read More](Render-Components)
 ___
 
 A module will typically resemble the following structure:
@@ -19,11 +18,12 @@ A module will typically resemble the following structure:
 |   |-- modals
 |   |   |-- _modals.scss
 |   |   |-- modals.js
+|   |   |-- modals.jsx
 |   |   |-- modals.json
 |   |   |-- README.md
 ```
 
-> _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/master/assets/modules/elements/modals)
+> _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/bf8087abcc62096f26823f7454c08fed85fd635f/src/ui/modules/elements/modals)
 
 Working with modules:
 
@@ -53,4 +53,18 @@ Working with modules:
 Synergy('modal', modal => {
 
 });
+```
+
+##### React JSX
+
+Render the above HTML using React:
+
+```jsx
+const Modal = ({content, modifiers}) => (
+    <Module name='modal' modifiers={modifiers}>{content}</Module>
+);
+```
+
+```jsx
+ReactDOM.render(<Modal content={...} />, document.getElementById('app'));
 ```
