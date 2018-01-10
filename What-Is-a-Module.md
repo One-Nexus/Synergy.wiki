@@ -1,4 +1,4 @@
-A module is a UI element which can be comprised of a `.scss` file and optional `.js` and `.json` files, which can be imported into themes and configured by a `theme.json` file or a `theme.scss` file. They can have modifier variants as well as child components which can also have modifiers.
+A module is a UI element which can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` files, which can optionally be imported into themes and be configured by a `theme.json`. They can have modifier variants as well as child components which can also have modifiers.
 
 The below pseudocode represents the structure of a module:
 
@@ -7,6 +7,10 @@ The below pseudocode represents the structure of a module:
     <component class="module_component-modifier">{content}</component>
 </module>
 ```
+
+---
+__As of version 3.9, the above hypothetical pseudocode is now a reality thanks to React!__ [Read More](Render-Components)
+---
 
 A module will typically resemble the following structure:
 
