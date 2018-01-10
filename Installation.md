@@ -88,6 +88,8 @@ node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist
 
 ##### Ruby Sass
 
+> gem install sass-json-vars
+
 ###### CLI
 
 ```
