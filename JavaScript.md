@@ -4,7 +4,7 @@ The `Synergy()` function accepts an input which will match one or more elements 
 
 The `Synergy()` function accepts 4 parameters:
 
-* `els` {String|NodeList|HTMLElement} - The element(s) to call the function on
+* `els` {String|NodeList|HTMLElement} - The element(s) on which to call `callback`
 * `callback` {function} - The function to call on each element in `els`
 * `config` {Object} - Default confiuration to use for the function
 * `custom` {Object} - Custom configuration to use when calling the function
