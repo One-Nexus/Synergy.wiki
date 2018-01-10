@@ -100,8 +100,6 @@ sass /PATH/TO/app.scss -r sass-json-vars
 
 ###### Grunt
 
-> Synergy requires Ruby Sass, so if using Grunt you should use the [grunt-contrib-sass](https://github.com/gruntjs/grunt-contrib-sass) compiler
-
 ```js
 sass: {
     dist: {
@@ -114,8 +112,6 @@ sass: {
 ```
 
 ###### Gulp
-
-> Synergy requires Ruby Sass, so if using Gulp you should use the [Gulp Ruby Sass](https://github.com/sindresorhus/gulp-ruby-sass) compiler
 
 ```js
 gulp.task('sass', function () {
