@@ -2,7 +2,7 @@
 
 * Ruby or [Node.js](https://nodejs.org/en/)
 
-#### Via NPM
+#### Install Via NPM
 
 > NPM modules are case sensitive; be sure to capitalise the `S` in `Synergy`
 
@@ -10,19 +10,19 @@
 npm install Synergy --save
 ```
 
-#### Via Bower
+#### Install Via Bower
 
 ```
 bower install Synergy --save
 ```
 
-#### Via Git Clone
+#### Install Via Git Clone
 
 ```
 git clone https://github.com/esr360/Synergy.git
 ```
 
-#### As Git Submodule
+#### Install As Git Submodule
 
 ```
 git submodule add https://github.com/esr360/Synergy.git vendor
