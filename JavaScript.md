@@ -135,3 +135,15 @@ Synergy(el_2).component(); // returns ['fizz']
 Synergy(el_1).component('baz', 'set'); // sets new component of 'baz'
 Synergy(el_1).component('fizz', 'unset'); // unsets 'fizz' component
 ```
+
+A useful tip is to add `component` and `modifier` functions to the `Element` prototype:
+
+```js
+Element.prototype.component = function(component, operator) {
+    return Synergy(this).component(component, operator, this);
+};
+
+Element.prototype.modifier = function(modifier, operator) {
+    return Synergy(this).modifier(modifier, operator, this);
+};
+```
