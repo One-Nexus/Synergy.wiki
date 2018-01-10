@@ -67,6 +67,8 @@ If you intended to use JSON configuration for your Synergy modules, you will als
 
 ##### Node-Sass
 
+> npm install --save-dev node-sass-json-importer
+
 ###### CLI
 
 ```
