@@ -1,12 +1,10 @@
 #### Requirements
 
-* [Ruby Sass 3.4+](http://sass-lang.com/install)
 * [Node.js](https://nodejs.org/en/)<sup>[1]</sup>
-* [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars)<sup>[1]</sup> - `gem install sass-json-vars`
-
-<sup><sup>[1]</sup> Only required if using JSON configuration</sup>
 
 #### Via NPM
+
+> NPM modules are case sensitive; be sure to capitalise the `S` in `Synergy`
 
 ```
 npm install Synergy --save
@@ -46,31 +44,57 @@ Once installed, Synergy needs to be imported into your project:
 @import 'PATH/TO/Synergy/dist/synergy';
 ```
 
-#### JavaScript
+#### JavaScript (skip if you are loading `synergy.min.js` manually)
 
 ```js
-import Synergy from 'Synergy';
+import { Synergy } from 'Synergy';
+// Or if you want to render components with React:
+import { Synergy, Module, Component } from 'Synergy';
 ```
 
 Or:
 
 ```js
-var Synergy = require('Synergy');
+const Synergy = require('Synergy').Synergy;
+//And if you want to render components with React:
+const Module = require('Synergy').Module;
+const Component = require('Synergy').Component;
 ```
-
-> You will need a module bundler like [Webpack](https://babeljs.io/) in order to require/import modules
 
 ---
 
-If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) as the importer:
+If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass/Libsass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
 
-##### CLI
+##### Node-Sass
+
+###### CLI
+
+```
+node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist/node-sass-json-importer.js
+```
+
+###### Webpack
+
+```
+{
+    test: /\.scss$/,
+    use: [
+        {loader: 'sass-loader', options: {
+            importer: require('node-sass-json-importer'),
+        }}
+    ]
+}
+```
+
+##### Ruby Sass
+
+###### CLI
 
 ```
 sass /PATH/TO/app.scss -r sass-json-vars
 ```
 
-##### Grunt
+###### Grunt
 
 > Synergy requires Ruby Sass, so if using Grunt you should use the [grunt-contrib-sass](https://github.com/gruntjs/grunt-contrib-sass) compiler
 
@@ -85,7 +109,7 @@ sass: {
 }
 ```
 
-##### Gulp
+###### Gulp
 
 > Synergy requires Ruby Sass, so if using Gulp you should use the [Gulp Ruby Sass](https://github.com/sindresorhus/gulp-ruby-sass) compiler
 
