@@ -101,8 +101,10 @@ function header(custom) {
 ```
 #### Sass (_header.scss)
 
+> Ensure you have [node-sass-json-importer](https://github.com/esr360/Synergy/wiki/Installation#node-sass) setup
+
 ```scss
-@import './modules/header/header.json';
+@import 'header.json';
 
 @mixin header($custom: ()) {
 
