@@ -39,8 +39,7 @@ Working with components:
 
 ```js
 Synergy('modal', modal => {
-    // get this modal's content component
-    const content = modal.component('content')[0];
+    const content = modal.component('content')[0]; // returns HTMLElement
 });
 ```
 
