@@ -28,3 +28,18 @@ ReactDOM.render(
     <Accordion panels={panels} modifiers={['foo', 'bar']} />, document.getElementById('react')
 );
 ```
+
+##### Output:
+
+```html
+<div class="accordion-foo-bar">
+    <div class="accordion_panel">
+        <div class="accordion_title">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
