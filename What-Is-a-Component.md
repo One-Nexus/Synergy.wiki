@@ -48,13 +48,15 @@ Synergy('modal', modal => {
 Render the above HTML using React:
 
 ```jsx
-const Modal = ({content, modifiers}) => (
+const Modal = ({title, content, modifiers}) => (
     <Module name='modal' modifiers={modifiers}>
+        <Component name='title'>{title}</Component>
         <Component name='content'>{content}</Component>
+        <Component name='close'>Close Modal</Component>
     </Module>
 );
 ```
 
 ```jsx
-ReactDOM.render(<Modal content={...} />, document.getElementById('app'));
+ReactDOM.render(<Modal title='Modal Title' content='Modal Content' />, document.getElementById('app'));
 ```
