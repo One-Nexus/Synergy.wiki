@@ -1,4 +1,4 @@
-_Synergy allows you to create, style and interact with modular and configurable UI components
+_Synergy allows you to create, style and interact with modular and configurable UI components_
 
 Synergy is a framework for creating modular and configurable user-interfaces. It is built using Sass and JavaScript, with each respective technology being independently written, meaning should you wish to just use either the Sass or JavaScript aspects of Synergy, you can.
 
