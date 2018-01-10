@@ -63,7 +63,7 @@ const Component = require('Synergy').Component;
 
 ---
 
-If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass/Libsass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
+If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
 
 ##### Node-Sass
 
