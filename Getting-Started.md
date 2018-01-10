@@ -6,7 +6,7 @@
 * [What Is Synergy](What-Is-Synergy)
 * [Sass Walkthrough](Sass-Walkthrough)
 
-After installed and importing/including Synergy into your project, you may wish to tweak some of the Synergy [environment configurations](Environment-Configuration) to suit your project.
+After installing and importing/including Synergy into your project, you may wish to tweak some of the Synergy [environment configurations](Environment-Configuration) to suit your project.
 
 The next thing to do is to ensure that the Synergy installation has been successful. To do that, we can write a quick test module and see if it compiles, and check the output. Add the following somewhere in your project's Sass (after importing Synergy):
 
