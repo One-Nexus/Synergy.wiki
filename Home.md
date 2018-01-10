@@ -53,7 +53,8 @@ const panels = [
 
 // Render Accordion
 ReactDOM.render(
-    <Accordion panels={panels} modifiers={['foo', 'bar']} />, document.getElementById('react')
+    <Accordion panels={panels} modifiers={['foo', 'bar']} />, 
+    document.getElementById('react')
 );
 ```
 
@@ -74,7 +75,7 @@ ReactDOM.render(
 
 ### Quick Look
 
-Synergy uses a naming convention similar to BEM: __Module_Component-Modifier__, but unlike BEM, no keywords ever need to be repeated in selectors ([Read More](#TODO)).
+Synergy uses a naming convention similar to BEM: __Module_Component-Modifier__, but unlike BEM, no keywords ever need to be repeated in selectors ([Read More](Sass-Walkthrough)).
 
 ###### HTML
 
