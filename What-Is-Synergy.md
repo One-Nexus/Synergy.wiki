@@ -1,4 +1,4 @@
-> A library of Sass mixins and a JavaScript module (+ 2 optional React Components)
+> A library of Sass mixins and a JavaScript module (+ 2 optional React components)
 
 Synergy is a framework for creating modular and configurable user-interfaces. It is built using Sass and JavaScript, with each respective technology being independently written, meaning should you wish to just use either the Sass or JavaScript aspects of Synergy, you can.
 
