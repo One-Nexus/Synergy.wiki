@@ -1,4 +1,4 @@
-A module is a UI element which can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` (or any template engine) files, which can optionally be imported into themes and be configured by a `theme.json`. They can have modifier variants as well as child components which can also have modifiers.
+A module is a UI element which can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` (or any other template engine such as handlebars .hbs) files, which can optionally be imported into themes and be configured by a `theme.json`. They can have modifier variants as well as child components which can also have modifiers.
 
 The below pseudocode represents the structure of a module:
 
