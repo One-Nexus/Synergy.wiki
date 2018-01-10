@@ -1,4 +1,4 @@
-Synergy requires Sass 3.4+. For ~~100% compatibility, it is essential to use Ruby Sass. Using Synergy with LibSass (and hence Node-Sass/Gulp-Sass) is unsupported~~ As of Version 3.9 Synergy fully supports Node-Sass/Libsass 🎉 🎉 🎉
+Synergy requires Sass 3.4+. ~~For 100% compatibility, it is essential to use Ruby Sass. Using Synergy with LibSass (and hence Node-Sass/Gulp-Sass) is unsupported~~ As of Version 3.9 Synergy fully supports Node-Sass/Libsass 🎉 🎉 🎉
 
 #### [Main Mixins](Sass-Mixins)
 
