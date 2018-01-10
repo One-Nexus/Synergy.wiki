@@ -28,8 +28,32 @@ If Synergy has been successfully installed, upon compilation you should should b
 }
 ```
 
+Next, in your HTML write the following:
+
+```
+<div class="testModule">
+    <div class="testModule_fizz-buzz">HoneyDew</div>
+</div>
+```
+
+Now add the following in your JS:
+
+```
+Synergy('testModule', testModule => {
+    testModule.component('fizz')[0].modifier('buzz', 'unset');
+});
+```
+
+On page load you should see the `buzz` modifier be removed, leaving you with:
+
+```
+<div class="testModule">
+    <div class="testModule_fizz">HoneyDew</div>
+</div>
+```
+
 #### Pages To Checkout Next
 
 * [Sass Mixins](Sass-Mixins)
 * [JavaScript](JavaScript)
-* [Creating a Theme](Creating-a-Theme)
+* [Creating a Module](Creating-a-Module)
