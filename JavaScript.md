@@ -1,18 +1,5 @@
 The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched HTML element.
 
-Synergy will attempt to determine a module name from the input. Given the following inputs, see the determined module name to understand how it works:
-
-<table>
-    <thead>
-        <th>Input</th>
-        <th>Determined Module Name</th>
-    </thead>
-    <tr>
-        <td>'foo'</td>
-        <td>'foo'</td>
-    </tr>
-</table>
-
 ### Parameters
 
 The `Synergy()` function accepts 4 parameters:
