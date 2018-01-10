@@ -18,14 +18,14 @@ All JavaScript for this example will be written in ES6 using imports and exports
 |   |   |-- _typography.scss
 |-- themes
 |   |-- Buzz
-|   |   |-- buzz.scss
-|   |   |-- buzz.js
-|   |   |-- buzz.json
+|   |   |-- theme.scss
+|   |   |-- theme.js
+|   |   |-- theme.json
 |-- _app.scss
 |-- app.js
 ```
 
-The goal is to be able to configure all modules via `themes/Buzz/buzz.json`. From the above structure it can be seen that not all modules have a `.json` file, which is where a module's default configuration is stored. This is only required if access to the configuration is required in both the app's JavaScript and Sass realms. Otherwise, the default configuration can be contained within the module's `.scss` file.
+The goal is to be able to configure all modules via `themes/Buzz/theme.json`. From the above structure it can be seen that not all modules have a `.json` file, which is where a module's default configuration is stored. This is only required if access to the configuration is required in both the app's JavaScript and Sass realms. Otherwise, the default configuration can be contained within the module's `.scss` file.
 
 #### Inside _app.scss
 
@@ -45,21 +45,21 @@ Firstly, Synergy is imported, followed by each module.
 #### Inside app.js
 
 ```js
-import Synergy from 'Synergy';
+import { Synergy } from 'Synergy';
 
-import { grid   } from './modules/grid/grid';
+import { grid } from './modules/grid/grid';
 import { header } from './modules/header/header';
 
 export { Synergy, grid, header }
 ```
 
-#### Inside themes/Buzz/buzz.scss
+#### Inside themes/Buzz/theme.scss
 
-The first thing to do is import the app. Then the theme's config is imported (which, thanks to Sass Json Vars, will be accessible via the `$app` variable) and each module is included to output the CSS based off the config from `buzz.json`.
+The first thing to do is import the app (you can also easily reverse how this works, and import the themes inside `app.scss`). Then the theme's config is imported (which, thanks to node-sass-json-importer, will be accessible via the `$app` variable) and each module is included to output the CSS based off the config from `theme.json`.
 
 ```scss
 @import '../../app';
-@import './buzz.json';
+@import 'theme.json';
 
 @include typography(map-get($app, 'typography'));
 
@@ -70,20 +70,20 @@ The first thing to do is import the app. Then the theme's config is imported (wh
 @include header(map-get($app, 'header'));
 ```
 
-#### Inside themes/Buzz/buzz.js
+#### Inside themes/Buzz/theme.js
 
-The theme's config is imported as well as the `app.js` exports. Each module's main function is called, passing the values from `buzz.json` as parameters.
+The theme's config is imported as well as the `app.js` exports. Each module's main function is called, passing the values from `theme.json` as parameters.
 
 ```js
 import * as app from '../../app';
-import config from './buzz.json';
+import config from './theme.json';
 
 app.grid('grid', config.app.grid);
 
 app.header('header', config.app.header);
 ```
 
-#### Inside themes/Buzz/buzz.json
+#### Inside themes/Buzz/theme.json
 
 Each module must live under the parent `app` object. This is where custom config will be passed to each module later on (when this file is imported into a Sass file, the values will be accessible from the `$app` variable).
 
@@ -224,7 +224,7 @@ Because we don't need to access these values in the JavaScript, the default conf
 Perhaps in a real project this file may serve more purpose, but for this example it's only use is to globally expose the breakpoint values to other modules.
 
 ```scss
-@import '../../modules/grid/grid.json'; // path is relative to `themes/Buzz/`
+@import 'grid.json';
 // Default config is now accessible via the $grid variable
 
 @mixin grid($custom: ()) {
@@ -246,7 +246,7 @@ This now means other modules can access the theme's breakpoint values via the `b
 
 #### Inside grid.js
 
-And likewise for the corresponding JavaScript file, there is little more going on than merging the default config with custom values and exposng the new breakpoint values to be used by other modules.
+And likewise for the corresponding JavaScript file, there is little going on other than merging the default config with custom values and exposing the new breakpoint values to be used by other modules.
 
 ```js
 import * as app from '../../app';
@@ -305,7 +305,7 @@ This is where the default configuration for the header module will be stored.
 #### Inside _header.scss
 
 ```scss
-@import '../../modules/header/header.json'; // path is relative to `themes/Buzz/`
+@import 'header.json';
 // Default config is now accessible via the $header variable
 
 @mixin header($custom: ()) {
@@ -377,9 +377,9 @@ export function header(els, custom) {
 };
 ```
 
-### Returning to buzz.json
+### Returning to theme.json
 
-With all the files setup, `buzz.scss` and `buzz.js` can be sent to their respective compilers/transpilers to be (pre)processed. Each module will have their default values. In order to pass custom configuration to the theme, the values are passed to `buzz.json`:
+With all the files setup, `theme.scss` and `theme.js` can be sent to their respective compilers/transpilers to be (pre)processed. Each module will have their default values. In order to pass custom configuration to the theme, the values are passed to `theme.json`:
 
 ```json
 {
@@ -415,7 +415,7 @@ The values are merged recursively, meaning you only have to re-define the values
 
 ### CSS Output
 
-Passing buzz.scss through our Sass compiler yields the following CSS:
+Passing theme.scss through our Sass compiler yields the following CSS:
 
 ```css
 .button, [class*="button-"] {
