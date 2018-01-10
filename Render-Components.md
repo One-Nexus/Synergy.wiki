@@ -1,5 +1,6 @@
 New in version 3.9: Render Synergy modules using React!
 
+You can import `Module` and `Component` from `Synergy` to use for rendering modules. They can be used just like any other React component, allowing you to pass Synergy modifiers with the `modifiers` prop.
 
 ```jsx
 import React from 'react';
