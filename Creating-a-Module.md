@@ -40,7 +40,7 @@ const Foo = ({content, modifiers}) => (
 ReactDOM.render(<Foo content={...} />, document.getElementById('app'));
 ```
 
-The purpose of the this example is to generate CSS styles and JS interactions for a UI element. The purpose of the next example is to globally expose configuration to other modules - such as global project colors, breakpoints and typography (_utility_ modules).
+The purpose of the this example is to generate CSS styles and JS interactions for a UI element. The purpose of the next example is to globally expose properties to other modules - useful for things such as global project colors, breakpoints and typography (_utility_ modules).
 
 ##### Sass
 
