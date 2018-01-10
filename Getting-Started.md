@@ -30,7 +30,7 @@ If Synergy has been successfully installed, upon compilation you should should b
 
 Next, in your HTML write the following:
 
-```
+```html
 <div class="testModule">
     <div class="testModule_fizz-buzz">HoneyDew</div>
 </div>
@@ -38,7 +38,7 @@ Next, in your HTML write the following:
 
 Now add the following in your JS:
 
-```
+```js
 Synergy('testModule', testModule => {
     testModule.component('fizz')[0].modifier('buzz', 'unset');
 });
@@ -46,7 +46,7 @@ Synergy('testModule', testModule => {
 
 On page load you should see the `buzz` modifier be removed, leaving you with:
 
-```
+```html
 <div class="testModule">
     <div class="testModule_fizz">HoneyDew</div>
 </div>
