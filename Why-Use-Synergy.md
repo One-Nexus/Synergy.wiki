@@ -136,7 +136,8 @@ const panels = [
 
 // Render Accordion
 ReactDOM.render(
-    <Accordion panels={panels} modifiers={['foo', 'bar']} />, document.getElementById('react')
+    <Accordion panels={panels} modifiers={['foo', 'bar']} />, 
+document.getElementById('react')
 );
 ```
 
