@@ -1,4 +1,4 @@
-The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched HTML element.
+The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched element.
 
 ### Parameters
 
