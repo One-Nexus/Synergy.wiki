@@ -159,7 +159,7 @@ With Synergy, `_accordion.scss` would look something like:
 ```scss
 @import 'accordion.json';
 
-@mixin accordion($custom: custom('accordion')) {
+@mixin accordion($custom: ()) {
 
     $accordion: config($accordion, $custom);
 
