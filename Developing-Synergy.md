@@ -57,7 +57,7 @@ npm run docs
 # Generate distribution file (Scss)
 npm run sass
 
-# Generate distribution file (JS)
+# Generate distribution files (JS)
 npm run js
 
 # Run all of the above
