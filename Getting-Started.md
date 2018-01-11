@@ -20,21 +20,7 @@ Element.prototype.modifier = function(modifier, operator) {
 };
 ```
 
-This lets you do things like:
-
-```js
-Synergy('testModule', testModule => {
-    testModule.component('fizz')[0].modifier('buzz', 'set');
-});
-```
-
-Instead of having to do:
-
-```js
-Synergy('testModule', testModule => {
-    Synergy(testModule.component('fizz')[0]).modifier('buzz', 'set');
-});
-```
+This allows you to use the Synergy `component` and `modifier` methods on any HTMLElement in the DOM.
 
 The next thing to do is to ensure that the Synergy installation has been successful. To do that, we can write a quick test module and see if it compiles, and check the output. Add the following somewhere in your project's Sass (after importing Synergy):
 
