@@ -32,7 +32,7 @@ git submodule add https://github.com/esr360/Synergy.git vendor
 
 > [Download _synergy.scss](https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss)
 
-> [Download synergy.min.js](https://github.com/esr360/Synergy/blob/master/dist/synergy.min.js)
+> [Download synergy.web.min.js](https://github.com/esr360/Synergy/blob/master/dist/synergy.web.min.js)
 
 ---
 
@@ -44,7 +44,7 @@ Once installed, Synergy needs to be imported into your project:
 @import 'PATH/TO/Synergy/dist/synergy';
 ```
 
-#### JavaScript (skip if you are loading `synergy.min.js` manually)
+#### JavaScript (skip if you are loading `synergy.web.min.js` manually)
 
 ```js
 import { Synergy } from 'Synergy';
