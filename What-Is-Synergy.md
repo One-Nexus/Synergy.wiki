@@ -140,7 +140,7 @@ But now we are introducing repetition. This is the first problem Synergy attempt
 </div>
 ```
 
-Other benefits to relying purely on mixins include the ability to customise the modifier and component glue, as well as prepending namespaces to modules. So again, the following markup could be used with just a little tweaking of some configuration without having to modify `_accordion.scss` or `accordion.js`:
+Other benefits of relying purely on mixins include the ability to customise the modifier and component glue, as well as prepending namespaces to modules. So again, the following markup could be used with just a little tweaking of some configuration without having to modify `_accordion.scss` or `accordion.js`:
 
 ```html
 <div class="NAMESPACE-accordion">
