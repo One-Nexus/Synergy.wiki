@@ -112,7 +112,7 @@ if (window.matchMedia(`(min-width: ${breakpoint_tablet})`).matches) {
 
 ### 4. Render Components Using React
 
-```js
+```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Module, Component } from 'Synergy';
