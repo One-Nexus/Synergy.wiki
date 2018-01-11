@@ -20,7 +20,7 @@ Element.prototype.modifier = function(modifier, operator) {
 };
 ```
 
-This allows you to use the Synergy `component` and `modifier` methods on any HTMLElement in the DOM.
+This allows you to use the Synergy `component` and `modifier` methods directly on any HTMLElement.
 
 The next thing to do is to ensure that the Synergy installation has been successful. To do that, we can write a quick test module and see if it compiles, and check the output. Add the following somewhere in your project's Sass (after importing Synergy):
 
