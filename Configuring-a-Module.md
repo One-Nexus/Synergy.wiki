@@ -1,5 +1,5 @@
 ```js
-{Module|Component|Modifier}: {
+{Module | Component | Modifier}: {
     {CSS Property}: "",
     {Component}: {},
     {Modifier}: {},
