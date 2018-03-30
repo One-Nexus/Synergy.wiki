@@ -1,8 +1,8 @@
 ```js
 { Module | Component | Modifier }: {
-    { Component     }: {...},
-    { Modifier      }: {...},
-    { CSS Property  }: "...",
+    { Component }    : {...},
+    { Modifier }     : {...},
+    { CSS Property } : "...",
     { Event Handler }: "..."
 }
 ```
