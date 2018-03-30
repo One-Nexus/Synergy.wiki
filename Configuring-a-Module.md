@@ -1,3 +1,12 @@
+```js
+{Module|Component|Modifier}: {
+    {CSS Property}: "",
+    {Component}: {},
+    {Modifier}: {},
+    {Event Handler}: ""
+}
+```
+
 Synergy allows you to configure your modules with customizable options. Configuration can be contained at a Sass/JavaScript level, with each module's `.scss` and `.js` files having their own configuration, or you can store a module's configuration in a JSON file, and have it be shared between the Sass and JavaScript.
 
 ### Separate Configuration
