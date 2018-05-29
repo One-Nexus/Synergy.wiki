@@ -1,3 +1,19 @@
+### Version 3.9.2
+
+Released: 13th January 2018
+
+###### Release Notes
+
+* Fixing bug where only first modifier in module.jsx was parsed
+
+### Version 3.9.1
+
+Released: 11th January 2018
+
+###### Release Notes
+
+* Exporting transpiled module instead of ES6
+
 ### Version 3.9.0
 
 Released: 10th January 2018
