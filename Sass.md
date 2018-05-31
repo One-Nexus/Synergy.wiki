@@ -6,6 +6,7 @@
 
 ## Overview
 
+* Synergy is used for creating modular, configurable and scalable Sass components
 * Synergy works with both Ruby and Node Sass
 * Synergy requires Sass 3.4+
 * To import configuration as JSON, Synergy requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer)
@@ -31,7 +32,7 @@ Synergy makes use of default Sass variables which can be overwritten by re-defin
 <table>
     <thead>
         <tr>
-            <th>Property</th>
+            <th>Variable</th>
             <th>Default Value</th>
             <th>Description</th>
         </tr>
@@ -70,7 +71,158 @@ Synergy makes use of default Sass variables which can be overwritten by re-defin
     </tbody>
 </table>
 
-#### [Main Mixins](Sass-Mixins)
+```scss
+$module-namespace: 'synergy__'
+$modifier-glue: '--';
+$component-glue: '__';
+
+// `header_wrapper-large` now becomes `synergy__header__wrapper--large`
+
+@import 'PATH/TO/Synergy';
+```
+
+## Creating a Module
+
+With Synergy imported, it's now possible to create a module:
+
+```scss
+@include module('button') {
+    display: inline-block;
+    padding: 6px 10px;
+    background: blue;
+}
+```
+
+###### Output
+
+```css
+.button, [class*="button-"] {
+    display: inline-block;
+    padding: 6px 10px;
+    background: blue;
+}
+```
+
+### Make reusable and configurable
+
+To make this module reusable and configurable, it needs to be supplied to a mixin:
+
+```scss
+@mixin button($options: ()) {
+    @include module('button') {
+        display: inline-block;
+        padding: map-get($options, 'padding');
+        background: map-get($options, 'background');
+    }
+}
+```
+
+###### Usage
+
+```scss
+@include button((
+    'padding': 6px 10px;
+    'background': blue;
+));
+```
+
+### Adding Default Options
+
+```scss
+@mixin button($custom: ()) {
+    $options: map-merge-deep((
+        'padding': 6px 10px;
+        'background': blue;
+    ), $custom);
+
+    @include module('button') {
+        display: inline-block;
+        padding: map-get($options, 'padding');
+        background: map-get($options, 'background');
+    }
+}
+```
+
+###### Usage
+
+```scss
+@include button();
+
+// with custom options
+@include button((
+    'padding': 0.6em 1em;
+    'background': #2E3882;
+));
+```
+
+### Making Use of Synergy
+
+To ensure all Synergy features are available to your module, you should make use of the [`config`](#TODO) function for handling your module's default and custom configuration, and the [`this`](#TODO) function for retrieving module values from the configuration.
+
+```scss
+@mixin button($custom: ()) {
+    $button: config((
+        'padding': 6px 10px;
+        'background': blue;
+    ), $custom);
+
+    @include module('button') {
+        display: inline-block;
+        padding: this('padding');
+        background: this('background');
+    }
+}
+```
+
+### Isolating Configurable Styles
+
+One of the benefits of Synergy is the ability to isolate configurable styles from your module's source code. The idea is that if a CSS property exists only for cosmetic effect, then it does not need to be hard coded in the module (we have already handled keeping hard-coded _values_ out of the module, but we also want to keep hard coded cosmetic properties out of the module as well).
+
+```scss
+@mixin button($custom: ()) {
+    $button: config((
+        'padding': 6px 10px;
+        'background': blue;
+    ), $custom);
+
+    @include module('button') {
+        display: inline-block;
+    }
+}
+```
+
+The `module` mixin is smart enough to know which properties in the configuration are CSS properties, and will treat them as such - meaning you can keep your structural and layout CSS properties separate from your cosmetic CSS properties.
+
+### Moving configuration to JSON
+
+This is completely optional, but it allows your configuration to be shared between your module's Sass and JS. Using [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) you can simply do:
+
+###### button/button.json
+
+```json
+{
+    "button": {
+        "padding": "6px 10px";
+        "background": "blue";
+    }
+}
+```
+
+###### button/button.scss
+
+```scss
+@import 'accordion.json';
+
+@mixin button($custom: ()) {
+    $button: config($accordion, $custom);
+
+    @include module('button') {
+        display: inline-block;
+    }
+}
+```
+
+## [Main Mixins](Sass-Mixins)
 
 * [Module](Sass-Mixin-–-Module)
 * [Component](Sass-Mixin-–-Component)
@@ -80,7 +232,7 @@ Synergy makes use of default Sass variables which can be overwritten by re-defin
 * [Extend](Sass-Mixin-–-Extend)
 * [Context](Sass-Mixin-–-Context)
 
-#### [Utility Mixins & Functions](Sass-Utilities)
+## [Utility Mixins & Functions](Sass-Utilities)
 
 * [Config](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config)
 * [CSS Properties](http://esr360.github.io/Synergy/docs/sass/#undefined-variable-css-properties)
