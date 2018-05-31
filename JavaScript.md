@@ -252,7 +252,7 @@ function accordion(custom) {
 
 What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
 
-The below example assumes the below DOM element:
+#### Example
 
 ```html
 <div class="moduleName">
@@ -261,8 +261,6 @@ The below example assumes the below DOM element:
     <div class="moduleName_component3>Component 3</div>
 </div>
 ```
-
-With the following `interaction interface`:
 
 ```js
 import defaults from './moduleName.json';
