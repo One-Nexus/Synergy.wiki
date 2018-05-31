@@ -357,6 +357,14 @@ This makes sense because the above modifiers are only used to apply cosmetic var
 }
 ```
 
+###### Usage
+
+```html
+<button class="button">
+    <div class="button_icon">...</div> Button
+</button>
+```
+
 `height` and `width` are arguably cosmetic properties and could be added to the configuration:
 
 ###### Method 1
