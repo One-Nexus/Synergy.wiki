@@ -177,43 +177,6 @@ To ensure all Synergy features are available to your module, you should make use
 }
 ```
 
-To ensure that you don't get duplicate property entries when overwriting options, you can optionally pass the properties to the [`core` mixin](#TODO):
-
-```scss
-@mixin button($custom: ()) {
-    $button: config((
-        'padding': 6px 10px,
-        'background': blue
-    ), $custom);
-
-    @include module('button') {
-        display: inline-block,
-
-        @include core((
-            padding: this('padding'),
-            background: this('background')
-        ));
-    }
-}
-```
-
-If your configuration's property name corresponds to a matching CSS property, you can shorten it like so:
-
-```scss
-@mixin button($custom: ()) {
-    $button: config((
-        'padding': 6px 10px,
-        'background': blue
-    ), $custom);
-
-    @include module('button') {
-        display: inline-block,
-
-        @include core(('padding', 'background'));
-    }
-}
-```
-
 ### Isolating Configurable Styles
 
 One of the benefits of Synergy is the ability to isolate configurable styles from your module's source code. The idea is that if a CSS property exists only for cosmetic effect, then it does not need to be hard coded in the module (we have already handled keeping hard-coded _values_ out of the module, but we also want to keep hard coded cosmetic properties out of the module as well).
