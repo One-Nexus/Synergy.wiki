@@ -195,19 +195,19 @@ What we are left with is essentially an `interaction interface` of the module, w
 
 ```js
 moduleName({
-    method1: function() {
+    method1: function(target) {
         ...
     },
-    method2: function() {
+    method2: function(target) {
         ...
     },
-    method3: function() {
+    method3: function(target) {
         ...
     }
 });
 ```
 
-Of course, this is only hypothetical. You may probably still want to keep your methods localised within `accordion.js`, but you can still keep the configuration contained within `accordion.json`, especially if the values could also be useful in the corresponding `accordion.scss` file (which is the main purpose of keeping a module's configuration contained within a JSON file).
+Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JS file and *not* have it as configuration, but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
 ----
 
