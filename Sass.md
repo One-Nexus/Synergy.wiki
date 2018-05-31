@@ -254,10 +254,6 @@ This is completely optional, but it allows your configuration to be shared betwe
 ###### Output
 
 ```css
-.button, [class*="button-"] {
-    display: inline-block;
-}
-
 [class*="button-"][class*="-round"] {
     border-radius: 8px;
 }
@@ -290,13 +286,7 @@ Again, cosmetic modifier styles can also be applied via configuration so you nee
     modifier('round'): (
         border-radius: 8px
     ),
-    modifier('large'): (
-        font-size: 21px,
-        padding: 10px 16px
-    ),
-    modifier('success'): (
-        background: green
-    )
+    ...
 ));
 ```
 
@@ -307,13 +297,7 @@ Again, cosmetic modifier styles can also be applied via configuration so you nee
     -round: (
         border-radius: 8px
     ),
-    -large: (
-        font-size: 21px,
-        padding: 10px 16px
-    ),
-    -success: (
-        background: green
-    )
+    ...
 ));
 ```
 
@@ -330,11 +314,11 @@ Naturally the properties can be included as part of the default configuration:
         },
         "-large": {
             "font-size": "21px",
-            "padding": "10px 16px
+            "padding": "10px 16px"
         },
         "-success": {
             "background": "green" 
-        },
+        }
     }
 }
 ```
@@ -342,6 +326,80 @@ Naturally the properties can be included as part of the default configuration:
 This makes sense because the above modifiers are only used to apply cosmetic variants to the module; and if the same module is to be used within multiple themes (which is a [feature of Synergy](Creating-a-Theme)) then you have the flexibility of being able to not only have different _values_ for different themes, but also different _properties_.
 
 ### Creating a Component
+
+```scss
+@import 'button.json';
+
+@mixin button($custom: ()) {
+    $button: config($button, $custom);
+
+    @include module {
+        display: inline-block;
+
+        @include component('icon') {
+            display: inline-block;
+            vertical-align: middle;
+            height: 16px;
+            width: 16px;
+        }
+    }
+}
+```
+
+###### Output
+
+```css
+.button_icon, [class*="button_icon-"] {
+    display: inline-block;
+    vertical-align: middle;
+    height: 16px;
+    width: 16px;
+}
+```
+
+`height` and `width` are arguably cosmetic properties and could be added to the configuration:
+
+###### Method 1
+
+```scss
+@include accordion((
+    component('icon'): (
+        height: 24px,
+        width: 24px
+    ),
+    ...
+));
+```
+
+###### Method 2
+
+```scss
+@include accordion((
+    // Synergy is already aware that this property is for 
+    // a component, so no need to prepend it with `_`
+    icon: (
+        height: 24px,
+        width: 24px
+    ),
+    ...
+));
+```
+
+And again the properties can be added to the default configuration:
+
+```json
+{
+    "button": {
+        "name": "button",
+        "padding": "6px 10px",
+        "background": "blue",
+        "icon": {
+            "height": "24px",
+            "width": "24px"
+        }
+    }
+}
+```
 
 ## Main Mixins
 
