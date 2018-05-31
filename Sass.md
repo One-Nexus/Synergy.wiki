@@ -385,6 +385,25 @@ This makes sense because the above modifiers are only used to apply cosmetic var
 ));
 ```
 
+Leaving us with:
+
+```scss
+@import 'button.json';
+
+@mixin button($custom: ()) {
+    $button: config($button, $custom);
+
+    @include module {
+        display: inline-block;
+
+        @include component('icon') {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    }
+}
+```
+
 And again the properties can be added to the default configuration:
 
 ```json
