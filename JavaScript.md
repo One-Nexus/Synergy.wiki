@@ -239,6 +239,18 @@ moduleName({
 });
 ```
 
+###### Via Default Configuration (moduleName.json)
+
+```json
+{
+    "moduleName": {
+        "method1": "window.moduleName.method1",
+        "method2": "window.moduleName.method2",
+        "method3": "window.moduleName.method3"
+    }
+}
+```
+
 Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JS file and *not* have it as configuration, but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
 ----
