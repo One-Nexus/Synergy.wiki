@@ -202,8 +202,8 @@ This is completely optional, but it allows your configuration to be shared betwe
 ```json
 {
     "button": {
-        "padding": "6px 10px";
-        "background": "blue";
+        "padding": "6px 10px",
+        "background": "blue"
     }
 }
 ```
@@ -211,10 +211,10 @@ This is completely optional, but it allows your configuration to be shared betwe
 ###### button/button.scss
 
 ```scss
-@import 'accordion.json';
+@import 'button.json';
 
 @mixin button($custom: ()) {
-    $button: config($accordion, $custom);
+    $button: config($button, $custom);
 
     @include module('button') {
         display: inline-block;
@@ -223,6 +223,8 @@ This is completely optional, but it allows your configuration to be shared betwe
 ```
 
 ## [Main Mixins](Sass-Mixins)
+
+Synergy comes with the following mixins to help create and structure your modules in the most efficient way possible:
 
 * [Module](Sass-Mixin-–-Module)
 * [Component](Sass-Mixin-–-Component)
@@ -233,6 +235,8 @@ This is completely optional, but it allows your configuration to be shared betwe
 * [Context](Sass-Mixin-–-Context)
 
 ## [Utility Mixins & Functions](Sass-Utilities)
+
+Synergy comes with the following tools/utilities which are used internally by Synergy, but are also available in any projects which import Synergy:
 
 * [Config](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config)
 * [CSS Properties](http://esr360.github.io/Synergy/docs/sass/#undefined-variable-css-properties)
