@@ -6,6 +6,7 @@
 
 * Synergy works on the DOM ([using React?](#TODO))
 * Synergy is used for finding and manipulating modules/components
+* Works on DOM elements that follow the naming convention `module_component-modifier` (by default - [can be customized](#global-synergy-object))
 
 ```js
 // Find all accordion panels without Synergy:
@@ -72,11 +73,13 @@ With Synergy imported, it's now possible to create a module:
 Synergy('accordion', accordion => {
     const panels = accordion.component('panel');
 
-    panels.forEach(panel => {
-        panel.component('title', title => {
-            title.addEventListener('click', () => toggle(panel), false);
+    if (window.matchMedia('(min-width: 768px)').matches) {
+        panels.forEach(panel => {
+            panel.component('title', title => {
+                title.addEventListener('click', () => toggle(panel), false);
+            });
         });
-    });
+    }
 
     function toggle(panel) {
         ...
@@ -91,11 +94,13 @@ function accordion(options) {
     Synergy('accordion', accordion => {
         const panels = accordion.component('panel');
 
-        panels.forEach(panel => {
-            panel.component('title', title => {
-                title.addEventListener('click', () => options.toggle(panel), false);
+        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
+            panels.forEach(panel => {
+                panel.component('title', title => {
+                    title.addEventListener('click', () => options.toggle(panel), false);
+                });
             });
-        });
+        }
     });
 }
 ```
@@ -104,6 +109,7 @@ function accordion(options) {
 
 ```js
 accordion({
+    enableResolution: '768px',
     toggle: function(panel) {
         ...
     }
@@ -114,6 +120,7 @@ accordion({
 
 ```js
 const defaults = {
+    enableResolution: '768px',
     toggle: function(panel) {
         ...
     }
@@ -123,11 +130,13 @@ function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
         const panels = accordion.component('panel');
 
-        panels.forEach(panel => {
-            panel.component('title', title => {
-                title.addEventListener('click', () => options.toggle(panel), false);
+        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
+            panels.forEach(panel => {
+                panel.component('title', title => {
+                    title.addEventListener('click', () => options.toggle(panel), false);
+                });
             });
-        });
+        }
     }, defaults, custom);
 }
 ```
@@ -139,6 +148,7 @@ accordion();
 
 // With custom options
 accordion({
+    enableResolution: '960px',
     toggle: function(panel) {
         // define a new toggle method
         ...
@@ -155,6 +165,7 @@ We have been using the configuration to handle the accordion's `toggle` method. 
 ```json
 {
     "accordion": {
+        "enableResolution": "768px",
         "toggle": "window.Synergy.modules.accordion.methods.toggle"
     }
 }
@@ -169,16 +180,34 @@ function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
         const panels = accordion.component('panel');
 
-        panels.forEach(panel => {
-            panel.component('title', title => {
-                title.addEventListener('click', () => options.toggle(panel), false);
+        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
+            panels.forEach(panel => {
+                panel.component('title', title => {
+                    title.addEventListener('click', () => options.toggle(panel), false);
+                });
             });
-        });
+        }
     }, defaults, custom);
 }
 ```
 
-What we are left with is essentially an `interaction interface` for our module. Of course, this is only hypothetical. You will probably still want to keep your methods localised within `accordion.js`, but you can still keep the configuration contained within `accordion.json`, especially if the value could also be useful in the corresponding `accordion.scss` file (which is the main purpose of keeping a module's configuration contained within a JSON file).
+What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
+
+```js
+moduleName({
+    method1: function() {
+        ...
+    },
+    method2: function() {
+        ...
+    },
+    method3: function() {
+        ...
+    }
+});
+```
+
+Of course, this is only hypothetical. You may probably still want to keep your methods localised within `accordion.js`, but you can still keep the configuration contained within `accordion.json`, especially if the values could also be useful in the corresponding `accordion.scss` file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
 ----
 
