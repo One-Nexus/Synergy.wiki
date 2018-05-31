@@ -132,8 +132,8 @@ To make this module reusable and configurable, it needs to be supplied to a mixi
 ```scss
 @mixin button($custom: ()) {
     $options: map-merge-deep((
-        'padding': 6px 10px;
-        'background': blue;
+        'padding': 6px 10px,
+        'background': blue
     ), $custom);
 
     @include module('button') {
@@ -163,8 +163,8 @@ To ensure all Synergy features are available to your module, you should make use
 ```scss
 @mixin button($custom: ()) {
     $button: config((
-        'padding': 6px 10px;
-        'background': blue;
+        'padding': 6px 10px,
+        'background': blue
     ), $custom);
 
     @include module('button') {
@@ -182,8 +182,8 @@ One of the benefits of Synergy is the ability to isolate configurable styles fro
 ```scss
 @mixin button($custom: ()) {
     $button: config((
-        'padding': 6px 10px;
-        'background': blue;
+        'padding': 6px 10px,
+        'background': blue
     ), $custom);
 
     @include module('button') {
@@ -203,6 +203,7 @@ This is completely optional, but it allows your configuration to be shared betwe
 ```json
 {
     "button": {
+        "name": "button",
         "padding": "6px 10px",
         "background": "blue"
     }
@@ -217,11 +218,130 @@ This is completely optional, but it allows your configuration to be shared betwe
 @mixin button($custom: ()) {
     $button: config($button, $custom);
 
-    @include module('button') {
+    @include module {
         display: inline-block;
     }
 }
 ```
+
+### Adding Modifiers
+
+```scss
+@import 'button.json';
+
+@mixin button($custom: ()) {
+    $button: config($button, $custom);
+
+    @include module {
+        display: inline-block;
+
+        @include modifier('round') {
+            border-radius: 8px;
+        }
+
+        @include modifier('large') {
+            font-size: 21px;
+            padding: 10px 16px;
+        }
+
+        @include modifier('success') {
+            background: green;
+        }
+    }
+}
+```
+
+###### Output
+
+```css
+.button, [class*="button-"] {
+    display: inline-block;
+}
+
+[class*="button-"][class*="-round"] {
+    border-radius: 8px;
+}
+
+[class*="button-"][class*="-large"] {
+    font-size: 21px;
+    padding: 10px 16px;
+}
+
+[class*="button-"][class*="-success"] {
+    background: green;
+}
+```
+
+###### Usage
+
+```html
+<button class="button-large">Button</button>
+<button class="button-round">Button</button>
+<button class="button-success">Button</button>
+<button class="button-large-round-success">Button</button>
+```
+
+Again, cosmetic modifier styles can also be applied via configuration so you need not hard code them in the module:
+
+###### Method 1
+
+```scss
+@include accordion((
+    modifier('round'): (
+        border-radius: 8px
+    ),
+    modifier('large'): (
+        font-size: 21px,
+        padding: 10px 16px
+    ),
+    modifier('success'): (
+        background: green
+    )
+));
+```
+
+###### Method 2
+
+```scss
+@include accordion((
+    -round: (
+        border-radius: 8px
+    ),
+    -large: (
+        font-size: 21px,
+        padding: 10px 16px
+    ),
+    -success: (
+        background: green
+    )
+));
+```
+
+Naturally the properties can be included as part of the default configuration:
+
+```json
+{
+    "button": {
+        "name": "button",
+        "padding": "6px 10px",
+        "background": "blue",
+        "-round": {
+            "border-radius": "8px"
+        },
+        "-large": {
+            "font-size": "21px",
+            "padding": "10px 16px
+        },
+        "-success": {
+            "background": "green" 
+        },
+    }
+}
+```
+
+This makes sense because the above modifiers are only used to apply cosmetic variants to the module; and if the same module is to be used within multiple themes (which is a [feature of Synergy](Creating-a-Theme)) then you have the flexibility of being able to not only have different _values_ for different themes, but also different _properties_.
+
+### Creating a Component
 
 ## Main Mixins
 
