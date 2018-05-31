@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Installation/Setup](#installationsetup)
 * [Creating a Module](#creating-a-module)
+* [The `Synergy()` Function]()
 
 ## Overview
 
@@ -307,7 +308,7 @@ moduleName({
 
 Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JS file and *not* have it as configuration, but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
-----
+## The `Synergy()` Function
 
 The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched element.
 
