@@ -158,7 +158,7 @@ accordion({
 
 ### Moving configuration to JSON
 
-We have been using the configuration to handle the accordion's `toggle` method. Whilst we can't define this method in JSON, we can pass a _reference_ to any function that exists. Imagine we have a setup where our method logic exist independently from the logic which calls it; our accordion `toggle` method might exist under the `window.Synergy.modules.accordion.methods.toggle` property.
+We have been using the configuration to handle the accordion's `toggle` method. Whilst we can't define this method in JSON, we can pass a _reference_ to any function that exists. Imagine we have a setup where our method logic exist independently from the logic which calls it; our accordion `toggle` method might exist under the `window.accordion.toggle` property.
 
 ###### accordion/accordion.json
 
@@ -166,7 +166,7 @@ We have been using the configuration to handle the accordion's `toggle` method. 
 {
     "accordion": {
         "enableResolution": "768px",
-        "toggle": "window.Synergy.modules.accordion.methods.toggle"
+        "toggle": "window.accordion.toggle"
     }
 }
 ```
@@ -224,6 +224,16 @@ moduleName({
     method3: function(target) {
         ...
     }
+});
+```
+
+###### Alternatively
+
+```js
+moduleName({
+    method1: window.moduleName.method1,
+    method2: window.moduleName.method2,
+    method3: window.moduleName.method3
 });
 ```
 
