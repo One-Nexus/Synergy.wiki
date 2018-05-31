@@ -14,6 +14,8 @@
 
 ## Installation/Setup
 
+> Head over to the [installation](Installation) page for installation instructions
+
 To use Synergy in your Sass project, simply import the Synergy Sass library into your project:
 
 ```scss
