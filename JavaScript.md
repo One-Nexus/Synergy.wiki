@@ -218,7 +218,7 @@ accordion({
 })
 ```
 
-Whilst we can't define methods in JSON, we can pass a reference to any function that exists. Imagine we have a setup where our method logic exist independently from the logic which calls it; our accordion `toggle` method might exist under the global `accordion.toggle` property.
+Whilst we can't define methods in JSON, we can pass a reference to any function that exists. Imagine we have a setup where our method logic exists independently from the logic which calls it; our accordion `toggle` method might exist under the global `accordion.toggle` property.
 
 ```json
 {
