@@ -194,6 +194,26 @@ function accordion(custom) {
 What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
 
 ```js
+import defaults from './moduleName.json';
+
+function moduleName(custom) {
+    Synergy('moduleName', (moduleName, options) => {
+        moduleName.component('component1', target => {
+            target.addEventListener('click', () => options.method1(target), false);
+        });
+
+        moduleName.component('component2', target => {
+            target.addEventListener('click', () => options.method2(target), false);
+        });
+
+        moduleName.component('component3', target => {
+            target.addEventListener('click', () => options.method3(target), false);
+        });
+    }, defaults, custom);
+}
+```
+
+```js
 moduleName({
     method1: function(target) {
         ...
