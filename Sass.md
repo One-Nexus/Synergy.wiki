@@ -1,8 +1,8 @@
-* [Overview](#TODO)
-* [Installation/Setup](#TODO)
-* [Creating a Module](#TODO)
-* [Main Mixins](#TODO)
-* [Utility Mixins & Functions](#TODO)
+* [Overview](#overview)
+* [Installation/Setup](#installationsetup)
+* [Creating a Module](#creating-a-module)
+* [Main Mixins](#main-mixins)
+* [Utility Mixins & Functions](#utility-mixins--functions)
 
 ## Overview
 
@@ -76,7 +76,7 @@ $module-namespace: 'synergy__'
 $modifier-glue: '--';
 $component-glue: '__';
 
-// `header_wrapper-large` now becomes `synergy__header__wrapper--large`
+// `header_wrapper-large` would now become `synergy__header__wrapper--large`
 
 @import 'PATH/TO/Synergy';
 ```
@@ -157,7 +157,7 @@ To make this module reusable and configurable, it needs to be supplied to a mixi
 
 ### Making Use of Synergy
 
-To ensure all Synergy features are available to your module, you should make use of the [`config`](#TODO) function for handling your module's default and custom configuration, and the [`this`](#TODO) function for retrieving module values from the configuration.
+To ensure all Synergy features are available to your module, you should make use of the [`config`](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config) function for handling your module's default and custom configuration, and the [`this`](http://esr360.github.io/Synergy/docs/sass/#undefined-function-this) function for retrieving module values from the configuration.
 
 ```scss
 @mixin button($custom: ()) {
@@ -222,7 +222,7 @@ This is completely optional, but it allows your configuration to be shared betwe
 }
 ```
 
-## [Main Mixins](Sass-Mixins)
+## Main Mixins
 
 Synergy comes with the following mixins to help create and structure your modules in the most efficient way possible:
 
@@ -234,7 +234,7 @@ Synergy comes with the following mixins to help create and structure your module
 * [Extend](Sass-Mixin-–-Extend)
 * [Context](Sass-Mixin-–-Context)
 
-## [Utility Mixins & Functions](Sass-Utilities)
+## Utility Mixins & Functions
 
 Synergy comes with the following tools/utilities which are used internally by Synergy, but are also available in any projects which import Synergy:
 
