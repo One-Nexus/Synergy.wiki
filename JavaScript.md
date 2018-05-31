@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Installation/Setup](#installationsetup)
 * [Creating a Module](#creating-a-module)
-* [The `Synergy(#the-synergy-function)` Function]()
+* [The `Synergy()` Function](#the-synergy-function)
 
 ## Overview
 
