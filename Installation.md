@@ -10,12 +10,6 @@
 npm install Synergy --save
 ```
 
-#### Install Via Bower
-
-```
-bower install Synergy --save
-```
-
 #### Install Via Git Clone
 
 ```
