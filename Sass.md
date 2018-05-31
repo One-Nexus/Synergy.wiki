@@ -179,7 +179,7 @@ To ensure all Synergy features are available to your module, you should make use
 
 ### Isolating Configurable Styles
 
-One of the benefits of Synergy is the ability to isolate configurable styles from your module's source code. The idea is that if a CSS property exists only for cosmetic effect, then it does not need to be hard coded in the module (we have already handled keeping hard-coded _values_ out of the module, but we also want to keep hard coded cosmetic properties out of the module as well).
+One of the benefits of Synergy is the ability to isolate configurable styles from your module's source code. The idea is that if a CSS property exists only for cosmetic effect, then it does not need to be hard coded in the module (we have already handled keeping hard-coded _values_ out of the module, but we also want to keep hard coded cosmetic _properties_ out of the module as well).
 
 ```scss
 @mixin button($custom: ()) {
