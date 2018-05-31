@@ -1,3 +1,187 @@
+* [Overview](#overview)
+* [Installation/Setup](#installationsetup)
+* [Creating a Module](#creating-a-module)
+
+## Overview
+
+* Synergy works on the DOM ([using React?](#TODO))
+* Synergy is used for finding and manipulating modules/components
+
+```js
+// Find all accordion panels without Synergy:
+var panels = document.querySelectorAll('.accordion_panel');
+
+// Find all accordion panels with Synergy:
+var panels = Synergy('accordion').component('panel');
+```
+
+## Installation/Setup
+
+To use Synergy in your project, simply import/require the `Synergy` function into your project:
+
+```js
+import { Synergy } from 'Synergy';
+```
+
+### Global Synergy Object
+
+If it exists, Synergy will make use of properties which exist in the global `Synergy.config` object; so you can define this yourself before calling Synergy.
+
+<table>
+    <thead>
+        <tr>
+            <th>Variable</th>
+            <th>Default Value</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>modifier-glue</code></td>
+            <td>'-'</td>
+            <td>The glue used to append modifiers to a selector</td>
+        </tr>
+        <tr>
+            <td><code>component-glue</code></td>
+            <td>'_'</td>
+            <td>The glue to use to append components to a selector</td>
+        </tr>
+    </tbody>
+</table>
+
+```js
+Synergy.config = {
+    'modifier-glue': '-',
+    'component-glue': '_'
+}
+
+// Matches the selector `.accordion_panel`
+var panels = Synergy('accordion').component('panel');
+
+Synergy.config['component-glue'] = '__';
+
+// Now matches the selector `.accordion__panel`
+var panels = Synergy('accordion').component('panel');
+```
+
+## Creating a Module
+
+With Synergy imported, it's now possible to create a module:
+
+```js
+Synergy('accordion', accordion => {
+    const panels = accordion.component('panel');
+
+    panels.forEach(panel => {
+        panel.component('title', title => {
+            title.addEventListener('click', () => toggle(panel), false);
+        });
+    });
+
+    function toggle(panel) {
+        ...
+    }
+});
+```
+
+### Make reusable and configurable
+
+```js
+function accordion(options) {
+    Synergy('accordion', accordion => {
+        const panels = accordion.component('panel');
+
+        panels.forEach(panel => {
+            panel.component('title', title => {
+                title.addEventListener('click', () => options.toggle(panel), false);
+            });
+        });
+    });
+}
+```
+
+###### Usage
+
+```js
+accordion({
+    toggle: function(panel) {
+        ...
+    }
+});
+```
+
+### Adding Default Options
+
+```js
+const defaults = {
+    toggle: function(panel) {
+        ...
+    }
+};
+
+function accordion(custom) {
+    Synergy('accordion', (accordion, options) => {
+        const panels = accordion.component('panel');
+
+        panels.forEach(panel => {
+            panel.component('title', title => {
+                title.addEventListener('click', () => options.toggle(panel), false);
+            });
+        });
+    }, defaults, custom);
+}
+```
+
+###### Usage
+
+```js
+accordion();
+
+// With custom options
+accordion({
+    toggle: function(panel) {
+        // define a new toggle method
+        ...
+    }
+})
+```
+
+### Moving configuration to JSON
+
+We have been using the configuration to handle the accordion's `toggle` method. Whilst we can't define this method in JSON, we can pass a _reference_ to any function that exists. Imagine we have a setup where our method logic exist independently from the logic which calls it; our accordion `toggle` method might exist under the `window.Synergy.modules.accordion.methods.toggle` property.
+
+###### accordion/accordion.json
+
+```json
+{
+    "accordion": {
+        "toggle": "window.Synergy.modules.accordion.methods.toggle"
+    }
+}
+```
+
+###### accordion/accordion.js
+
+```js
+import defaults from './accordion.json';
+
+function accordion(custom) {
+    Synergy('accordion', (accordion, options) => {
+        const panels = accordion.component('panel');
+
+        panels.forEach(panel => {
+            panel.component('title', title => {
+                title.addEventListener('click', () => options.toggle(panel), false);
+            });
+        });
+    }, defaults, custom);
+}
+```
+
+What we are left with is essentially an `interaction interface` for our module. Of course, this is only hypothetical. You will probably still want to keep your methods localised within `accordion.js`, but you can still keep other configuration contained within `accordion.json`.
+
+----
+
 The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched element.
 
 ### Parameters
@@ -136,7 +320,7 @@ Synergy(el_1).component('baz', 'set'); // sets new component of 'baz'
 Synergy(el_1).component('fizz', 'unset'); // unsets 'fizz' component
 ```
 
-A useful tip is to add the `component` and `modifier` methods to the global `Element` prototype:
+A useful tip is to add the `component` and `modifier` methods to the `Element` prototype:
 
 ```js
 Element.prototype.component = function(component, operator) {
