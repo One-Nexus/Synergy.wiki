@@ -212,7 +212,7 @@ function accordion(custom) {
 
 ```js
 accordion({
-    toggle: function() {
+    toggle: function(panel) {
         ...
     }
 })
