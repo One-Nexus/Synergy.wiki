@@ -194,7 +194,7 @@ function accordion(custom) {
 
 ### Isolating The Methods
 
-```
+```js
 function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
         const panels = accordion.component('panel');
@@ -210,7 +210,7 @@ function accordion(custom) {
 }
 ```
 
-```
+```js
 accordion({
     toggle: function() {
         ...
@@ -229,7 +229,7 @@ Whilst we can't define methods in JSON, we can pass a reference to any function 
 }
 ```
 
-```
+```js
 function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
         const panels = accordion.component('panel');
