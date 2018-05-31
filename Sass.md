@@ -61,7 +61,7 @@ Synergy makes use of default Sass variables which can be overwritten by re-defin
         <tr>
             <td><code>extend-options</code></td>
             <td>true</td>
-            <td>Enable to create a modifier when using the <a href"Sass-Mixin---Option">Option mixin</a></td>
+            <td>Enable to create a modifier when using the <a href"https://github.com/esr360/Synergy/wiki/Sass-Mixin-%E2%80%93-Option">Option mixin</a></td>
         </tr>
         <tr>
             <td><code>sass-config-parser</code></td>
