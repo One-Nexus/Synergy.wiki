@@ -256,9 +256,9 @@ What we are left with is essentially an `interaction interface` of the module, w
 
 ```html
 <div class="moduleName">
-    <div class="moduleName_component1>Component 1</div>
-    <div class="moduleName_component2>Component 2</div>
-    <div class="moduleName_component3>Component 3</div>
+    <div class="moduleName_component1">Component 1</div>
+    <div class="moduleName_component2">Component 2</div>
+    <div class="moduleName_component3">Component 3</div>
 </div>
 ```
 
