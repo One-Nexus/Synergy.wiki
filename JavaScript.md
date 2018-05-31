@@ -99,11 +99,15 @@ function accordion(options) {
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
             panels.forEach(panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => options.toggle(panel), false);
+                    title.addEventListener('click', () => toggle(panel), false);
                 });
             });
         }
     });
+
+    function toggle(panel) {
+        ...
+    }
 }
 ```
 
@@ -111,10 +115,7 @@ function accordion(options) {
 
 ```js
 accordion({
-    enableResolution: '768px',
-    toggle: function(panel) {
-        ...
-    }
+    enableResolution: '768px'
 });
 ```
 
@@ -122,10 +123,7 @@ accordion({
 
 ```js
 const defaults = {
-    enableResolution: '768px',
-    toggle: function(panel) {
-        ...
-    }
+    enableResolution: '768px'
 };
 
 function accordion(custom) {
@@ -135,11 +133,15 @@ function accordion(custom) {
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
             panels.forEach(panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => options.toggle(panel), false);
+                    title.addEventListener('click', () => toggle(panel), false);
                 });
             });
         }
     }, defaults, custom);
+
+    function toggle(panel) {
+        ...
+    }
 }
 ```
 
@@ -150,25 +152,18 @@ accordion();
 
 // With custom options
 accordion({
-    enableResolution: '960px',
-    toggle: function(panel) {
-        // define a new toggle method
-        ...
-    }
+    enableResolution: '960px'
 })
 ```
 
 ### Moving configuration to JSON
-
-We have been using the configuration to handle the accordion's `toggle` method. Whilst we can't define this method in JSON, we can pass a _reference_ to any function that exists. Imagine we have a setup where our method logic exist independently from the logic which calls it; our accordion `toggle` method might exist under the `window.accordion.toggle` property.
 
 ###### accordion/accordion.json
 
 ```json
 {
     "accordion": {
-        "enableResolution": "768px",
-        "toggle": "window.accordion.toggle"
+        "enableResolution": "768px"
     }
 }
 ```
@@ -185,7 +180,66 @@ function accordion(custom) {
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
             panels.forEach(panel => {
                 panel.component('title', title => {
+                    title.addEventListener('click', () => toggle(panel), false);
+                });
+            });
+        }
+    }, defaults, custom);
+
+    function toggle(panel) {
+        ...
+    }
+}
+```
+
+### Isolating The Methods
+
+```
+function accordion(custom) {
+    Synergy('accordion', (accordion, options) => {
+        const panels = accordion.component('panel');
+
+        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
+            panels.forEach(panel => {
+                panel.component('title', title => {
                     title.addEventListener('click', () => options.toggle(panel), false);
+                });
+            });
+        }
+    }, defaults, custom);
+}
+```
+
+```
+accordion({
+    toggle: function() {
+        ...
+    }
+})
+```
+
+Whilst we can't define methods in JSON, we can pass a reference to any function that exists. Imagine we have a setup where our method logic exist independently from the logic which calls it; our accordion `toggle` method might exist under the global `accordion.toggle` property.
+
+```json
+{
+    "accordion": {
+        "enableResolution": "768px",
+        "toggle": "accordion.toggle"
+    }
+}
+```
+
+```
+function accordion(custom) {
+    Synergy('accordion', (accordion, options) => {
+        const panels = accordion.component('panel');
+
+        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
+            panels.forEach(panel => {
+                panel.component('title', title => {
+                    title.addEventListener('click', () => {
+                        window[options.toggle](panel)
+                    }, false);
                 });
             });
         }
@@ -233,9 +287,9 @@ moduleName({
 
 ```js
 moduleName({
-    method1: window.moduleName.method1,
-    method2: window.moduleName.method2,
-    method3: window.moduleName.method3
+    method1: moduleName.method1,
+    method2: moduleName.method2,
+    method3: moduleName.method3
 });
 ```
 
@@ -244,9 +298,9 @@ moduleName({
 ```json
 {
     "moduleName": {
-        "method1": "window.moduleName.method1",
-        "method2": "window.moduleName.method2",
-        "method3": "window.moduleName.method3"
+        "method1": "moduleName.method1",
+        "method2": "moduleName.method2",
+        "method3": "moduleName.method3"
     }
 }
 ```
