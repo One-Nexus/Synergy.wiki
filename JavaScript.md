@@ -178,7 +178,7 @@ function accordion(custom) {
 }
 ```
 
-What we are left with is essentially an `interaction interface` for our module. Of course, this is only hypothetical. You will probably still want to keep your methods localised within `accordion.js`, but you can still keep other configuration contained within `accordion.json`.
+What we are left with is essentially an `interaction interface` for our module. Of course, this is only hypothetical. You will probably still want to keep your methods localised within `accordion.js`, but you can still keep the configuration contained within `accordion.json`, especially if the value could also be useful in the corresponding `accordion.scss` file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
 ----
 
