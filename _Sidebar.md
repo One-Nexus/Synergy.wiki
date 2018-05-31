@@ -4,7 +4,6 @@
 * [Why Use Synergy](https://github.com/esr360/Synergy/wiki/Why-Use-Synergy)
 * [Installation](https://github.com/esr360/Synergy/wiki/Installation)
 * [Getting Started](https://github.com/esr360/Synergy/wiki/Getting-Started)
-* [Creating a Module](https://github.com/esr360/Synergy/wiki/Creating-a-Module)
 * [Sass](https://github.com/esr360/Synergy/wiki/Sass)
 * [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript)
 * [Render Components Using React](https://github.com/esr360/Synergy/wiki/Render-Components)
