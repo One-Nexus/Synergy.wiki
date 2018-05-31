@@ -159,6 +159,8 @@ accordion({
 
 ### Moving configuration to JSON
 
+> This allows the module's corresponding Sass file to also have access to it
+
 ###### accordion/accordion.json
 
 ```json
