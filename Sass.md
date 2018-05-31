@@ -9,7 +9,7 @@
 * Synergy is used for creating modular, configurable and scalable Sass components
 * Works with both Ruby and Node Sass
 * Requires Sass 3.4+
-* Follows the naming convention `module_component-modifier` (by default - can be customized)
+* Follows the naming convention `module_component-modifier` (by default - [can be customized](#global-synergy-variables))
 * To import configuration as JSON, Synergy requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer)
 
 ## Installation/Setup
