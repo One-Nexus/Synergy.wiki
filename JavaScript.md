@@ -18,6 +18,8 @@ var panels = Synergy('accordion').component('panel');
 
 ## Installation/Setup
 
+> Head over to the [installation](Installation) page for installation instructions
+
 To use Synergy in your project, simply import/require the `Synergy` function into your project:
 
 ```js
