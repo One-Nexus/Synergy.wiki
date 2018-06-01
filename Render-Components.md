@@ -1,7 +1,7 @@
-* [Overview](#TODO)
-* [Installation/Setup](#TODO)
-* [Creating a Module](#TODO)
-* [API](#TODO)
+* [Overview](#overview)
+* [Installation/Setup](#reviewsetup)
+* [Creating a Module](#creating-a-module)
+* [API](#api)
 
 ## Overview
 
@@ -94,7 +94,7 @@ With Synergy imported, it's now possible to create a module using the Synergy JS
 
 ### Make Reusable and Configurable
 
-> We've also added the ability to pass [`modifiers`](#TODO)
+> We've also added the ability to pass [`modifiers`](What-Is-a-Modifier)
 
 ```jsx
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
@@ -128,7 +128,7 @@ ReactDOM.render(<Accordion panels={panels} />, document.getElementById('react'))
 
 ### Adding Interactions
 
-> [learn More](#TODO) about module interactions
+> [learn More](Module-Interactions) about module interactions
 
 ```jsx
 ...
@@ -234,11 +234,11 @@ What we are left with is essentially an `interaction interface` of the module, w
 
 ## API
 
-* [`<Module>`](#TODO)
-* [`<Component>`](#TODO)
-* [`<Group>`](#TODO)
-* [`<Wrapper>`](#TODO)
-* [`Synergize`](#TODO)
+* [`<Module>`](#module)
+* [`<Component>`](#component)
+* [`<Group>`](#group)
+* [`<Wrapper>`](#wrapper)
+* [`Synergize`](#synergize)
 
 ### `<Module>`
 
@@ -377,7 +377,7 @@ A component forms up with other components (typically) to form a Module.
 
 ###### Output
 
-> If the `name` property of a Module is a valid HTML tag, then it will render as that tag
+> Tip: if the `name` property of a Module is a valid HTML tag, then it will render as that tag
 
 ```html
 <div class="button_group">
