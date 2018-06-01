@@ -194,6 +194,8 @@ class Accordion extends React.Component {
 
 ### Dynamic Methods & Configuration
 
+> [Learn how](JavaScript#exposing-the-methods) to expose methods to React components
+
 ```jsx
 Accordion.defaultProps = {
     name: 'accordion'
@@ -232,18 +234,141 @@ What we are left with is essentially an `interaction interface` of the module, w
 
 ## API
 
-* [`Synergize`](#TODO)
 * [`<Module>`](#TODO)
 * [`<Component>`](#TODO)
 * [`<Group>`](#TODO)
 * [`<Wrapper>`](#TODO)
-
-### `Synergize`
+* [`Synergize`](#TODO)
 
 ### `<Module>`
 
+The `<Module>` component is what ultimately renders the module HTML.
+
+#### Props
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Prop</th>
+            <th>Type</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>name</td>
+            <td>String</td>
+            <td>The name of the module</td>
+        </tr>
+        <tr>
+            <td>tag</td>
+            <td>String</td>
+            <td>HTML tag to use when rendering the module</td>
+        </tr>
+        <tr>
+            <td>modifiers</td>
+            <td>Array</td>
+            <td>Modifiers to add to the rendered module</td>
+        </tr>
+        <tr>
+            <td>className</td>
+            <td>String</td>
+            <td>CSS classes to add to the rendered module</td>
+        </tr>
+        <tr>
+            <td>before</td>
+            <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React Element</code></td>
+            <td>Content to render before the module</td>
+        </tr>
+        <tr>
+            <td>after</td>
+            <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React Element</code></td>
+            <td>Content to render after the module</td>
+        </tr>
+        <tr>
+            <td>id</td>
+            <td>String</td>
+            <td>The `id` HTML attribute to add to the rendered module</td>
+        </tr>
+        <tr>
+            <td>href</td>
+            <td>String</td>
+            <td>The `href` HTML attribute</td>
+        </tr>
+        <tr>
+            <td>data-{attribute}</td>
+            <td>String</td>
+            <td>Any data-attribute</td>
+        </tr>
+        <tr>
+            <td>on{event}</td>
+            <td>Function</td>
+            <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a></td>
+        </tr>
+    </tbody>
+</table>
+
 ### `<Component>`
+
+A component forms up with other components (typically) to form a Module.
+
+```jsx
+<Module name='myModule'>
+    <Component name='myComponent'>...</Component>
+    <Component name='myOtherComponent'>...</Component>
+</Module
+```
+
+#### Props
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Prop</th>
+            <th>Type</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>name</td>
+            <td>String</td>
+            <td>The name of the component</td>
+        </tr>
+        <tr>
+            <td>tag</td>
+            <td>String</td>
+            <td>HTML tag to use when rendering the module</td>
+        </tr>
+        <tr>
+            <td>modifiers</td>
+            <td>Array</td>
+            <td>Modifiers to add to the rendered module</td>
+        </tr>
+        <tr>
+            <td>className</td>
+            <td>String</td>
+            <td>CSS classes to add to the rendered module</td>
+        </tr>
+        <tr>
+            <td>on{event}</td>
+            <td>Function</td>
+            <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers">GlobalEventHandler</a></td>
+        </tr>
+        <tr>
+            <td>{HTML Attribute}</td>
+            <td>String</td>
+            <td>Any valid HTML attribute</td>
+        </tr>
+    </tbody>
+</table>
 
 ### `<Group>`
 
+> This is an extension of the `<Component>` component
+
 ### `<Wrapper>`
+
+> This is an extension of the `<Component>` component
+
+### `Synergize`
