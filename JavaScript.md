@@ -366,7 +366,7 @@ class Accordion extends Synergize {
 }
 ```
 
-We have now isolated the `interaction interface` into a React component, leaving are JavaScript file with just the module methods (which will be called when the appropriate interaction occurs as defined by the interface).
+We have now isolated the `interaction interface` into a React component, leaving the JavaScript file with just the module methods (which will be called when the appropriate interaction occurs as defined by the interface).
 
 ### Exposing The Config
 
