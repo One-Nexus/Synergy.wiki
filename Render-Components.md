@@ -277,12 +277,12 @@ The `<Module>` component is what ultimately renders the module HTML.
         </tr>
         <tr>
             <td>before</td>
-            <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React Element</code></td>
+            <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React&nbsp;Element</code></td>
             <td>Content to render before the module</td>
         </tr>
         <tr>
             <td>after</td>
-            <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React Element</code></td>
+            <td><a href="https://reactjs.org/docs/glossary.html#elements"><code>React&nbsp;Element</code></td>
             <td>Content to render after the module</td>
         </tr>
         <tr>
