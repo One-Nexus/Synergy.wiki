@@ -238,7 +238,7 @@ What we are left with is essentially an `interaction interface` of the module, w
 * [`<Group>`](#TODO)
 * [`<Wrapper>`](#TODO)
 
-### `<Synergize>`
+### `Synergize`
 
 ### `<Module>`
 
