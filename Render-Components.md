@@ -316,7 +316,7 @@ A component forms up with other components (typically) to form a Module.
 <Module name='myModule'>
     <Component name='myComponent'>...</Component>
     <Component name='myOtherComponent'>...</Component>
-</Module
+</Module>
 ```
 
 #### Props
@@ -367,8 +367,40 @@ A component forms up with other components (typically) to form a Module.
 
 > This is an extension of the `<Component>` component
 
+```jsx
+<Group>
+    <Button>Button</Button>
+    <Button>Button</Button>
+    <Button>Button</Button>
+</Group>
+```
+
+###### Output
+
+```html
+<div class="button_group">
+    <button class="button">Button</button>
+    <button class="button">Button</button>
+    <button class="button">Button</button>
+</div>
+```
+
 ### `<Wrapper>`
 
 > This is an extension of the `<Component>` component
+
+```jsx
+<Wrapper>
+    <Header>...</Header>
+</Wrapper>
+```
+
+###### Output
+
+```html
+<div class="header_wrapper">
+    <header class="header">...</header>
+</div>
+```
 
 ### `Synergize`
