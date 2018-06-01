@@ -369,13 +369,15 @@ A component forms up with other components (typically) to form a Module.
 
 ```jsx
 <Group>
-    <Button>Button</Button>
-    <Button>Button</Button>
-    <Button>Button</Button>
+    <Module name='button'>Button</Module>
+    <Module name='button'>Button</Module>
+    <Module name='button'>Button</Module>
 </Group>
 ```
 
 ###### Output
+
+> If the `name` property of a Module/Component is a valid HTML tag, then it will render as that tag
 
 ```html
 <div class="button_group">
