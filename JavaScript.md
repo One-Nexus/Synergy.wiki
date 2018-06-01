@@ -322,7 +322,7 @@ Of course, this is only hypothetical. You may still want to keep your methods lo
 
 ### Exposing The Methods
 
-If using Synergy with React ([learn more](#TODO)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component. This means we can remove the `Synergy()` function (the `interaction interface`) from the `accordion` function:
+If using Synergy with React ([learn more](Render-Components)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component. This means we can remove the `Synergy()` function (the `interaction interface`) from the `accordion` function:
 
 ```js
 function accordion() {
