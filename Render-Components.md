@@ -172,7 +172,7 @@ Accordion.defaultProps = {
     name: 'accordion'
 };
 
-class Accordion extends Synergize {
+class Accordion extends React.Component {
     toggle(target) {
         ...
     }
