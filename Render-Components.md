@@ -296,7 +296,7 @@ The `<Module>` component is what ultimately renders the module HTML.
             <td>The `href` HTML attribute</td>
         </tr>
         <tr>
-            <td>data-{attribute}</td>
+            <td>data—{attribute}</td>
             <td>String</td>
             <td>Any data-attribute</td>
         </tr>
