@@ -232,6 +232,12 @@ What we are left with is essentially an `interaction interface` of the module, w
 
 ## API
 
+* [`<Synergize>`](#TODO)
+* [`<Module>`](#TODO)
+* [`<Component>`](#TODO)
+* [`<Group>`](#TODO)
+* [`<Wrapper>`](#TODO)
+
 ### `<Synergize>`
 
 ### `<Module>`
