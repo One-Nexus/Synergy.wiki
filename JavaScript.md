@@ -389,7 +389,7 @@ function accordion(custom) {
 ```js
 // Call the `accordion` function before `ReactDOM.Render`
 accordion({
-    customValue: 'fizzBuzz'
+    enableResolution: '600px'
 });
 
 ReactDOM.Render(...);
@@ -403,8 +403,8 @@ class Accordion extends Synergize {
         // retrieves the value from the `window.Synergy.modules.accordion.config` object
         console.log(this.config);
 
-        // returns 'fizzBuzz'
-        console.log(this.config.customValue);
+        // returns '600px'
+        console.log(this.config.enableResolution);
 
         return (
             ...
