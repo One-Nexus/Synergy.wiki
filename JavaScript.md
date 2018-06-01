@@ -366,6 +366,8 @@ class Accordion extends Synergize {
 }
 ```
 
+We have now isolated the `interaction interface` into a React component, leaving are JavaScript file with just the module methods (which will be called when the appropriate interaction occurs as defined by the interface).
+
 ### Exposing The Config
 
 You can also expose the module's config to the global `Synergy` object where it can be read by the corresponding React component.
