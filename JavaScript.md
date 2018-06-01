@@ -320,6 +320,99 @@ moduleName({
 
 Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JS file and *not* have it as configuration, but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
+### Exposing The Methods
+
+If using Synergy with React ([learn more](#TODO)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component. This means we can remove the `Synergy()` function (the `interaction interface`) from the `accordion` function:
+
+```js
+function accordion() {
+    let methods = {};
+
+    methods.toggle = function(panel) {
+        ...
+    }
+
+    // You must define `window.Synergy.modules`
+    // as an object before attempting this
+    window.Synergy.modules.accordion = { methods };
+}
+```
+
+```js
+// Call the `accordion` function before `ReactDOM.Render`
+accordion();
+
+ReactDOM.Render(...);
+```
+
+###### accordion.jsx
+
+> In the below code, `this.toggle` is a reference to `window.Synergy.modules.accordion.methods.toggle`
+
+```jsx
+class Accordion extends Synergize {
+    render() {
+        return (
+            <Module {...this.props}>
+                {this.props.panels.map(({ title, content }, index) => (
+                    <Component name='panel' key={index}>
+                        <Component name='title' onClick={this.toggle}>{title}</Component>
+                        <Component name='content'>{content}</Component>
+                    </Component>
+                ))}
+            </Module>
+        )
+    }
+}
+```
+
+### Exposing The Config
+
+You can also expose the module's config to the global `Synergy` object where it can be read by the corresponding React component.
+
+```js
+import defaults from './accordion.json';
+
+function accordion(custom) {
+    const config = {...defaults, ...custom}
+
+    let methods = {};
+
+    methods.toggle = function(panel) {
+        ...
+    }
+
+    window.Synergy.modules.accordion = { methods, config };
+}
+```
+
+```js
+// Call the `accordion` function before `ReactDOM.Render`
+accordion({
+    customValue: 'fizzBuzz'
+});
+
+ReactDOM.Render(...);
+```
+
+###### accordion.jsx
+
+```jsx
+class Accordion extends Synergize {
+    render() {
+        // retrieves the value from the `window.Synergy.modules.accordion.config` object
+        console.log(this.config);
+
+        // returns 'fizzBuzz'
+        console.log(this.config.customValue);
+
+        return (
+            ...
+        )
+    }
+}
+```
+
 ## The `Synergy()` Function
 
 The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched element.
