@@ -339,7 +339,7 @@ function accordion() {
 ```
 
 ```js
-// Call the `accordion` function before `ReactDOM.Render`
+// Call the `accordion` function before rendering the accordion
 accordion();
 
 ReactDOM.Render(...);
@@ -389,7 +389,7 @@ function accordion(custom) {
 ```
 
 ```js
-// Call the `accordion` function before `ReactDOM.Render`
+// Call the `accordion` function before rendering the accordion
 accordion({
     enableResolution: '600px'
 });
