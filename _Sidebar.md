@@ -9,13 +9,3 @@
 * [Configuring a Module](https://github.com/esr360/Synergy/wiki/Configuring-a-Module)
 * [Creating a Theme](https://github.com/esr360/Synergy/wiki/Creating-a-Theme)
 * [Developing Synergy](https://github.com/esr360/Synergy/wiki/Developing-Synergy)
-
-#### Sass Mixins
-
-* [Module](Sass-Mixin-–-Module)
-* [Component](Sass-Mixin-–-Component)
-* [Modifier](Sass-Mixin-–-Modifier)
-* [Option](Sass-Mixin-–-Option)
-* [Value](Sass-Mixin-–-Value)
-* [Extend](Sass-Mixin-–-Extend)
-* [Context](Sass-Mixin-–-Context)
