@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Installation/Setup](#installationsetup)
 * [Creating a Module](#creating-a-module)
-* [The `Synergy()` Function](#the-synergy-function)
+* [API](#API)
 
 ## Overview
 
@@ -415,7 +415,7 @@ class Accordion extends Synergize {
 }
 ```
 
-## The `Synergy()` Function
+## API
 
 The `Synergy()` function accepts an input which will match one or more elements in the DOM, and a callback parameter will act upon each matched element.
 
