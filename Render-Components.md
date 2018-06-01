@@ -377,7 +377,7 @@ A component forms up with other components (typically) to form a Module.
 
 ###### Output
 
-> If the `name` property of a Module/Component is a valid HTML tag, then it will render as that tag
+> If the `name` property of a Module is a valid HTML tag, then it will render as that tag
 
 ```html
 <div class="button_group">
@@ -393,7 +393,7 @@ A component forms up with other components (typically) to form a Module.
 
 ```jsx
 <Wrapper>
-    <Header>...</Header>
+    <Module name='header'>...</Module>
 </Wrapper>
 ```
 
