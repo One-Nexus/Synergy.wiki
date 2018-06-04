@@ -132,11 +132,11 @@ ReactDOM.render(<Accordion panels={panels} />, document.getElementById('react'))
 
 A module `interaction method` can be added in several ways:
 
-* [Import Interaction Method](#TODO)
-* [Define Interaction Method](#TODO)
-* [Using Classes](#TODO)
-* [Using Classes with Dynamic Methods](#TODO)
-* [Using React State & Refs](#TODO)
+* [Import Interaction Method](#import-interaction-method)
+* [Define Interaction Method](#define-interaction-method)
+* [Using Classes](#using-classes)
+* [Using Classes with Dynamic Methods](#dynamic-methods--configuration)
+* [No Method - Using React State & Refs](#using-react-state--refs)
 
 #### Import Interaction Method
 
