@@ -220,9 +220,7 @@ Accordion.defaultProps = {
 };
 
 class Accordion extends Synergize {
-    constructor(props) {
-        super(props);
-
+    render() {
         // Outputs anything found under `window.Synergy.modules.accordion.config`
         console.log(this.config);
 
@@ -231,9 +229,7 @@ class Accordion extends Synergize {
 
         // References a method from `this.methods` ex: `this.toggle` 
         console.log(this[method]);
-    }
 
-    render() {
         return (
             <Module {...this.props}>
                 {this.props.panels.map(({ title, content }, index) => (
