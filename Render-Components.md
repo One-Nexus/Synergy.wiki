@@ -148,9 +148,14 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 ###### Or Define Your Own
 
+> Tip: get desired parent component from target via `event.target.closest.component(componentName)` (which would be the same as `event.target.closest('[data-component="componentName"]')`)
+
 ```jsx
-const toggle = target => {
-    ...    
+const toggle = event => {
+    const panel = event.target.closest.component('panel');
+    const operator = panel.modifier('active') ? 'unset' : 'set';
+
+    panel.modifier('active', operator);   
 };
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
@@ -173,8 +178,11 @@ Accordion.defaultProps = {
 };
 
 class Accordion extends React.Component {
-    toggle(target) {
-        ...
+    toggle(event) {
+        const panel = event.target.closest.component('panel');
+        const operator = panel.modifier('active') ? 'unset' : 'set';
+
+        panel.modifier('active', operator); 
     }
 
     render() {
@@ -231,6 +239,55 @@ class Accordion extends Synergize {
 ```
 
 What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
+
+### Using React State
+
+```jsx
+Accordion.defaultProps = {
+    name: 'accordion'
+};
+
+class Accordion extends React.Component {
+    constructor(props) {
+        super(props);
+
+        // Setup panels array
+        this.panels = [];
+
+        // Set default state
+        this.state = { activePanel: null };
+    }
+
+    toggle(index) {
+        this.setState({ 
+            activePanel: (this.panels[index] === this.state.activePanel) ? null : this.panels[index]
+        });
+    }
+
+    isActive(index) {
+        return (this.panels[index] === this.state.activePanel) ? true : false;
+    }
+
+    render() {
+        return (
+            <Module {...this.props}>
+                {this.props.panels.map(({ title, content }, index) => (
+                    <Component name='panel' 
+                        key={index} 
+                        ref={ref => this.panels[index] = ref}
+                        modifiers={this.isActive(index) ? 'active' : false}
+                    >
+                        <Component name='title' onClick={this.toggle.bind(this, index)}>
+                            {title}
+                        </Component>
+                        <Component name='content'>{content}</Component>
+                    </Component>
+                ))}
+            </Module>
+        )
+    }
+}
+```
 
 ## API
 
