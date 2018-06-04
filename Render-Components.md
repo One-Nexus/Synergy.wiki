@@ -130,6 +130,16 @@ ReactDOM.render(<Accordion panels={panels} />, document.getElementById('react'))
 
 > [learn More](Module-Interactions) about module interactions
 
+A module `interaction method` can be added in several ways:
+
+* [Import Interaction Method](#TODO)
+* [Define Interaction Method](#TODO)
+* [Using Classes](#TODO)
+* [Using Classes with Dynamic Methods](#TODO)
+* [Using React State & Refs](#TODO)
+
+#### Import Interaction Method
+
 ```jsx
 ...
 import { toggle } from './accordion.js';
@@ -146,7 +156,7 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
-###### Or Define Your Own
+#### Define Interaction Method
 
 > Tip: get desired parent component from target via `event.target.closest.component(componentName)` (which would be the same as `event.target.closest('[data-component="componentName"]')`)
 
@@ -170,7 +180,7 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
-### Using Classes
+#### Using Classes
 
 ```jsx
 Accordion.defaultProps = {
@@ -200,7 +210,7 @@ class Accordion extends React.Component {
 }
 ```
 
-### Dynamic Methods & Configuration
+#### Dynamic Methods & Configuration
 
 > [Learn how](JavaScript#exposing-the-methods) to expose methods to React components
 
@@ -240,7 +250,9 @@ class Accordion extends Synergize {
 
 What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
 
-### Using React State & Refs
+#### Using React State & Refs
+
+> The below example is just a proof-of-concept showing how to achieve the same functionality as a method by using native React tools, leaving Synergy to only handle the raw rendering the of HTML output.
 
 ```jsx
 Accordion.defaultProps = {
