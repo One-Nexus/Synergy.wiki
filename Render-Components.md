@@ -240,7 +240,7 @@ class Accordion extends Synergize {
 
 What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
 
-### Using React State
+### Using React State & Refs
 
 ```jsx
 Accordion.defaultProps = {
