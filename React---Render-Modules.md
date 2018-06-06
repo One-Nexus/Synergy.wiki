@@ -82,8 +82,8 @@ With Synergy imported, it's now possible to create a module using the Synergy JS
 ```jsx
 <Module name='accordion'>
     <Component name="panel">
-        <Component name="title">Foo</Component>
-        <Component name="content">Bar</Component>
+        <Component name="title">foo</Component>
+        <Component name="content">bar</Component>
     </Component>
     <Component name="panel">
         <Component name="title">fizz</Component>
@@ -206,16 +206,21 @@ The `<Module>` component is what ultimately renders the module HTML.
     </tbody>
 </table>
 
+###### Example
+
+```jsx
+<Module name='alert'>Alert</Module>
+```
+
+###### Output
+
+```jsx
+<div class="alert">Alert</div>
+```
+
 ### `<Component>`
 
 A component forms up with other components (typically) to form a Module.
-
-```jsx
-<Module name='myModule'>
-    <Component name='myComponent'>...</Component>
-    <Component name='myOtherComponent'>...</Component>
-</Module>
-```
 
 #### Props
 
@@ -260,6 +265,36 @@ A component forms up with other components (typically) to form a Module.
         </tr>
     </tbody>
 </table>
+
+###### Example
+
+```jsx
+<Module name='accordion'>
+    <Component name="panel">
+        <Component name="title">foo</Component>
+        <Component name="content">bar</Component>
+    </Component>
+    <Component name="panel">
+        <Component name="title">fizz</Component>
+        <Component name="content">buzz</Component>
+    </Component>
+</Module>
+```
+
+###### Output
+
+```jsx
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
 
 ### `<Group>`
 
