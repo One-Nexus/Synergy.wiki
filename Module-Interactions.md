@@ -1,3 +1,7 @@
+* [Overview](#overview)
+* [Adding an Interaction (HTML + JS)](#)
+* [Adding an Interaction (React)](#)
+
 A `module interaction` is a method that is called when a defined `user interaction` occurs on a module or component.
 
 Example interactions/methods:
