@@ -1,484 +1,144 @@
-> Checkout the [Creating a Module](Creating-a-Module) page before getting started
+This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering. The example theme will be called `harmony` and will consist of the following modules:
 
-All JavaScript for this example will be written in ES6 using imports and exports. The project will consist of 4 modules and 1 theme. The complete folder structure will be as follows:
+* Button
+* Accordion
+* Grid
+* Colors
+* Typography
+
+> This example is for demonstration purposes only. For brevity, some parts of code will be left out.
+
+## File Structure
 
 ```
 |-- modules
-|   |-- buttons
-|   |   |-- _buttons.scss
+|   |-- accordion
+|   |   |-- accordion.js
+|   |   |-- accordion.json
+|   |   |-- accordion.jsx
+|   |   |-- accordion.scss
+|   |-- button
+|   |   |-- button.json
+|   |   |-- button.jsx
+|   |   |-- button.scss
+|   |-- colors
+|   |   |-- colors.js
+|   |   |-- colors.json
+|   |   |-- colors.scss
 |   |-- grid
-|   |   |-- _grid.scss
 |   |   |-- grid.js
 |   |   |-- grid.json
-|   |-- header
-|   |   |-- _header.scss
-|   |   |-- header.js
-|   |   |-- header.json
+|   |   |-- grid.scss
 |   |-- typography
-|   |   |-- _typography.scss
+|   |   |-- typography.js
+|   |   |-- typography.json
+|   |   |-- typography.scss
 |-- themes
-|   |-- Buzz
-|   |   |-- theme.scss
+|   |-- harmony
 |   |   |-- theme.js
 |   |   |-- theme.json
-|-- _app.scss
-|-- app.js
+|   |   |-- theme.scss
+|-- app.scss
+|-- app.jsx
 ```
 
-The goal is to be able to configure all modules via `themes/Buzz/theme.json`. From the above structure it can be seen that not all modules have a `.json` file, which is where a module's default configuration is stored. This is only required if access to the configuration is required in both the app's JavaScript and Sass realms. Otherwise, the default configuration can be contained within the module's `.scss` file.
+The goal is to be able to configure any UI aspect of your app via `themes/harmony/theme.json`.
 
-#### Inside _app.scss
+## Setup The App
 
-Firstly, Synergy is imported, followed by each module.
+### app.scss
 
 ```scss
-// Synergy
-@import 'src/scss/synergy';
+@import 'PATH/TO/synergy';
 
-// Modules
-@import 'modules/typography/typography';
-@import 'modules/buttons/buttons';
+// Utilities
+@import 'modules/colors/colors';
 @import 'modules/grid/grid';
-@import 'modules/header/header';
+@import 'modules/typography/typography';
+
+// Elements
+@import 'modules/accordion/accordion';
+@import 'modules/button/button';
+
+// Theme
+@import 'themes/harmony/theme';
 ```
 
-#### Inside app.js
+### app.jsx
 
-```js
-import { Synergy } from 'Synergy';
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom';
 
-import { grid } from './modules/grid/grid';
-import { header } from './modules/header/header';
+// Utilities
+import colors from './modules/colors/colors';
+import grid from './modules/grid/grid';
+import typography from './modules/typography/typography';
 
-export { Synergy, grid, header }
+// Elements
+import accordion from './modules/accordion/accordion.js';
+import button from './modules/accordion/button.js';
+
+// Theme
+import harmony from './themes/harmony/harmony';
+
+// React Components
+import Accordion from './modules/accordion/accordion.jsx';
+import Button from './modules/accordion/button.jsx';
+
+// App to Render
+const App = () => {
+    // Call the theme to expose configuration
+    harmony({ colors, grid, typography, accordion, button });
+
+    return (
+        <div>
+            <Accordion panels={...} />
+            <Button>My Synergy Button</Button>
+            <Button round success>My Custom Button</Button>
+        </div>
+    )
+};
+
+// Render App
+ReactDOM.render(<App />, document.getElementById('root'));
 ```
 
-#### Inside themes/Buzz/theme.scss
-
-The first thing to do is import the app (you can also easily reverse how this works, and import the themes inside `app.scss`). Then the theme's config is imported (which, thanks to node-sass-json-importer, will be accessible via the `$app` variable) and each module is included to output the CSS based off the config from `theme.json`.
+### theme.scss
 
 ```scss
-@import '../../app';
+// Config
 @import 'theme.json';
 
-@include typography(map-get($app, 'typography'));
+// Utilities
+@include colors();
+@include grid();
+@include typography();
 
-@include buttons(map-get($app, 'buttons'));
-
-@include grid(map-get($app, 'grid'));
-
-@include header(map-get($app, 'header'));
+// Elements
+@include accordion();
+@include button();
 ```
 
-#### Inside themes/Buzz/theme.js
-
-The theme's config is imported as well as the `app.js` exports. Each module's main function is called, passing the values from `theme.json` as parameters.
+### theme.js
 
 ```js
-import * as app from '../../app';
-import config from './theme.json';
+// Config
+import defaults from './theme.json';
 
-app.grid('grid', config.app.grid);
+export default function(custom) {
+    const options = Object.assign(defaults.theme, custom);
 
-app.header('header', config.app.header);
-```
-
-#### Inside themes/Buzz/theme.json
-
-Each module must live under the parent `app` object. This is where custom config will be passed to each module later on (when this file is imported into a Sass file, the values will be accessible from the `$app` variable).
-
-```json
-{
-    "app": {
-        "typography": {},
-        "buttons": {},
-        "grid": {},
-        "header": {},
-    }
+    custom.colors(options.colors);
 }
 ```
 
-### Typography Module
+## Accordion
 
-#### Inside _typography.scss
+## Button
 
-Because we don't need to access these values in the JavaScript, the default configuration for this module will be stored in this file.
+## Colors
 
-```scss
-@mixin typography($custom: ()) {
+## Grid
 
-    $typography: config((
-        'colors':(
-            'primary'   : blue,
-            'secondary' : green
-        ),
-        'sizes':(
-            'small'     : 0.8em,
-            'regular'   : 1em,
-            'large'     : 1.4em           
-        )
-    ), $custom) !global;
-
-} // @mixin typography
-
-@function color($color) {
-    @return option($typography, 'colors', $color);
-}
-
-@function size($size) {
-    @return option($typography, 'sizes', $size);
-}
-```
-
-### Buttons Module
-
-#### Inside _buttons.scss
-
-Because we don't need to access these values in the JavaScript, the default configuration for this module will be stored in this file.
-
-```scss
-@mixin buttons($custom: ()) {
-
-    $buttons: config((
-        'line-height'  : 1.4,
-        'side-spacing' : 0.5em,
-        'background'   : grey,
-        'color'        : white,
-        'round-radius' : 0.4em
-    ), $custom);
-
-    @include module('button') {
-
-        // Core Styles
-        //*********************************************************
-
-        display: inline-block;
-        padding: 0 this('side-spacing');
-
-        // Modifiers
-        //*********************************************************
-
-        // Patterns
-        
-        @include modifier('round') {
-            border-radius: this('round-radius');
-        }
-
-        @include modifier('block') {
-            display: block;
-        }
-
-        // Colors
-
-        @include modifier('primary') {
-            background: color('primary');
-        }
-
-        @include modifier('secondary') {
-            background: color('secondary');
-        }
-
-        // Sizes
-
-        @include modifier('small') {
-            font-size: size('small'); 
-        }
-
-        @include modifier('large') {
-            font-size: size('large'); 
-        }
-
-        // Semantic Styles
-
-        @include modifier('purchase') {
-            @include extend(('round', 'primary', 'large'));
-        }
-
-    } // module(button)
-
-}
-```
-
-### Grid Module
-
-#### Inside grid.json
-
-```json
-{
-    "grid": {
-        "name": "grid",
-        "breakpoints": {
-            "break-0" : "0px",
-            "break-1" : "460px",
-            "break-2" : "720px",
-            "break-3" : "940px",
-            "break-4" : "1200px",
-            "break-5" : "1400px"            
-        }
-    }
-}
-```
-
-#### Inside _grid.scss
-
-Perhaps in a real project this file may serve more purpose, but for this example it's only use is to globally expose the breakpoint values to other modules.
-
-```scss
-@import 'grid.json';
-// Default config is now accessible via the $grid variable
-
-@mixin grid($custom: ()) {
-    $grid: config($grid, $custom) !global;
-}
-
-@function breakpoint($breakpoint) {
-    @return map-get-deep($grid, 'breakpoints', $breakpoint);
-}
-```
-
-This now means other modules can access the theme's breakpoint values via the `breakpoint()` function defined above:
-
-```scss
-@media (min-width: breakpoint('break-3')) {
-    ...
-}
-```
-
-#### Inside grid.js
-
-And likewise for the corresponding JavaScript file, there is little going on other than merging the default config with custom values and exposing the new breakpoint values to be used by other modules.
-
-```js
-import * as app from '../../app';
-import defaults from './grid.json';
-
-export function grid(els, custom) {
-    app.config.grid = app.Synergy.deepextend(defaults.grid, custom);
-};
-```
-
-This now means other modules can access the theme's breakpoint values:
-
-```js
-import * as app from '../../app';
-
-const breakpoint_tablet = app.config.grid.breakpoints['break-3'];
-```
-
-Allowing you to do things like:
-
-```js
-function breakpoint(media, value) {
-    return window.matchMedia(`(${media}: ${app.config.grid.breakpoints[value]})`).matches;
-}
-
-if (breakpoint('min-width', 'break-3')) {
-    ...
-}
-```
-
-### Header Module
-
-#### Inside header.json
-
-This is where the default configuration for the header module will be stored.
-
-> Notice how we can use the earlier defined color() function from the typography module as a value
-
-```json
-{
-    "header": {
-        "name": "header",
-        "background" : "color(primary)",
-        "top": "50px",
-        "disable-top": "break-5",
-        "dark": false,
-        "dark-color": "rgba(black, 0.8)",
-        "side": {
-            "enabled": false,
-            "width": "100%"
-        }
-    }
-}
-```
-
-#### Inside _header.scss
-
-```scss
-@import 'header.json';
-// Default config is now accessible via the $header variable
-
-@mixin header($custom: ()) {
-
-    $header: config($header, $custom);
-
-    // Module
-    //*************************************************************
-
-    @include module() {
-
-        // Core Styles
-        //*********************************************************
-
-        @media (max-width: this('disable-top')) { 
-            margin-top: this('top');
-        }
-
-        // Settings
-        //*********************************************************
-
-        @include option('dark') {
-            background: this('dark-color');   
-        }
-
-        @include option('side') {
-            @media (min-width: breakpoint('break-3')) {
-                // Core Side-Header Styles
-                position: fixed;
-                top: 0;
-                width: this('side', 'width');
-                z-index: 99;
-                @include value('left') {
-                    left: 0;
-                }
-                @include value('right') {
-                    right: 0;
-                }
-            }
-        }
-
-    } // module('header')
-
-}
-```
-
-#### Inside header.js
-
-This example doesn't really provide any UI effects for the header, it's just to demonstrate how to set up the JS file for a module, and how to access and export the config.
-
-```js
-import * as app from '../../app';
-import defaults from './header.json';
-
-export function header(els, custom) {
-
-    app.Synergy(els, function(header, options) {
-        const offest = options.top
-
-        if (options.side.enabled) {
-            console.log('Side header is enabled');
-        }
-
-        if (options.dark || app.Synergy(header).modifier('dark')) {
-            console.log('Header is dark');
-        }
-    }, defaults, custom);
-
-};
-```
-
-### Returning to theme.json
-
-With all the files setup, `theme.scss` and `theme.js` can be sent to their respective compilers/transpilers to be (pre)processed. Each module will have their default values. In order to pass custom configuration to the theme, the values are passed to `theme.json`:
-
-```json
-{
-    "app": {
-        "typography": {
-            "colors": {
-                "primary": "purple",
-                "secondary": "blue"
-            }
-        },
-        "buttons": {
-            "line-height": "24px"
-        },
-        "grid": {
-            "breakpoints": {
-                "break-3": "980px",
-                "break-6": "1860px"
-            }
-        },
-        "header": {
-            "dark": true,
-            "top": "20px",
-            "disable-top": "break-6",
-            "side": {
-                "enabled": "left"
-            }
-        }
-    }
-}
-```
-
-The values are merged recursively, meaning you only have to re-define the values you are changing.
-
-### CSS Output
-
-Passing theme.scss through our Sass compiler yields the following CSS:
-
-```css
-.button, [class*="button-"] {
-    display: inline-block;
-    line-height: 24px;
-    padding: 0 0.5em;
-    background: grey;
-    color: white;
-}
-[class*="button-"][class*="-round"], 
-[class*="button-"][class*="-primary"], 
-[class*="button-"][class*="-purchase"] {
-    border-radius: 0.4em;
-}
-[class*="button-"][class*="-block"] {
-    display: block;
-}
-[class*="button-"][class*="-primary"], 
-[class*="button-"][class*="-purchase"] {
-    background: purple;
-}
-[class*="button-"][class*="-secondary"] {
-    background: blue;
-}
-[class*="button-"][class*="-small"] {
-    font-size: 0.8em;
-}
-[class*="button-"][class*="-large"], 
-[class*="button-"][class*="-purchase"] {
-    font-size: 1.4em;
-}
-
-.header, [class*="header-"] {
-    background: purple;
-}
-
-@media (max-width: 1860px) {
-    .header, [class*="header-"] {
-        margin-top: 0;
-    }
-}
-
-.header, [class*="header-"], 
-[class*="header-"][class*="-dark"] {
-    background: rgba(0, 0, 0, 0.8);
-}
-
-@media (min-width: 980px) {
-    .header, [class*="header-"], 
-    [class*="header-"][class*="-side"] {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        z-index: 99;
-    }
-    .header, [class*="header-"], 
-    [class*="header-"][class*="-side"][class*="-left"] {
-        left: 0;
-    }
-    [class*="header-"][class*="-side"][class*="-right"] {
-        right: 0;
-    }
-}
-```
-
-Every configurable aspect of your project can now quickly and easily be changed from just one file, whilst retaining a completely modular architecture.
+## Typography
