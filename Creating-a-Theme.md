@@ -87,9 +87,9 @@ import Accordion from './modules/accordion/accordion.jsx';
 import Button from './modules/accordion/button.jsx';
 
 // App to Render
-const App = () => {
+const App = ({ theme }) => {
     // Call the theme to expose configuration
-    harmony({ colors, grid, typography, accordion, button });
+    theme({ colors, grid, typography, accordion, button });
 
     return (
         <div>
@@ -101,7 +101,7 @@ const App = () => {
 };
 
 // Render App
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App theme={harmony} />, document.getElementById('root'));
 ```
 
 ### theme.scss
