@@ -1,5 +1,8 @@
 ### Requirements
 
+* Sass 3.4+
+* Node.js
+
 ### Install Via NPM
 
 > NPM modules are case sensitive; be sure to capitalise the `S` in `Synergy`
@@ -100,8 +103,8 @@ sass: {
 
 ```js
 gulp.task('sass', function () {
- return gulp.src('/PATH/TO/app.scss ')
-   .pipe(sass({require: 'sass-json-vars'}).on('error', sass.logError))
-   .pipe(gulp.dest('./css'));
+   return gulp.src('/PATH/TO/app.scss ')
+       .pipe(sass({require: 'sass-json-vars'}).on('error', sass.logError))
+       .pipe(gulp.dest('./css'));
 });
 ```
