@@ -4,10 +4,10 @@ Synergy used to be a library for [writing sane and modular Sass](https://github.
 
 Synergy is a unique collection of tools and can be used to solve many different problems in many different ways. Some of the main offerings of Synergy are:
 
-* [Create configurable modules]()
-* [Create themes]()
-* [Smarter selectors & dryer markup]()
-* [Render modules using React]()
+* [Create configurable modules](#create-configurable-modules)
+* [Create themes](#create-themes)
+* [Smarter selectors & dryer markup](#smarter-selectors--dryer-markup)
+* [Render modules using React](render-modules-using-react)
 
 ### Create Configurable Modules
 
@@ -96,7 +96,7 @@ panels-list__item--blog--featured--no-summary--image
 
 Synergy takes advantage of CSS attribute wildcard selectors. By looking for classes which contain certain strings as opposed to looking for specific classes, your markup can be much more flexible, allowing you to chain modifiers and components, removing the need for any repetition (i.e. no more 'button button--large button--round').
 
-### Render Components Using React
+### Render Modules Using React
 
 ```jsx
 import React from 'react';
