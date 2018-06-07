@@ -1,8 +1,6 @@
-##### Requirements
+### Requirements
 
-* Ruby or [Node.js](https://nodejs.org/en/)
-
-#### Install Via NPM
+### Install Via NPM
 
 > NPM modules are case sensitive; be sure to capitalise the `S` in `Synergy`
 
@@ -10,66 +8,59 @@
 npm install Synergy --save
 ```
 
-#### Install Via Git Clone
-
-```
-git clone https://github.com/esr360/Synergy.git
-```
-
-#### Install As Git Submodule
-
-```
-git submodule add https://github.com/esr360/Synergy.git vendor
-```
-
-#### Download
+### Download
 
 > [Download _synergy.scss](https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss)
 
 > [Download synergy.web.min.js](https://github.com/esr360/Synergy/blob/master/dist/synergy.web.min.js)
 
----
+### Sass Setup
 
-Once installed, Synergy needs to be imported into your project:
-
-#### Sass
-
-```css
-@import 'PATH/TO/Synergy/dist/synergy';
+```scss
+@import '../PATH/TO/synergy';
 ```
 
-#### JavaScript (skip if you are loading `synergy.web.min.js` manually)
+### JavaScript Setup
 
 ```js
 import { Synergy } from 'Synergy';
-// Or if you want to render components with React:
-import { Synergy, Module, Component } from 'Synergy';
 ```
 
-Or:
+### React Setup
+
+###### Basic
 
 ```js
-const Synergy = require('Synergy').Synergy;
-//And if you want to render components with React:
-const Module = require('Synergy').Module;
-const Component = require('Synergy').Component;
+import { Module, Component } from 'Synergy';
+```
+
+###### Complete
+
+```js
+import { 
+    Synergize, 
+    Module, 
+    Component, 
+    Group, 
+    Wrapper 
+} from 'Synergy';
 ```
 
 ---
 
 If you intended to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
 
-##### Node-Sass
+### Node-Sass
 
 > npm install --save-dev node-sass-json-importer
 
-###### CLI
+##### CLI
 
 ```
 node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist/node-sass-json-importer.js
 ```
 
-###### Webpack
+##### Webpack
 
 ```
 {
@@ -82,17 +73,17 @@ node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist
 }
 ```
 
-##### Ruby Sass
+### Ruby Sass
 
 > gem install sass-json-vars
 
-###### CLI
+##### CLI
 
 ```
 sass /PATH/TO/app.scss -r sass-json-vars
 ```
 
-###### Grunt
+##### Grunt
 
 ```js
 sass: {
@@ -105,7 +96,7 @@ sass: {
 }
 ```
 
-###### Gulp
+##### Gulp
 
 ```js
 gulp.task('sass', function () {
