@@ -1,72 +1,30 @@
-### 1. Smarter Selectors & Dryer Markup
+Synergy used to be a library for [writing sane and modular Sass](https://github.com/esr360/Synergy/tree/1.0.0). Today Synergy offers tools for creating modular and configurable UI components in [Sass](https://github.com/esr360/Synergy/wiki/Sass), [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript) and [React](https://github.com/esr360/Synergy/wiki/Using-With-React). Synergy's core philosophy is to be as DRY and extensible as possible to allow for easy maintenance and scaling.
 
-Using BEM ([example source](http://eu.battle.net/heroes/en/)):
+## So Why Use Synergy?
 
-```
-panels-list__item panels-list__item--blog panels-list__item--featured panels-list__item--no-summary panels-list__item--image
-```
+Synergy is a unique collection of tools and can be used to solve many different problems in many different ways. Some of the main offerings of Synergy are:
 
-Using Synergy:
+* [Create configurable modules]()
+* [Create themes]()
+* [Smarter selectors & dryer markup]()
+* [Render modules using React]()
 
-```
-panelsList_item-blog-featured-noSummary-image
-```
+### Create Configurable Modules
 
-Using Synergy with original BEM syntax:
+> [View example](https://github.com/esr360/Synergy/tree/release/3.10.0#example)
 
-```
-panels-list__item--blog--featured--no-summary--image
-```
+Synergy can be used to create modules using [Sass](https://github.com/esr360/Synergy/wiki/Sass#creating-a-module), [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript#creating-a-module) and [React](https://github.com/esr360/Synergy/wiki/Using-With-React#creating-a-module) that all have a [single source of configuration](https://github.com/esr360/Synergy/wiki/Configuring-a-Module#shared-configuration) in the form of a JSON file. Modules can be configured to add [modifiers](https://github.com/esr360/Synergy/wiki/What-Is-a-Modifier) and apply any other cosmetic styles to [modules](https://github.com/esr360/Synergy/wiki/What-Is-a-Module) and [components](https://github.com/esr360/Synergy/wiki/What-Is-a-Component). Configuration can be used to contain any value or property you like where you can then make use of it within your module's `.scss`, `.js` and `.jsx` files.
 
-Synergy takes advantage of CSS attribute wildcard selectors. By looking for classes which contain certain strings as opposed to looking for specific classes, your markup can be much more flexible, allowing you to chain modifiers and components, removing the need for any repetition (i.e. no more 'button button--large button--round').
-
-### 2. Configurable Modules
-
-Configure your modules without touching the source code. Call the Sass mixin and pass your options to it, leaving the module's source code untouched, allowing you to easily change options and styles.
-
-```scss
-@mixin buttons($custom: ()) {
-    
-    // Default module configuration
-    $buttons: config((
-        'padding': 8px,
-        'radius' : 6px
-    ), $custom);
-    
-    @include module('button') {
-        display: inline-block;
-        padding: this('padding');
-        border-radius: this('radius');
-    }
-
-}
-
-@include buttons((
-    'padding': 0.75em,
-    'radius' : 3px
-));
-```
-
-#### CSS Output
-
-```css
-.button, [class*="button-"] {
-    display: inline-block;
-    padding: 0.75em;
-    border-radius: 3px;
-}
-```
-
-### 3. Share Configuration with JavaScript
+###### Example of shared configuration
 
 Given a folder structure similar to the following:
 
 ```
 |-- modules
 |   |-- grid
-|   |   |-- _grid.scss
 |   |   |-- grid.js
 |   |   |-- grid.json
+|   |   |-- grid.scss
 ```
 
 Inside `grid.json`:
@@ -86,7 +44,7 @@ Inside `grid.json`:
 }
 ```
 
-Inside `_grid.scss`:
+Inside `grid.scss`:
 
 ```sass
 @import 'grid.json'; // config is now accessible under the `$grid` variable
@@ -110,11 +68,38 @@ if (window.matchMedia(`(min-width: ${breakpoint_tablet})`).matches) {
 }
 ```
 
-### 4. Render Components Using React
+### Create Themes
+
+> [View example](https://github.com/esr360/Synergy/wiki/Creating-a-Theme)
+
+Synergy can be used to create themes allowing you to customise your modules' properties and values without touching the source code. Each theme can exist merely as a single, separate JSON file, containing your customized properties/values. Depending on how you structure your modules, you could make the same webpage look unrecognisable by tweaking a few values in a JSON file, with no risk of breaking anything.
+
+### Smarter Selectors & Dryer Markup
+
+Using BEM ([example source](http://eu.battle.net/heroes/en/)):
+
+```
+panels-list__item panels-list__item--blog panels-list__item--featured panels-list__item--no-summary panels-list__item--image
+```
+
+Using Synergy:
+
+```
+panelsList_item-blog-featured-noSummary-image
+```
+
+Using Synergy with original BEM syntax:
+
+```
+panels-list__item--blog--featured--no-summary--image
+```
+
+Synergy takes advantage of CSS attribute wildcard selectors. By looking for classes which contain certain strings as opposed to looking for specific classes, your markup can be much more flexible, allowing you to chain modifiers and components, removing the need for any repetition (i.e. no more 'button button--large button--round').
+
+### Render Components Using React
 
 ```jsx
 import React from 'react';
-import ReactDOM from 'react-dom';
 import { Module, Component } from 'Synergy';
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
@@ -128,20 +113,17 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
     </Module>
 );
 
-// Accordion content
-const panels = [
-    {title: 'foo', content: 'bar'},
-    {title: 'fizz', content: 'buzz'},
-];
-
-// Render Accordion
-ReactDOM.render(
-    <Accordion panels={panels} modifiers={['foo', 'bar']} />, 
-    document.getElementById('react')
+const App = () => (
+    <Accordion modifiers={['foo', 'bar']} panels={[
+        {title: 'foo', content: 'bar'},
+        {title: 'fizz', content: 'buzz'},
+    ]} />, 
 );
+
+export default App;
 ```
 
-##### Output:
+##### Render output:
 
 ```html
 <div class="accordion-foo-bar">
