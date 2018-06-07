@@ -60,7 +60,7 @@ The goal is to be able to configure any UI aspect of your app via `themes/harmon
 @import 'modules/accordion/accordion';
 @import 'modules/button/button';
 
-// Theme
+// Themes
 @import 'themes/harmony/theme';
 ```
 
@@ -79,7 +79,7 @@ import typography from './modules/typography/typography';
 import accordion from './modules/accordion/accordion.js';
 import button from './modules/accordion/button.js';
 
-// Theme
+// Themes
 import harmony from './themes/harmony/harmony';
 
 // React Components
