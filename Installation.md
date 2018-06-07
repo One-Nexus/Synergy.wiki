@@ -19,6 +19,8 @@ npm install Synergy --save
 
 ### Sass Setup
 
+> Import [this file](https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss)
+
 ```scss
 @import '../PATH/TO/synergy';
 ```
