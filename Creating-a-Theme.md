@@ -1,14 +1,15 @@
 This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering. The example theme will be called `harmony` and will consist of the following modules:
 
-* Button
 * Accordion
-* Grid
+* Button
 * Colors
-* Typography
+* Grid
 
-> This example is for demonstration purposes only. For brevity, some parts of code will be left out.
+> This example is for demonstration purposes only. For brevity, some parts of code will be left out. For more examples (and more complete examples), checkout the [Synergy theme examples](#TODO).
 
 ## File Structure
+
+Synergy is flexible enough for you to use whatever structure you like, but for this example we will assume the following:
 
 ```
 |-- modules
@@ -22,22 +23,14 @@ This page will show you how to create a theme using Synergy. The example will us
 |   |   |-- button.jsx
 |   |   |-- button.scss
 |   |-- colors
-|   |   |-- colors.js
 |   |   |-- colors.json
 |   |   |-- colors.scss
 |   |-- grid
-|   |   |-- grid.js
 |   |   |-- grid.json
 |   |   |-- grid.scss
-|   |-- typography
-|   |   |-- typography.js
-|   |   |-- typography.json
-|   |   |-- typography.scss
 |-- themes
 |   |-- harmony
-|   |   |-- theme.js
 |   |   |-- theme.json
-|   |   |-- theme.scss
 |-- app.scss
 |-- app.jsx
 ```
@@ -46,50 +39,25 @@ The goal is to be able to configure any UI aspect of your app via `themes/harmon
 
 ## Setup The App
 
-### app.scss
-
-```scss
-@import 'PATH/TO/synergy';
-
-// Utilities
-@import 'modules/colors/colors';
-@import 'modules/grid/grid';
-@import 'modules/typography/typography';
-
-// Elements
-@import 'modules/accordion/accordion';
-@import 'modules/button/button';
-
-// Themes
-@import 'themes/harmony/theme';
-```
-
 ### app.jsx
 
 ```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 
-// Utilities
-import colors from './modules/colors/colors';
-import grid from './modules/grid/grid';
-import typography from './modules/typography/typography';
-
-// Elements
-import accordion from './modules/accordion/accordion.js';
-import button from './modules/accordion/button.js';
-
-// Themes
-import harmony from './themes/harmony/harmony';
-
-// React Components
+// Modules
 import Accordion from './modules/accordion/accordion.jsx';
 import Button from './modules/accordion/button.jsx';
 
+// Themes
+import harmony from './themes/harmony/theme.json';
+
 // App to Render
 const App = ({ theme }) => {
-    // Call the theme to expose configuration
-    theme({ colors, grid, typography, accordion, button });
+    // Exposing `theme` to the window before
+    // rendering our app ensures we can safely
+    // access the values from within our modules
+    window.theme = theme;
 
     return (
         <div>
@@ -101,44 +69,80 @@ const App = ({ theme }) => {
 };
 
 // Render App
-ReactDOM.render(<App theme={harmony} />, document.getElementById('root'));
+ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 ```
 
-### theme.scss
+### app.scss
+
+> The formation of `app.scss` has deliberately been structured to resemble the corresponding `app.jsx` file
 
 ```scss
-// Config
-@import 'theme.json';
+@import 'PATH/TO/synergy';
 
-// Utilities
-@include colors();
-@include grid();
-@include typography();
+// Modules - Utilities
+@import 'modules/colors/colors';
+@import 'modules/grid/grid';
+@import 'modules/typography/typography';
 
-// Elements
-@include accordion();
-@include button();
-```
+// Modules - Elements
+@import 'modules/accordion/accordion';
+@import 'modules/button/button';
 
-### theme.js
+// Themes
+@import 'themes/harmony/theme.json';
 
-```js
-// Config
-import defaults from './theme.json';
+// App to render
+@mixin app($theme) {
+    // Utilities
+    @include colors(map-get($theme, 'colors'));
+    @include grid(map-get($theme, 'grid'));
 
-export default function(custom) {
-    const options = Object.assign(defaults.theme, custom);
-
-    custom.colors(options.colors);
+    // Elements
+    @include accordion(map-get($theme, 'accordion'));
+    @include button(map-get($theme, 'button'));
 }
+
+// Render App
+@include app($harmony);
 ```
 
 ## Accordion
 
+```scss
+```
+
+```js
+```
+
+```jsx
+```
+
+```json
+```
+
 ## Button
+
+```scss
+```
+
+```jsx
+```
+
+```json
+```
 
 ## Colors
 
+```scss
+```
+
+```json
+```
+
 ## Grid
 
-## Typography
+```scss
+```
+
+```json
+```
