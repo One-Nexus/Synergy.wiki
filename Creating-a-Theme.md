@@ -93,13 +93,16 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 
 // App to render
 @mixin app($theme) {
+    // Expose the values of `$theme` to our modules
+    $theme: $theme !global;
+
     // Utilities
-    @include colors(map-get($theme, 'colors'));
-    @include grid(map-get($theme, 'grid'));
+    @include colors();
+    @include grid();
 
     // Elements
-    @include accordion(map-get($theme, 'accordion'));
-    @include button(map-get($theme, 'button'));
+    @include accordion();
+    @include button();
 }
 
 // Render App
