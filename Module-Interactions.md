@@ -126,13 +126,13 @@ Synergy('accordion', accordion => {
 
 A module `interaction method` can be added in several ways:
 
-* [Import Interaction Method](#import-interaction-method)
-* [Define Interaction Method](#define-interaction-method)
+* [Import Existing Interaction Method](#import-existing-interaction-method)
+* [Define New Interaction Method](#define-new-interaction-method)
 * [Using Classes](#using-classes)
 * [Using Classes with Dynamic Methods](#dynamic-methods--configuration)
 * [No Method - Using React State & Refs](#using-react-state--refs)
 
-#### Import Interaction Method
+#### Import Existing Interaction Method
 
 ```jsx
 ...
@@ -150,7 +150,7 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
-#### Define Interaction Method
+#### Define New Interaction Method
 
 > Tip: get desired parent component from target via `event.target.closest.component(componentName)` (which would be the same as `event.target.closest('[data-component="componentName"]')`)
 
