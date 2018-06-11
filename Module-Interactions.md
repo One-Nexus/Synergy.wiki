@@ -45,7 +45,48 @@ Calling the above method `onClick` of `module1_component` would yield the follow
 
 ## The Interaction Interface
 
-TODO 
+The `interaction interface` (or _module interface_) is the interface which handles your modules interactions. If your module has an interaction that occurs when the module is clicked, then the `module interface` would be whatever is handling the `click` event.
+
+### Using Plain JavaScript
+
+```js
+Synergy(moduleName, el => el.addEventListener(eventName, interaction, false));
+```
+
+###### Real Example
+
+```js
+// assumes the `toggle` interaction is in scope
+Synergy('accordion', accordion => {
+    accordion.component('title', title => {
+        title.addEventListener('click', toggle, false);
+    });
+});
+```
+
+### Using React
+
+```jsx
+<Module name='moduleName' eventName={interaction} />
+```
+
+###### Real Example
+
+> When [creating a module using React](Using-With-React#creating-a-module), whatever you `render` is the `module interface`
+
+```jsx
+// assumes the `toggle` interaction is in scope
+<Module name='accordion'>
+    <Component name="panel">
+        <Component name="title" onClick={toggle}>foo</Component>
+        <Component name="content">bar</Component>
+    </Component>
+    <Component name="panel">
+        <Component name="title" onClick={toggle}>fizz</Component>
+        <Component name="content">buzz</Component>
+    </Component>
+</Module>
+```
 
 ## Adding an Interaction (HTML + JS)
 
