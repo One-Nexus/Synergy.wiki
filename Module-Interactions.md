@@ -103,7 +103,7 @@ Synergy('accordion', accordion => {
 </div>
 ```
 
-> Define a method by creating a function, and then use the `Synergy()` function to target DOM elements and call the method when appropriate ([learn more](JavaScript#creating-a-module)
+> Define a method by creating a function, and then use the `Synergy()` function to target DOM elements and call the method when appropriate ([learn more](JavaScript#creating-a-module))
 
 ```js
 // Toggle method
