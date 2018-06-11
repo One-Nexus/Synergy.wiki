@@ -129,7 +129,7 @@ export default Accordion = ({ panels, ...props }) => {
             {panels.map(({title, content}, index) => (
                 <Component name="panel" key={index}>
                     <Component name="title" onClick={interactions.toggle}>
-                        {title}
+                        <Component name='toggle' /> {title}
                     </Component>
                     <Component name="content">{content}</Component>
                 </Component>
