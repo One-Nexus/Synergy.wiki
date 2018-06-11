@@ -125,7 +125,7 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 ```js
 // Module Interactions
 export default {
-    toggle: () => this.modifier('active', this.modifier('active', 'isset') ? 'unset' : 'set');
+    toggle: () => this.modifier('active', 'toggle');
 }
 ```
 
