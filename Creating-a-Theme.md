@@ -122,7 +122,7 @@ import interactions from './accordion.js';
 
 export default Accordion = ({ panels, ...props }) => {
     // Merge default and custom config
-    const config = Object.assign(defaults, window.theme.accordion);
+    const config = Object.assign(defaults.accordion, window.theme.accordion);
 
     return (
         <Module name={config.name} {...props}>
