@@ -125,7 +125,11 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 ```js
 // Module Interactions
 export default {
-    toggle: () => this.modifier('active', 'toggle');
+    toggle: event => {
+        const panel = event.target.component('panel').closest();
+
+        panel.modifier('active', 'toggle');
+    }
 }
 ```
 
@@ -136,20 +140,23 @@ import { Synergize, Module, Component } from 'Synergy';
 import defaults from './accordion.json';
 import interactions from './accordion.js';
 
+// Merge default and custom config
+const config = Object.assign(defaults, window.theme.accordion);
+
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
     <Module name={name} modifiers={modifiers}>
         {panels.map(({title, content}, index) => (
             <Component name="panel" key={index}>
-                <Component name="title" onClick={interactions.toggle.bind(panel)}>
+                <Component name="title" onClick={interactions.toggle}>
                     {title}
                 </Component>
-                <Component name="content">
-                    {content}
-                </Component>
+                <Component name="content">{content}</Component>
             </Component>
         ))}
     </Module>
 );
+
+export default Accordion;
 ```
 
 ```json
