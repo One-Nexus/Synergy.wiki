@@ -112,12 +112,34 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 ## Accordion
 
 ```scss
+@import 'accordion.json';
+
+@mixin accordion($custom: ()) {
+    // Merge default and custom config
+    $accordion: config($accordion, $custom);
+
+    @include module {}
+}
 ```
 
 ```js
+// Module Interactions
+export default {
+    toggle: event => {
+        const panel = event.target ? event.target : this;
+        const operator = panel.modifier('active', 'isset') ? 'unset' : 'set';
+
+        panel.modifier('active', operator);
+    }
+}
 ```
 
 ```jsx
+import React from 'react';
+import { Synergize, Module, Component } from 'Synergy';
+
+import defaults from './accordion.json';
+import interactions from './accordion.js';
 ```
 
 ```json
