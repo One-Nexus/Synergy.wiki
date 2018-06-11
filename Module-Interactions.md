@@ -72,7 +72,7 @@ Synergy('accordion', accordion => {
 
 ###### Real Example
 
-> When [creating a module using React](Using-With-React#creating-a-module), whatever you `render` is the `module interface`
+> When [creating a module using React](Using-With-React#creating-a-module), whatever you return from `render` is the `module interface`
 
 ```jsx
 // assumes the `toggle` interaction is in scope
