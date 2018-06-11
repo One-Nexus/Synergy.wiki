@@ -1,11 +1,11 @@
-This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering. The example theme will be called `harmony` and will consist of the following modules:
+This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering ([view an example](#TODO) that doesn't use React). The example theme will be called `harmony` and will consist of the following modules:
 
 * Accordion
 * Button
 * Colors
 * Grid
 
-> This example is for demonstration purposes only. For brevity, some parts of code will be left out. For more examples (and more complete examples), checkout the [Synergy theme examples](#TODO).
+> [View a more commented/detailed version](Example-Uncovered) of this example
 
 ## File Structure
 
@@ -54,13 +54,11 @@ import harmony from './themes/harmony/theme.json';
 
 // App to Render
 const App = ({ theme }) => {
-    // Exposing `theme` to the window before
-    // rendering our app ensures we can safely
-    // access the values from within our modules
+    // Expose the values of `theme` to our modules
     window.theme = theme;
 
     return (
-        <div>
+        <div className='app'>
             <Accordion panels={...} />
             <Button>My Synergy Button</Button>
             <Button round success>My Custom Button</Button>
@@ -74,7 +72,7 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 
 ### app.scss
 
-> The formation of `app.scss` has deliberately been structured to resemble the corresponding `app.jsx` file
+> The formation of `app.scss` has deliberately been structured to resemble the above corresponding `app.jsx` file
 
 ```scss
 @import 'PATH/TO/synergy';
@@ -111,55 +109,141 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 
 ## Accordion
 
+### Module Interface (accordion.jsx)
+
+> [Learn More](#TODO) about module interfaces
+
+```jsx
+import React from 'react';
+import { Module, Component } from 'Synergy';
+
+import defaults from './accordion.json';
+import interactions from './accordion.js';
+
+export default Accordion = ({ panels, ...props }) => {
+    // Merge default and custom config
+    const config = Object.assign(defaults, window.theme.accordion);
+
+    return (
+        <Module name={config.name} {...props}>
+            {panels.map(({title, content}, index) => (
+                <Component name="panel" key={index}>
+                    <Component name="title" onClick={interactions.toggle}>
+                        {title}
+                    </Component>
+                    <Component name="content">{content}</Component>
+                </Component>
+            ))}
+        </Module>
+    )
+};
+```
+### Module Structure (accordion.scss)
+
+> [Learn More](#TODO) about structuring modules
+
 ```scss
 @import 'accordion.json';
 
-@mixin accordion($custom: ()) {
+@mixin accordion() {
     // Merge default and custom config
-    $accordion: config($accordion, $custom);
+    $config: config($accordion, map-get($theme, 'accordion'));
 
-    @include module {}
+    @include module {
+        @include component('panel') {
+            &:not(:last-child) {
+                margin-bottom: this('panel', 'vertical-rhythm');
+            }
+
+            @include modifier('active') {
+                @include component('toggle') {
+                    transform: rotate(90deg);
+                }
+
+                @include component('content') {
+                    display: block;
+                }
+            }
+        }
+
+        @include component('title', (
+            'display': block,
+            'cursor': pointer
+        ));
+
+        @include component('toggle', (
+            'float': right
+        ));
+
+        @include component('content', (
+            'display': none
+        ));
+    }
 }
 ```
 
+### Module Interactions (accordion.js)
+
+> [Learn More](#TODO) about module interactions
+
 ```js
-// Module Interactions
 export default {
     toggle: event => {
-        const panel = event.target.component('panel').closest();
+        const panel = event.target.closest('[data-component="panel"]');
 
         panel.modifier('active', 'toggle');
     }
 }
 ```
 
-```jsx
-import React from 'react';
-import { Synergize, Module, Component } from 'Synergy';
+### Module Configuration (accordion.json)
 
-import defaults from './accordion.json';
-import interactions from './accordion.js';
-
-// Merge default and custom config
-const config = Object.assign(defaults, window.theme.accordion);
-
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
-    <Module name={name} modifiers={modifiers}>
-        {panels.map(({title, content}, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title" onClick={interactions.toggle}>
-                    {title}
-                </Component>
-                <Component name="content">{content}</Component>
-            </Component>
-        ))}
-    </Module>
-);
-
-export default Accordion;
-```
+> [Learn More](#TODO) about module configuration
 
 ```json
+{
+    "accordion": {
+        "name": "accordion",
+        "panel": {
+            "vertical-rhythm": 0
+        },
+        "title": {
+            "background": "transparent",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "border-radius": 0,
+            "padding": "1em",
+            "transition": "0.4s",
+            "hover": {
+                "background": "#2E3882",
+                "color": "white",
+                "component(toggle)": {
+                    "color": "white"
+                }
+            },
+            "active": {
+                "background": "#2E3882",
+                "color": "white",
+                "border-color": "transparent",
+                "border-radius": 0,
+                "component(toggle)": {
+                    "color": "white"
+                }
+            }
+        },
+        "content": {
+            "background": "white",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "border-radius": 0,
+            "padding": "1.5em"
+        },
+        "toggle": {
+            "color": "rgba(black, 0.4)",
+            "transition": "0.4s"
+        }
+    }
+}
 ```
 
 ## Button
