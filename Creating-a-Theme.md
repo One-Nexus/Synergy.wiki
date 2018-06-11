@@ -125,12 +125,7 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 ```js
 // Module Interactions
 export default {
-    toggle: event => {
-        const panel = event.target ? event.target : this;
-        const operator = panel.modifier('active', 'isset') ? 'unset' : 'set';
-
-        panel.modifier('active', operator);
-    }
+    toggle: () => this.modifier('active', this.modifier('active', 'isset') ? 'unset' : 'set');
 }
 ```
 
