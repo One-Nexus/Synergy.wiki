@@ -121,7 +121,7 @@ import defaults from './accordion.json';
 import interactions from './accordion.js';
 
 export default Accordion = ({ panels, ...props }) => {
-    // Merge default and custom config
+    // merge default and custom config
     const config = Object.assign(defaults.accordion, window.theme.accordion);
 
     return (
@@ -146,7 +146,7 @@ export default Accordion = ({ panels, ...props }) => {
 @import 'accordion.json';
 
 @mixin accordion() {
-    // Merge default and custom config
+    // merge default and custom config
     $config: config($accordion, map-get($theme, 'accordion'));
 
     @include module {
