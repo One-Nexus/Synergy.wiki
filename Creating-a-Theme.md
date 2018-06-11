@@ -136,22 +136,20 @@ import { Synergize, Module, Component } from 'Synergy';
 import defaults from './accordion.json';
 import interactions from './accordion.js';
 
-export default class Accordion extends Synergize {
-    render() {
-        return (
-            <Module name={defaults.accordion.name} {...this.props}>
-                {this.props.panels.map(({ title, content }, index) => (
-                    <Component name='panel' key={index}>
-                        <Component name='title' onClick={interactions.toggle.bind(panel)}>
-                            <Component name='toggle' /> {title}
-                        </Component>
-                        <Component name='content'>{content}</Component>
-                    </Component>
-                ))}
-            </Module>
-        )
-    }
-}
+const Accordion = ({name = 'accordion', panels, modifiers}) => (
+    <Module name={name} modifiers={modifiers}>
+        {panels.map(({title, content}, index) => (
+            <Component name="panel" key={index}>
+                <Component name="title" onClick={interactions.toggle.bind(panel)}>
+                    {title}
+                </Component>
+                <Component name="content">
+                    {content}
+                </Component>
+            </Component>
+        ))}
+    </Module>
+);
 ```
 
 ```json
