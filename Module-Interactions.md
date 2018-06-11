@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [The Interaction Interface](#interaction-interface)
 * [Adding an Interaction (HTML + JS)](#adding-an-interaction-html--js)
 * [Adding an Interaction (React)](#adding-an-interaction-react)
 
@@ -41,6 +42,10 @@ Calling the above method `onClick` of `module1_component` would yield the follow
     <div class="module1_component-foo">Call Method onClick</div>
 </div>
 ```
+
+## The Interaction Interface
+
+TODO 
 
 ## Adding an Interaction (HTML + JS)
 
