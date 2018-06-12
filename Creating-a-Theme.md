@@ -416,29 +416,9 @@ export default Button = props => {
 
 Should you decide to expose the `grid` configuration to your modules' JavaScript/JSX, you can update [`app.jsx`](#appjsx) like so:
 
-```jsx
-...
-
-// Utilities
-import grid from './modules/grid/grid.json';
-
-// Themes
-import harmony from './themes/harmony/theme.json';
-
-// App to Render
-const App = ({ theme }) => {
-    // Expose the values of `theme` to our modules
-    window.theme = theme;
-
-    return (...)
-};
-
-// Use `grid` as defaults and merge with `harmony` theme
-const theme = Object.assign({ theme: grid }, harmony);
-
-// Render App
-ReactDOM.render(<App theme={ theme } />, document.getElementById('root'));
-```
+* importing `modules/grid/grid.json` into `app.jsx`
+* merging the values with `theme.json` (which is also imported in `app.jsx`)
+* pass merged values to `<App />`, where they will be attached to `window.theme`
 
 Now inside your module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
 
