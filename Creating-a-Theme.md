@@ -405,6 +405,7 @@ Should you decide to expose the `grid` configuration to your modules' JavaScript
 
 ```jsx
 ...
+
 // Utilities
 import grid from './modules/grid/grid.json';
 
