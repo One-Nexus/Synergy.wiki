@@ -416,8 +416,8 @@ export default Button = props => {
 
 Should you decide to expose the `grid` configuration to your modules' JavaScript/JSX, you can update [`app.jsx`](#appjsx) like so:
 
-* importing `modules/grid/grid.json` into `app.jsx`
-* merging the values with `theme.json` (which is also imported in `app.jsx`)
+* import `modules/grid/grid.json` into `app.jsx`
+* merge the values with `theme.json` (which is also imported in `app.jsx`)
 * pass merged values to `<App />`, where they will be attached to `window.theme`
 
 Now inside your module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
