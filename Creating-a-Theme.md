@@ -142,6 +142,11 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 @function palette($palette) {
     @return map-get($colors, $palette);
 }
+
+// Function to get desired color from specific palette
+@function color($palette, $color) {
+    @return map-get(palette($palette), $color);
+}
 ```
 
 ### colors.json
@@ -364,14 +369,14 @@ export default Button = props => {
 {
     "button": {
         "name": "button",
+        "background": "#444444",
+        "color": "white",
+        "padding": "0.65em 1em",
         "colors": "palette(brand)",
         "sizes": {
             "small": "10px",
             "medium": "14px",
             "large": "18px" 
-        },
-        "modifier(round)": {
-            "border-radius": "6px"
         }
     }
 }
@@ -443,3 +448,32 @@ const MyModule = () => {
 > The same could be done for the [`colors`](#colors) module
 
 ## Harmony
+
+```js
+{
+    "theme": {
+        "colors": {
+            "brand-1": "orange",
+            "brand-4": "#F72E8C"
+        },
+        "grid": {
+            "breakpoints": {
+                "break-3": "960px",
+                "break-6": "1600px"
+            }
+        }
+        "accordion": {
+            "title": {
+                "active": {
+                    "background": "color(brand-4)"
+                }
+            }
+        },
+        "button": {
+            "modifier(round)": {
+                "border-radius": "6px"
+            }
+        }
+    }
+}
+```
