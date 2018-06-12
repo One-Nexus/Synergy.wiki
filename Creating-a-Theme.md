@@ -35,7 +35,16 @@ Synergy is flexible enough for you to use whatever structure you like, but for t
 |-- app.jsx
 ```
 
-The goal is to be able to configure any UI aspect of your app via `themes/harmony/theme.json`.
+The goal is to be able to configure any UI aspect of your app via `themes/harmony/theme.json`:
+
+```js
+{
+    "theme": {
+        "accordion": {...}
+        "button": {...}
+    }
+}
+```
 
 ## Setup The App
 
@@ -107,6 +116,38 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 @include app($harmony);
 ```
 
+## Colors
+
+### colors.scss
+
+```scss
+@import 'colors.json';
+
+@mixin colors() {
+    // merge default and custom config
+    $colors: config($colors, map-get($theme, 'colors')) !global;
+}
+
+// Function to get desired color palette
+@function palette($palette) {
+    @return map-get($colors, $palette);
+}
+```
+
+### colors.json
+
+```json
+{
+    "colors": {
+        "brand": {
+            "brand-1": "#2E3882",
+            "brand-2": "#06D2FF",
+            "brand-3": "#04CEC0"
+        }
+    }
+}
+```
+
 ## Accordion
 
 ### Module Interface (accordion.jsx)
@@ -138,9 +179,9 @@ export default Accordion = ({ panels, ...props }) => {
     )
 };
 ```
-### Module Structure (accordion.scss)
+### Fundamental Styles (accordion.scss)
 
-> [Learn More](#TODO) about structuring modules
+> [Learn More](#TODO) about fundamental styles
 
 ```scss
 @import 'accordion.json';
@@ -248,27 +289,161 @@ export default {
 
 ## Button
 
-```scss
-```
+### Module Interface (accordion.jsx)
+
+> [Learn More](#TODO) about module interfaces
 
 ```jsx
+import React from 'react';
+import { Module, Component } from 'Synergy';
+
+import defaults from './button.json';
+
+export default Button = props => {
+    // merge default and custom config
+    const config = Object.assign(defaults.button, window.theme.button);
+
+    return (
+        <Module name={config.name} {...props}>{props.children}</Module>
+    )
+};
 ```
 
-```json
-```
+### Fundamental Styles (accordion.scss)
 
-## Colors
+> [Learn More](#TODO) about fundamental styles
 
 ```scss
+@import 'button.json';
+
+@mixin button() {
+    // merge default and custom config
+    $config: config($button, map-get($theme, 'button'));
+
+    @include module {
+        // Core Styles
+        display: inline-block;
+        vertical-align: middle;
+
+        // Colors
+        @each $key, $color in this('colors') {
+            @include modifier($key) {
+                background: $color;
+
+                &:hover {
+                    background: darken($color, 10%);
+                }
+            }
+        }
+
+        // Sizes
+        @each $key, $size in this('sizes') {
+            @include modifier($key) {
+                font-size: $size;
+            }
+        }
+    }
+}
 ```
 
+### Module Configuration (accordion.json)
+
+> [Learn More](#TODO) about module configuration
+
 ```json
+{
+    "button": {
+        "name": "button",
+        "colors": "palette(brand)",
+        "sizes": {
+            "small": "10px",
+            "medium": "14px",
+            "large": "18px" 
+        }
+    }
+}
 ```
 
 ## Grid
 
+### grid.scss
+
 ```scss
+@import 'grid.json';
+
+@mixin grid() {
+    // merge default and custom config
+    $grid: config($grid, map-get($theme, 'grid')) !global;
+}
+
+@function breakpoint($breakpoint) {
+    @return map-get-deep($grid, 'breakpoints', $breakpoint);
+}
 ```
 
+### grid.json
+
 ```json
+{
+    "grid": {
+        "name": "grid",
+        "breakpoints": {
+            "break-0" : "0px",
+            "break-1" : "460px",
+            "break-2" : "720px",
+            "break-3" : "940px",
+            "break-4" : "1200px",
+            "break-5" : "1400px"            
+        }
+    }
+}
 ```
+
+### Access `grid` Values in JavaScript
+
+Should you decide to expose the `grid` module to your configuration, you can update [`app.jsx`](#appjsx) like so:
+
+```jsx
+...
+// Utilities
+import grid from './modules/grid/grid.json';
+
+// Themes
+import harmony from './themes/harmony/theme.json';
+
+// App to Render
+const App = ({ theme }) => {
+    // Expose the values of `theme` to our modules
+    window.theme = theme;
+
+    return (...)
+};
+
+// Use `grid` as defaults and merge with `harmony` theme
+const theme = Object.assign({ theme: grid }, harmony);
+
+// Render App
+ReactDOM.render(<App theme={ theme } />, document.getElementById('root'));
+```
+
+Now inside the module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
+
+```jsx
+const breakpoint = (media, value) => {
+    return window.matchMedia(`(${media}: ${window.theme.grid.breakpoints[value]})`).matches;
+}
+
+const MyModule = () => {
+    if (breakpoint('min-width', 'break-3')) {
+        return (
+            <Module name='myModule'>...</Module>
+        )
+    } else {
+        return (
+            <Module name='myModule'>...</Module>
+        )
+    }
+};
+```
+
+> The same could be done for the [`colors`](#colors) module 
