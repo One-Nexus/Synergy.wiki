@@ -401,7 +401,7 @@ export default Button = props => {
 
 ### Access `grid` Values in JavaScript
 
-Should you decide to expose the `grid` module to your configuration, you can update [`app.jsx`](#appjsx) like so:
+Should you decide to expose the `grid` module to your module's JavaScript/JSX, you can update [`app.jsx`](#appjsx) like so:
 
 ```jsx
 ...
