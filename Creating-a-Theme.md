@@ -401,7 +401,7 @@ export default Button = props => {
 
 ### Access `grid` Values in JavaScript
 
-Should you decide to expose the `grid` module to your module's JavaScript/JSX, you can update [`app.jsx`](#appjsx) like so:
+Should you decide to expose the `grid` configuration to your modules' JavaScript/JSX, you can update [`app.jsx`](#appjsx) like so:
 
 ```jsx
 ...
@@ -426,7 +426,7 @@ const theme = Object.assign({ theme: grid }, harmony);
 ReactDOM.render(<App theme={ theme } />, document.getElementById('root'));
 ```
 
-Now inside the module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
+Now inside your module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
 
 ```jsx
 const breakpoint = (media, value) => {
