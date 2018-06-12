@@ -1,9 +1,9 @@
 This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering ([view an example](#TODO) that doesn't use React). The example theme will be called `harmony` and will consist of the following modules:
 
-* Accordion
-* Button
-* Colors
-* Grid
+* [Accordion](#accordion)
+* [Button](#button)
+* [Colors](#colors)
+* [Grid](#grid)
 
 > [View a more commented/detailed version](Example-Uncovered) of this example
 
@@ -40,8 +40,18 @@ The goal is to be able to configure any UI aspect of your app via `themes/harmon
 ```js
 {
     "theme": {
-        "accordion": {...}
-        "button": {...}
+        "accordion": {
+            ...
+        },
+        "button": {
+            ...
+        },
+        "colors": {
+            ...
+        },
+        "grid": {
+            ...
+        }
     }
 }
 ```
@@ -359,6 +369,9 @@ export default Button = props => {
             "small": "10px",
             "medium": "14px",
             "large": "18px" 
+        },
+        "modifier(round)": {
+            "border-radius": "6px"
         }
     }
 }
@@ -399,7 +412,7 @@ export default Button = props => {
 }
 ```
 
-### Access `grid` Values in JavaScript
+### Access Grid Values in JavaScript
 
 Should you decide to expose the `grid` configuration to your modules' JavaScript/JSX, you can update [`app.jsx`](#appjsx) like so:
 
@@ -447,4 +460,6 @@ const MyModule = () => {
 };
 ```
 
-> The same could be done for the [`colors`](#colors) module 
+> The same could be done for the [`colors`](#colors) module
+
+## Harmony
