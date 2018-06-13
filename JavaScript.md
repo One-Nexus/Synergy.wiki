@@ -75,15 +75,11 @@ With Synergy imported, it's now possible to create a module:
 ```html
 <div class="accordion">
     <div class="accordion_panel">
-        <div class="accordion_title">
-            <div class="accordion_toggle"></div> foo
-        </div>
+        <div class="accordion_title">foo</div>
         <div class="accordion_content">bar</div>
     </div>
     <div class="accordion_panel">
-        <div class="accordion_title">
-            <div class="accordion_toggle"></div> fizz
-        </div>
+        <div class="accordion_title">fizz</div>
         <div class="accordion_content">buzz</div>
     </div>
 </div>
