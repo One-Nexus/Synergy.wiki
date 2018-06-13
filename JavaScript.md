@@ -206,7 +206,9 @@ function toggle() {
 }
 ```
 
-### Isolating The Methods
+### Isolating The Methods/Interactions
+
+> [Learn more](Module-Interactions) about module interactions
 
 ```js
 function accordion(custom) {
@@ -325,9 +327,11 @@ moduleName({
 }
 ```
 
-Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JS file and *not* have it as configuration, but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
+Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JavaScript file and *not* have it as configuration (it is not recommended to store a module's methods as configuration), but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
-### Exposing The Methods
+### Exposing The Methods/Interactions
+
+> [Learn more](Module-Interactions) about module interactions
 
 If using Synergy with React ([learn more](Using-With-React)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component (or indeed anywhere). This means we can remove the `Synergy()` function (the [`interaction interface`](Module-Interactions#the-interaction-interface)) from the `accordion` function, and instead use it to define the methods/interactions:
 
@@ -378,7 +382,7 @@ class Accordion extends Synergize {
 
 We have now isolated the [`interaction interface`](Module-Interactions#the-interaction-interface) into a React component, leaving the JavaScript file with just the module methods (which will be called when the appropriate interaction occurs as defined by the interface).
 
-Of course, this is only if you want to have dynamic methods defined by a separate `accordion.js` file that are passed through the `Window`; there is nothing stopping you from deleting `accordion.js` and moving the methods to `accordion.jsx` (which, if you are using React, would probably make sense), allowing you to use a [functional stateless component(FSC)](https://javascriptplayground.com/functional-stateless-components-react/) instead of using a class with the `Synergize` wrapper:
+Of course, this is only if you want to have dynamic methods defined by a separate `accordion.js` file that are passed through the `Window`; there is nothing stopping you from deleting `accordion.js` and moving the methods to `accordion.jsx` (which, if you are using React, would probably make sense), allowing you to use a [functional stateless component (FSC)](https://javascriptplayground.com/functional-stateless-components-react/) instead of using a class with the `Synergize` wrapper:
 
 ```jsx
 const interactions = {
