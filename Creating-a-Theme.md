@@ -448,7 +448,7 @@ Should you decide to expose the `grid` configuration to your modules' JavaScript
 
 * import `modules/grid/grid.json` into `app.jsx`
 * merge the values with `theme.json` (which is also imported in `app.jsx`)
-* pass merged values to `<App />` through the `theme` prop, where they will be attached to `window.theme`
+* pass merged values to `<App />` through the `theme` prop
 
 Now inside your module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
 
