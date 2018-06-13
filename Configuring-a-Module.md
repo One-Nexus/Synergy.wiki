@@ -57,7 +57,7 @@ function header(custom) {
         top: '50px'
     }
 
-    app.Synergy('header', (header, options) => {
+    Synergy('header', (header, options) => {
         ...
     }, defaults, custom);
 
