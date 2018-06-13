@@ -304,7 +304,7 @@ export default {
 
 ## Button
 
-### Module Interface (accordion.jsx)
+### Module Interface (button.jsx)
 
 > [Learn More](#TODO) about module interfaces
 
@@ -324,7 +324,7 @@ export default Button = props => {
 };
 ```
 
-### Fundamental Styles (accordion.scss)
+### Fundamental Styles (button.scss)
 
 > [Learn More](#TODO) about fundamental styles
 
@@ -361,7 +361,7 @@ export default Button = props => {
 }
 ```
 
-### Module Configuration (accordion.json)
+### Module Configuration (button.json)
 
 > [Learn More](#TODO) about module configuration
 
@@ -381,6 +381,31 @@ export default Button = props => {
     }
 }
 ```
+
+Notice how we can use the earlier defined `palette()` function from the `colors` module as a value for our configuration. The above would be the same as:
+
+```json
+{
+    "button": {
+        "name": "button",
+        "background": "#444444",
+        "color": "white",
+        "padding": "0.65em 1em",
+        "colors": {
+            "brand-1": "#2E3882",
+            "brand-2": "#06D2FF",
+            "brand-3": "#04CEC0"
+        },
+        "sizes": {
+            "small": "10px",
+            "medium": "14px",
+            "large": "18px" 
+        }
+    }
+}
+```
+
+Except that doing it the first way is not only DRYer, but it also means that updates to the `colors` module in `theme.json` will also be reflected in the buttons automatically.
 
 ## Grid
 
@@ -449,6 +474,10 @@ const MyModule = () => {
 
 ## Harmony
 
+> [Learn more](#TODO) about configuring themes
+
+Now it's time for us to customize our modules for our `harmony` theme. We can change anything we've already defined, add new CSS to modifiers and components, and even create new modifiers - all without touching any source code.
+
 ```js
 {
     "theme": {
@@ -476,4 +505,16 @@ const MyModule = () => {
         }
     }
 }
+```
+
+New modifiers added via configuration are now available as props to your modules:
+
+```jsx
+<Button round brand-4>I'm a button!</Button>
+```
+
+###### Output
+
+```html
+<button class="button-round-brand-4">I'm a button!</button>
 ```
