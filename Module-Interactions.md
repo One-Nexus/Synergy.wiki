@@ -150,7 +150,7 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 #### Define New Interaction Method
 
-> Tip: get desired parent component from target via `event.target.closest.component(componentName)` (which would be the same as `event.target.closest('[data-component="componentName"]')`)
+> Tip: get desired parent component from target via `event.target.closest('[data-component="componentName"]')`
 
 ```jsx
 const toggle = event => {
