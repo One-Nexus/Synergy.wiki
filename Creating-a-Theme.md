@@ -1,4 +1,4 @@
-This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering ([view an example](https://gist.github.com/esr360/124bdbf91bba37ba729d4a22a3c9fd89) that doesn't use React). The example theme will be called `harmony` and will consist of the following modules:
+This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions#the-interaction-interface) and module rendering ([view an example](https://gist.github.com/esr360/124bdbf91bba37ba729d4a22a3c9fd89) that doesn't use React). The example theme will be called `harmony` and will consist of the following modules:
 
 * [Accordion](#accordion)
 * [Button](#button)
