@@ -5,7 +5,7 @@
 
 ## Overview
 
-* Works on the DOM ([using React?](#exposing-the-methods))
+* Works on the DOM ([using React?](#exposing-the-methodsinteractions))
 * Used for finding and manipulating modules/components
 * Works on DOM elements that follow the naming convention `module_component-modifier` (by default - [can be customized](#global-synergy-object))
 
