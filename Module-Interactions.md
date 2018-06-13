@@ -45,7 +45,7 @@ Calling the above method `onClick` of `module1_component` would yield the follow
 
 ## The Interaction Interface
 
-The `interaction interface` (or _module interface_) is the interface which handles your modules interactions. If your module has an interaction that occurs when the module is clicked, then the `module interface` would be whatever is handling the `click` event.
+The `interaction interface` (or _module interface_) is the interface which handles your modules' interactions. If your module has an interaction that occurs when the module is clicked, then the `module interface` would be whatever is handling the `click` event.
 
 ### Using Plain JavaScript
 
