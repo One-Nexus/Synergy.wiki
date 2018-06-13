@@ -245,6 +245,8 @@ accordion({
 })
 ```
 
+What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
+
 Whilst we can't define methods in JSON, we can pass a reference to any function that exists. Imagine we have a setup where our method logic exists independently from the logic which calls it; our accordion `toggle` method might exist under the global `accordion.toggle` property.
 
 ```json
@@ -269,8 +271,6 @@ function accordion(custom) {
     }, defaults, custom);
 }
 ```
-
-What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
 
 #### Example
 
