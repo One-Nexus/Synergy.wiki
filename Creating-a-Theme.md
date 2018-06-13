@@ -35,7 +35,7 @@ Synergy is flexible enough for you to use whatever structure you like, but for t
 |-- app.jsx
 ```
 
-The goal is to be able to configure any UI aspect of your app via `themes/harmony/theme.json`:
+The goal is to be able to configure any UI aspect of your app via `themes/harmony/theme.json` ([jump to final example of `harmony.json`](#harmony)) by passing custom configuration values to your modules:
 
 ```js
 {
@@ -448,7 +448,7 @@ Should you decide to expose the `grid` configuration to your modules' JavaScript
 
 * import `modules/grid/grid.json` into `app.jsx`
 * merge the values with `theme.json` (which is also imported in `app.jsx`)
-* pass merged values to `<App />`, where they will be attached to `window.theme`
+* pass merged values to `<App />` through the `theme` prop, where they will be attached to `window.theme`
 
 Now inside your module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
 
@@ -470,7 +470,7 @@ const MyModule = () => {
 };
 ```
 
-> The same could be done for the [`colors`](#colors) module
+> The same could be done for the [`colors`](#colors) module if you needed to access the values in your JavaScript (though this use-case has personally never come up)
 
 ## Harmony
 
