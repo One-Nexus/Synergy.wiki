@@ -47,7 +47,7 @@ Calling the above method `onClick` of `module1_component` would yield the follow
 
 The `interaction interface` (or _module interface_) is the interface which handles your modules' interactions. If your module has an interaction that occurs when the module is clicked, then the `module interface` would be whatever is handling the `click` event.
 
-### Using Plain JavaScript
+### Plain JavaScript Module Interface
 
 ```js
 Synergy(moduleName, el => el.addEventListener(eventName, interaction, false));
@@ -64,7 +64,7 @@ Synergy('accordion', accordion => {
 });
 ```
 
-### Using React
+### React Module Interface
 
 ```jsx
 <Module name='moduleName' eventName={interaction} />
