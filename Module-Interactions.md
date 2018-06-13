@@ -108,9 +108,7 @@ Synergy('accordion', accordion => {
 ```js
 // Toggle method
 function toggle() {
-    const operator = this.modifier('active') ? 'unset' : 'set';
-
-    this.modifier('active', operator);   
+    this.modifier('active', 'toggle');   
 }
 
 Synergy('accordion', accordion => {
@@ -156,10 +154,9 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 ```jsx
 const toggle = event => {
-    const panel = event.target.closest.component('panel');
-    const operator = panel.modifier('active') ? 'unset' : 'set';
+    const panel = event.target.closest('[data-component="panel"]');
 
-    panel.modifier('active', operator);   
+    panel.modifier('active', 'toggle');   
 };
 
 const Accordion = ({name = 'accordion', panels, modifiers}) => (
@@ -183,10 +180,9 @@ Accordion.defaultProps = {
 
 class Accordion extends React.Component {
     toggle(event) {
-        const panel = event.target.closest.component('panel');
-        const operator = panel.modifier('active') ? 'unset' : 'set';
+        const panel = event.target.closest('[data-component="panel"]');
 
-        panel.modifier('active', operator); 
+        panel.modifier('active', 'toggle');
     }
 
     render() {
@@ -238,7 +234,7 @@ class Accordion extends Synergize {
 }
 ```
 
-What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
+What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
 
 #### Using React State & Refs
 
