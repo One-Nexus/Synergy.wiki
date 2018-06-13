@@ -509,6 +509,8 @@ Now it's time for us to customize our modules for our `harmony` theme. We can ch
 
 New modifiers added via configuration are now available as props to your modules:
 
+> Because the button module creates a modifier for each color, the new `brand-4` color is hence available as a modifier for buttons
+
 ```jsx
 <Button round brand-4>I'm a button!</Button>
 ```
