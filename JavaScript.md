@@ -322,13 +322,15 @@ Of course, this is only hypothetical. You may still want to keep your methods lo
 
 ### Exposing The Methods
 
-If using Synergy with React ([learn more](Using-With-React)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component. This means we can remove the `Synergy()` function (the `interaction interface`) from the `accordion` function:
+If using Synergy with React ([learn more](Using-With-React)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component (or indeed anywhere). This means we can remove the `Synergy()` function (the [`interaction interface`](Module-Interactions#the-interaction-interface)) from the `accordion` function:
+
+###### accordion.js
 
 ```js
 function accordion() {
     let methods = {};
 
-    methods.toggle = function(panel) {
+    methods.toggle = event => {
         ...
     }
 
@@ -347,7 +349,7 @@ ReactDOM.Render(...);
 
 ###### accordion.jsx
 
-> In the below code, `this.toggle` is a reference to `window.Synergy.modules.accordion.methods.toggle`
+> In the below code, `this.toggle` is a reference to `window.Synergy.modules.accordion.methods.toggle` thanks to `Synergize`
 
 ```jsx
 class Accordion extends Synergize {
@@ -366,11 +368,32 @@ class Accordion extends Synergize {
 }
 ```
 
-We have now isolated the `interaction interface` into a React component, leaving the JavaScript file with just the module methods (which will be called when the appropriate interaction occurs as defined by the interface).
+We have now isolated the [`interaction interface`](Module-Interactions#the-interaction-interface) into a React component, leaving the JavaScript file with just the module methods (which will be called when the appropriate interaction occurs as defined by the interface).
+
+Of course, this is only if you want to have dynamic methods defined by a separate `accordion.js` file that are passed through the `Window`; there is nothing stopping you from deleting `accordion.js` and moving the methods to `accordion.jsx` (which, if you are using React, would probably make sense), allowing you to use a [functional stateless component(FSC)](https://javascriptplayground.com/functional-stateless-components-react/) instead of using a class with the `Synergize` wrapper:
+
+```jsx
+const interactions = {
+    toggle: event => {
+        ...
+    }
+}
+
+const Accordion = ({ panels, ...props }) => (
+    <Module name='accordion' {...props}>
+        {panels.map(({ title, content }, index) => (
+            <Component name='panel' key={index}>
+                <Component name='title' onClick={interactions.toggle}>{title}</Component>
+                <Component name='content'>{content}</Component>
+            </Component>
+        ))}
+    </Module>
+);
+```
 
 ### Exposing The Config
 
-You can also expose the module's config to the global `Synergy` object where it can be read by the corresponding React component.
+You can also expose the module's config to the global `Synergy` object where it can be read by the corresponding React component (or indeed anywhere).
 
 ```js
 import defaults from './accordion.json';
@@ -380,7 +403,7 @@ function accordion(custom) {
 
     let methods = {};
 
-    methods.toggle = function(panel) {
+    methods.toggle = event => {
         ...
     }
 
