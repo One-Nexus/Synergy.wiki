@@ -64,7 +64,7 @@ Synergy('accordion', accordion => {
 });
 ```
 
-### React Module Interface
+### JSX Module Interface
 
 ```jsx
 <Module name='moduleName' eventName={interaction} />
