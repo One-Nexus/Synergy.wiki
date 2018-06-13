@@ -74,20 +74,34 @@ With Synergy imported, it's now possible to create a module:
 
 ```js
 Synergy('accordion', accordion => {
-    const panels = accordion.component('panel');
+    accordion.component('panel', panel => {
+        panel.component('title', title => {
+            title.addEventListener('click', toggle.bind(panel), false);
+        });
+    });
+});
 
+function toggle() {
+    ...
+}
+```
+
+In order to demonstrate configuration, we will cause the functionality to take effect only when the browser width is a certain value:
+
+```js
+Synergy('accordion', accordion => {
     if (window.matchMedia('(min-width: 768px)').matches) {
-        panels.forEach(panel => {
+        accordion.component('panel', panel => {
             panel.component('title', title => {
-                title.addEventListener('click', () => toggle(panel), false);
+                title.addEventListener('click', toggle.bind(panel), false);
             });
         });
     }
-
-    function toggle(panel) {
-        ...
-    }
 });
+
+function toggle() {
+    ...
+}
 ```
 
 ### Make reusable and configurable
@@ -95,20 +109,18 @@ Synergy('accordion', accordion => {
 ```js
 function accordion(options) {
     Synergy('accordion', accordion => {
-        const panels = accordion.component('panel');
-
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
-            panels.forEach(panel => {
+            accordion.component('panel', panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => toggle(panel), false);
+                    title.addEventListener('click', toggle.bind(panel), false);
                 });
             });
         }
     });
+}
 
-    function toggle(panel) {
-        ...
-    }
+function toggle() {
+    ...
 }
 ```
 
@@ -129,20 +141,18 @@ const defaults = {
 
 function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
-        const panels = accordion.component('panel');
-
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
-            panels.forEach(panel => {
+            accordion.component('panel', panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => toggle(panel), false);
+                    title.addEventListener('click', toggle.bind(panel), false);
                 });
             });
         }
     }, defaults, custom);
+}
 
-    function toggle(panel) {
-        ...
-    }
+function toggle() {
+    ...
 }
 ```
 
@@ -150,8 +160,11 @@ function accordion(custom) {
 
 ```js
 accordion();
+```
 
-// With custom options
+###### With custom options
+
+```js
 accordion({
     enableResolution: '960px'
 })
@@ -178,20 +191,18 @@ import defaults from './accordion.json';
 
 function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
-        const panels = accordion.component('panel');
-
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
-            panels.forEach(panel => {
+            accordion.component('panel', panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => toggle(panel), false);
+                    title.addEventListener('click', toggle.bind(panel), false);
                 });
             });
         }
     }, defaults, custom);
+}
 
-    function toggle(panel) {
-        ...
-    }
+function toggle() {
+    ...
 }
 ```
 
@@ -200,12 +211,10 @@ function accordion(custom) {
 ```js
 function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
-        const panels = accordion.component('panel');
-
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
-            panels.forEach(panel => {
+            accordion.component('panel', panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => options.toggle(panel), false);
+                    title.addEventListener('click', options.toggle.bind(panel), false);
                 });
             });
         }
@@ -215,7 +224,7 @@ function accordion(custom) {
 
 ```js
 accordion({
-    toggle: function(panel) {
+    toggle: function() {
         ...
     }
 })
@@ -235,14 +244,10 @@ Whilst we can't define methods in JSON, we can pass a reference to any function 
 ```js
 function accordion(custom) {
     Synergy('accordion', (accordion, options) => {
-        const panels = accordion.component('panel');
-
         if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
-            panels.forEach(panel => {
+            accordion.component('panel', panel => {
                 panel.component('title', title => {
-                    title.addEventListener('click', () => {
-                        window[options.toggle](panel)
-                    }, false);
+                    title.addEventListener('click', window[options.toggle].bind(panel), false);
                 });
             });
         }
@@ -250,7 +255,7 @@ function accordion(custom) {
 }
 ```
 
-What we are left with is essentially an `interaction interface` of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
+What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
 
 #### Example
 
@@ -268,15 +273,15 @@ import defaults from './moduleName.json';
 function moduleName(custom) {
     Synergy('moduleName', (moduleName, options) => {
         moduleName.component('component1', target => {
-            target.addEventListener('click', () => options.method1(target), false);
+            target.addEventListener('click', options.method1.bind(target), false);
         });
 
         moduleName.component('component2', target => {
-            target.addEventListener('click', () => options.method2(target), false);
+            target.addEventListener('click', options.method2.bind(target), false);
         });
 
         moduleName.component('component3', target => {
-            target.addEventListener('click', () => options.method3(target), false);
+            target.addEventListener('click', options.method3.bind(target), false);
         });
     }, defaults, custom);
 }
@@ -284,19 +289,21 @@ function moduleName(custom) {
 
 ```js
 moduleName({
-    method1: function(target) {
+    method1: () => {
         ...
     },
-    method2: function(target) {
+    method2: () => {
         ...
     },
-    method3: function(target) {
+    method3: () => {
         ...
     }
 });
 ```
 
 ###### Alternatively
+
+> Assuming `moduleName.method1`, `moduleName.method2` and `moduleName.method1` are references to functions that are in scope
 
 ```js
 moduleName({
@@ -322,7 +329,7 @@ Of course, this is only hypothetical. You may still want to keep your methods lo
 
 ### Exposing The Methods
 
-If using Synergy with React ([learn more](Using-With-React)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component (or indeed anywhere). This means we can remove the `Synergy()` function (the [`interaction interface`](Module-Interactions#the-interaction-interface)) from the `accordion` function:
+If using Synergy with React ([learn more](Using-With-React)), you can expose your module methods to the global `Synergy` object, where they can be dynamically read by the corresponding React component (or indeed anywhere). This means we can remove the `Synergy()` function (the [`interaction interface`](Module-Interactions#the-interaction-interface)) from the `accordion` function, and instead use it to define the methods/interactions:
 
 ###### accordion.js
 
@@ -334,14 +341,15 @@ function accordion() {
         ...
     }
 
-    // You must define `window.Synergy.modules`
-    // as an object before attempting this
+    // `window.Synergy.modules` must already be
+    // defined as an object before setting this
     window.Synergy.modules.accordion = { methods };
 }
 ```
 
 ```js
 // Call the `accordion` function before rendering the accordion
+// in order to attach the interactions to the Window
 accordion();
 
 ReactDOM.Render(...);
