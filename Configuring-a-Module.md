@@ -70,7 +70,6 @@ function header(custom) {
 @mixin global($custom: ()) {
 
     $global: config((
-        
         // Options
         'typography': (
             'sizes': (
@@ -87,7 +86,6 @@ function header(custom) {
                 )
             )
         )
-        
     ), $custom) !global;
     
     ...
