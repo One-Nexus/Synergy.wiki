@@ -1,4 +1,4 @@
-This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering ([view an example](#TODO) that doesn't use React). The example theme will be called `harmony` and will consist of the following modules:
+This page will show you how to create a theme using Synergy. The example will use React for setting up [interaction interfaces](Module-Interactions) and module rendering ([view an example](https://gist.github.com/esr360/124bdbf91bba37ba729d4a22a3c9fd89) that doesn't use React). The example theme will be called `harmony` and will consist of the following modules:
 
 * [Accordion](#accordion)
 * [Button](#button)
@@ -167,7 +167,7 @@ ReactDOM.render(<App theme={ harmony } />, document.getElementById('root'));
 
 ### Module Interface (accordion.jsx)
 
-> [Learn More](#TODO) about module interfaces
+> [Learn More](Module-Interactions#the-interaction-interface) about module interfaces
 
 ```jsx
 import React from 'react';
@@ -196,7 +196,7 @@ export default Accordion = ({ panels, ...props }) => {
 ```
 ### Fundamental Styles (accordion.scss)
 
-> [Learn More](#TODO) about fundamental styles
+> [Learn More](Sass#isolating-configurable-styles) about fundamental styles
 
 ```scss
 @import 'accordion.json';
@@ -240,7 +240,7 @@ export default Accordion = ({ panels, ...props }) => {
 
 ### Module Interactions (accordion.js)
 
-> [Learn More](#TODO) about module interactions
+> [Learn More](Module-Interactions) about module interactions
 
 ```js
 export default {
@@ -254,7 +254,7 @@ export default {
 
 ### Module Configuration (accordion.json)
 
-> [Learn More](#TODO) about module configuration
+> [Learn More](Configuring-a-Module) about module configuration
 
 ```json
 {
@@ -306,7 +306,7 @@ export default {
 
 ### Module Interface (button.jsx)
 
-> [Learn More](#TODO) about module interfaces
+> [Learn More](Module-Interactions#the-interaction-interface) about module interfaces
 
 ```jsx
 import React from 'react';
@@ -326,7 +326,7 @@ export default Button = props => {
 
 ### Fundamental Styles (button.scss)
 
-> [Learn More](#TODO) about fundamental styles
+> [Learn More](Sass#isolating-configurable-styles) about fundamental styles
 
 ```scss
 @import 'button.json';
@@ -363,7 +363,7 @@ export default Button = props => {
 
 ### Module Configuration (button.json)
 
-> [Learn More](#TODO) about module configuration
+> [Learn More](Configuring-a-Module) about module configuration
 
 ```json
 {
@@ -474,7 +474,7 @@ const MyModule = () => {
 
 ## Harmony
 
-> [Learn more](#TODO) about configuring themes
+> [Learn more](Configuring-a-Module) about configuring modules
 
 Now it's time for us to customize our modules for our `harmony` theme. We can change anything we've already defined, add new CSS to modifiers and components, and even create new modifiers - all without touching any source code.
 
