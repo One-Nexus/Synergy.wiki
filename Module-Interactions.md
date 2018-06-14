@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [The Interaction Interface](#the-interaction-interface)
 * [Adding an Interaction (HTML + JS)](#adding-an-interaction-html--js)
-* [Adding an Interaction (React)](#adding-an-interaction-react)
+* [Adding an Interaction (React/JSX)](#adding-an-interaction-react)
 
 ## Overview 
 
