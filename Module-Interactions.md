@@ -171,6 +171,8 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 #### Using Classes
 
+> Without a [state and lifecycle](https://reactjs.org/docs/state-and-lifecycle.html), consider that this approach may be unnecessary 
+
 ```jsx
 Accordion.defaultProps = {
     name: 'accordion'
