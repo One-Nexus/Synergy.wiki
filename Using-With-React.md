@@ -5,7 +5,7 @@
 
 ## Overview
 
-* Render your Synergy Modules using React
+* Render your Synergy Modules using JSX/React
 
 ```jsx
 import React from 'react';
