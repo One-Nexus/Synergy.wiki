@@ -6,6 +6,8 @@
 ## Overview
 
 * Render your Synergy Modules using JSX/React
+* Used for [presentational components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) (without [data concern](https://gist.github.com/chantastic/fc9e3853464dffdb1e3c))
+* Encourages [FSCs](https://javascriptplayground.com/functional-stateless-components-react/) over ES6 Classes
 
 ```jsx
 import React from 'react';
