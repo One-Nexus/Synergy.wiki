@@ -1,6 +1,38 @@
 _Synergy allows you to create, style and interact with modular and configurable UI components_
 
-Synergy is a framework for creating modular and configurable user-interfaces. It is built using Sass and JavaScript, with each respective technology being independently written, meaning should you wish to just use either the Sass or JavaScript aspects of Synergy, you can.
+Synergy is a framework for creating modular and configurable user-interfaces with APIs for [Sass](Sass), [JavaScript](JavaScript) and [JSX](Using-With-React).
+
+The Synergy library consists of:
+
+##### Sass - [learn more](Sass)
+
+> https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss
+
+```scss
+@import '../PATH/TO/synergy';
+```
+
+##### JavaScript - [learn more](JavaScript)
+
+> https://github.com/esr360/Synergy/blob/master/dist/synergy.web.js
+
+```js
+import { Synergy } from 'Synergy';
+```
+
+##### JSX - [learn more](Using-With-React)
+
+> https://github.com/esr360/Synergy/blob/master/dist/synergy.js
+
+```jsx
+import { 
+    Synergize, 
+    Module, 
+    Component, 
+    Group, 
+    Wrapper 
+} from 'Synergy';
+```
 
 The primary goal of Synergy is to allow for the creation of sane and abstract web user-interfaces, isolated from all content and substance, which can be easily modified and manipulated with no risk of unexpected or unwanted changes. Synergy makes it easy to understand your entire project's UI from a bird's-eye view, giving you the freedom you need whilst constraining everything else.
 
@@ -37,16 +69,6 @@ So whilst a 'Module' should be thought of as its own thing, within each one lies
 |-- modules
 |   |-- accordion
 |   |   |-- _accordion.scss
-|   |   |-- accordion.js
-|   |   |-- accordion.json
-```
-
-If you are using some templating system (e.g. React), you might include the accordion template here as well:
-
-```
-|-- modules
-|   |-- accordion
-|   |   |-- _accordion.scss
 |   |   |-- accordion.jsx
 |   |   |-- accordion.js
 |   |   |-- accordion.json
@@ -72,89 +94,6 @@ An `accordion` module may have markup similar to the following:
     </div>
 </div>
 ```
-
-Without Synergy, the Sass for the above module may look something like:
-
-```scss
-.accordion {
-    &_panel {
-        ...
-    }
-
-    &_title {
-        ...
-    }
-
-    &_content {
-        ...
-    }
-}
-```
-
-Which looks simple enough. Why do we even need a framework? Consider the below slightly different markup for when a panel is active:
-
-```html
-<div class="accordion">
-    <div class="accordion_panel-active">
-        <div class="accordion_title">Accordion Title</div>
-        <div class="accordion_content">
-            ...
-        </div>
-    </div>
-    ...
-</div>
-```
-
-What if we need to style the `accordion_title` element differently when the `panel` element is active? We could do something like:
-
-```scss
-.accordion {
-    &_panel {
-        &-active {
-            .accordion_title {...}
-        }
-        ...
-    }
-
-    &_title {
-        ...
-    }
-
-    &_content {
-        ...
-    }
-}
-```
-
-But now we are introducing repetition. This is the first problem Synergy attempts to solve. By completely removing class names and relying on only predefined mixins to create styles, a sensible architecture and hierarchy is forced whilst retaining flexibility and without introducing any repetition. Synergy would allow you to change your markup to the following without even having to touch `_accordion.scss` or `accordion.js`:
-
-```html
-<div class="openclosethingy">
-    <div class="openclosethingy_panel-active">
-        <div class="openclosethingy_title">Accordion Title</div>
-        <div class="openclosethingy_content">
-            ...
-        </div>
-    </div>
-    ...
-</div>
-```
-
-Other benefits of relying purely on mixins include the ability to customise the modifier and component glue, as well as prepending namespaces to modules. So again, the following markup could be used with just a little tweaking of some configuration without having to modify `_accordion.scss` or `accordion.js`:
-
-```html
-<div class="NAMESPACE-accordion">
-    <div class="NAMESPACE-accordion__panel--active">
-        <div class="NAMESPACE-accordion__title">Accordion Title</div>
-        <div class="NAMESPACE-accordion__content">
-            ...
-        </div>
-    </div>
-    ...
-</div>
-```
-
-With Synergy, `_accordion.scss` would look something like:
 
 ```scss
 @import 'accordion.json';
@@ -183,29 +122,6 @@ With Synergy, `_accordion.scss` would look something like:
 }
 ```
 
-We are no longer dealing with class names, just modules, components and modifiers. When it comes to writing the JavaScript interactions for the `accordion` module, without Synergy we may have an `accordion.js` file that looks something like:
-
-```js
-function accordion(element) {
-
-    const panels = element.querySelectorAll('.accordion_panel');
-    
-    panels.forEach(panel => {
-        const title = panel.querySelector('.accordion_title');
-        const content = panel.querySelector('.accordion_content');
-
-        title.addEventListener('click',() => {
-            const operator = (panel.classList.contains('accordion_title-active')) ? 'remove' : 'add';
-
-            panel.classList[operator]('.accordion_title-active');
-        }, false);
-    });
-
-}
-```
-
-Whilst this is straightforward enough, again there is repetition and hard coded properties and values. If the `accordion` markup suddenly changed from `accordion` to `openclosethingy`, we would have to trawl through the JS and replace all instances of it. Using Synergy, `accordion.js` might look something like:
-
 ```js
 function accordion(element) {
 
@@ -224,12 +140,3 @@ function accordion(element) {
 ```
 
 By limiting ourselves to the concept of Modules, Components, and Modifiers, we can get the functionality we require, where we require it, when we require it; nothing more, nothing less. In an ideal world, the only thing JS would be doing when using Synergy is adding and removing modifiers to modules and components when certain interactions are made.
-
-This page has been a brief introduction on what Synergy _is_, the examples used to demonstrate this barely scrape the surface of what Synergy can do. To find out more, checkout the other pages of this wiki.
-
-#### Pages To Checkout Next
-
-* [Why Use Synergy](Why-Use-Synergy)
-* [Installation](Installation)
-* [Render Components Using React](https://github.com/esr360/Synergy/wiki/Render-Components)
-* [Sass Walkthrough](Walkthrough)
