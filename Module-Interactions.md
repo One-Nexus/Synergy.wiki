@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [The Interaction Interface](#the-interaction-interface)
 * [Adding an Interaction (HTML + JS)](#adding-an-interaction-html--js)
-* [Adding an Interaction (React/JSX)](#adding-an-interaction-react)
+* [Adding an Interaction (React/JSX)](#adding-an-interaction-react--jsx)
 
 ## Overview 
 
@@ -118,7 +118,7 @@ Synergy('accordion', accordion => {
 });
 ```
 
-## Adding an Interaction (React)
+## Adding an Interaction (React/JSX)
 
 A module `interaction method` can be added in several ways:
 
