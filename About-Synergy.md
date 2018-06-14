@@ -38,7 +38,7 @@ The primary goal of Synergy is to allow for the creation of sane and abstract we
 
 This makes Synergy the perfect tool for creating [front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/).
 
-As far as Synergy is concerned, there is no such thing as a backend. Synergy focuses on dry markup with clean and sane naming conventions which allow for equally clean and sane styles to be written using the Synergy Sass mixins, to create configurable modules. 
+As far as Synergy is concerned, there is no such thing as a backend. Synergy focuses on dry, readable and predictable source code with clean and sane naming conventions which allow for equally clean and sane styles to be written using the [Synergy Sass mixins](Sass#main-mixins), to create configurable modules. 
 
 A module can be thought of as an abstract UI Element. A module should allow for all expected aspects to be configured without having to touch any source code. Synergy's JavaScript framework allows for simple and smooth interactions to easily be created for modules.
 
@@ -49,8 +49,8 @@ This means that if using Synergy to its full potential, your project architectur
 ```
 |-- modules
 |   |-- accordion
-|   |   |-- _accordion.scss
 |   |   |-- accordion.js
+|   |   |-- accordion.scss
 ```
 
 Instead of:
@@ -60,21 +60,21 @@ Instead of:
 |   |-- js
 |   |   |-- accordion.js
 |   |-- sass
-|   |   |-- _accordion.scss
+|   |   |-- accordion.scss
 ```
 
-So whilst a 'Module' should be thought of as its own thing, within each one lies some Sass for styles and JS for functionality (where applicable). Since Synergy's focus is very much the "look and feel", many modules will not require JavaScript. In the cases where a module _does_ require corresponding JavaScript, configuration can be shared between the Sass and JS in the form of a JSON file:
+So whilst a `module` should be thought of as its own thing, within each one lies some Sass for style, JavaScript for interactions (where applicable), and optional JSX for rendering. Since Synergy's focus is very much the "look and feel", many modules will not require JavaScript interactions. Configuration can be shared between the Sass and JavaScript in the form of a JSON file:
 
 ```
 |-- modules
 |   |-- accordion
-|   |   |-- _accordion.scss
 |   |   |-- accordion.jsx
 |   |   |-- accordion.js
 |   |   |-- accordion.json
+|   |   |-- accordion.scss
 ```
 
-Synergy's naming convention is based upon having Modules, Components, and Modifiers. As such, no CSS class names will be used in a module's Sass or JS - any element of interest will in theory either be a parent module or a component of a module, and can be accessed appropriately using one of the Synergy mixins.
+Synergy's naming convention is based upon having [Modules](What-Is-a-Module), [Components](What-Is-a-Component), and [Modifiers](What-Is-a-Modifier). As such, no CSS class names will be used in a module's Sass or JavaScript source code - any element of interest will in theory either be a parent module or a component of a module, and can be accessed appropriately using one of the Synergy tools.
 
 An `accordion` module may have markup similar to the following:
 
@@ -94,6 +94,8 @@ An `accordion` module may have markup similar to the following:
     </div>
 </div>
 ```
+
+Given the above markup, the Sass interface might look something like:
 
 ```scss
 @import 'accordion.json';
@@ -122,20 +124,21 @@ An `accordion` module may have markup similar to the following:
 }
 ```
 
+With the [interaction interface](Module-Interactions#the-interaction-interface) looking something like:
+
 ```js
-function accordion(element) {
-
-    const panels = element.component('panel');
-    
-    panels.forEach(panel => {
-        const title = panel.component('title')[0];
-        const content = panel.component('content')[0];
-
-        title.addEventListener('click',() => {
-            panel.modifier('active', 'toggle');
-        }, false);
+function accordion(options) {
+    Synergy('accordion', accordion => {
+        accordion.component('panel', panel => {
+            panel.component('title', title => {
+                title.addEventListener('click', toggle.bind(panel), false);
+            });
+        });
     });
+}
 
+function toggle() {
+    this.modifier('active', 'toggle');
 }
 ```
 
