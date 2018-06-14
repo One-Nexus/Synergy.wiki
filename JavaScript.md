@@ -72,6 +72,8 @@ var panels = Synergy('accordion').component('panel');
 
 With Synergy imported, it's now possible to create a module:
 
+###### The Markup
+
 ```html
 <div class="accordion">
     <div class="accordion_panel">
@@ -84,6 +86,8 @@ With Synergy imported, it's now possible to create a module:
     </div>
 </div>
 ```
+
+###### The [Interaction Interface](Module-Interactions#the-interaction-interface):
 
 ```js
 Synergy('accordion', accordion => {
@@ -219,6 +223,57 @@ function toggle() {
 }
 ```
 
+### Import Into React Component
+
+If using react, you can import the [`interaction interface`](Module-Interactions#the-interaction-interface) with some slight tweaking into your React component and call it in [`componentDidMount`](https://reactjs.org/docs/react-component.html#componentdidmount):
+
+###### accordion.js
+
+```js
+import defaults from './accordion.json';
+
+function accordion(element, custom) {
+    Synergy(element, (accordion, options) => {
+        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
+            accordion.component('panel', panel => {
+                panel.component('title', title => {
+                    title.addEventListener('click', toggle.bind(panel), false);
+                });
+            });
+        }
+    }, defaults, custom);
+}
+
+function toggle() {
+    ...
+}
+```
+
+###### accordion.jsx
+
+```jsx
+import accordion from 'accordion.js';
+
+class Accordion extends React.Component {
+    componentDidMount() {
+        accordion(ReactDOM.findDOMNode(this));
+    }
+
+    render() {
+        return (
+            <Module name='accordion' {...this.props}>
+                {this.props.panels.map(({ title, content }, index) => (
+                    <Component name='panel' key={index}>
+                        <Component name='title'>{title}</Component>
+                        <Component name='content'>{content}</Component>
+                    </Component>
+                ))}
+            </Module>
+        )
+    }
+}
+```
+
 ### Isolating The Methods/Interactions
 
 > [Learn more](Module-Interactions) about module interactions
@@ -236,8 +291,7 @@ function accordion(custom) {
     }, defaults, custom);
 }
 ```
-
-What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This in turn allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
+This now allows for the clean separation of the module's methods, meaning different methods can be supplied to the same `interaction interface`.
 
 ```js
 accordion({
@@ -246,101 +300,6 @@ accordion({
     }
 })
 ```
-
-Whilst we can't define methods in JSON, we can pass a reference to any function that exists. Imagine we have a setup where our method logic exists independently from the logic which calls it; our accordion `toggle` method might exist under the global `accordion.toggle` property.
-
-```json
-{
-    "accordion": {
-        "enableResolution": "768px",
-        "toggle": "accordion.toggle"
-    }
-}
-```
-
-```js
-function accordion(custom) {
-    Synergy('accordion', (accordion, options) => {
-        if (window.matchMedia(`(min-width: ${options.enableResolution})`).matches) {
-            accordion.component('panel', panel => {
-                panel.component('title', title => {
-                    title.addEventListener('click', window[options.toggle].bind(panel), false);
-                });
-            });
-        }
-    }, defaults, custom);
-}
-```
-
-#### Example
-
-```html
-<div class="moduleName">
-    <div class="moduleName_component1">Component 1</div>
-    <div class="moduleName_component2">Component 2</div>
-    <div class="moduleName_component3">Component 3</div>
-</div>
-```
-
-```js
-import defaults from './moduleName.json';
-
-function moduleName(custom) {
-    Synergy('moduleName', (moduleName, options) => {
-        moduleName.component('component1', target => {
-            target.addEventListener('click', options.method1.bind(target), false);
-        });
-
-        moduleName.component('component2', target => {
-            target.addEventListener('click', options.method2.bind(target), false);
-        });
-
-        moduleName.component('component3', target => {
-            target.addEventListener('click', options.method3.bind(target), false);
-        });
-    }, defaults, custom);
-}
-```
-
-```js
-moduleName({
-    method1: () => {
-        ...
-    },
-    method2: () => {
-        ...
-    },
-    method3: () => {
-        ...
-    }
-});
-```
-
-###### Alternatively
-
-> Assuming `moduleName.method1`, `moduleName.method2` and `moduleName.method1` are references to functions that are in scope
-
-```js
-moduleName({
-    method1: moduleName.method1,
-    method2: moduleName.method2,
-    method3: moduleName.method3
-});
-```
-
-###### Via Default Configuration (moduleName.json)
-
-```json
-{
-    "moduleName": {
-        "method1": "moduleName.method1",
-        "method2": "moduleName.method2",
-        "method3": "moduleName.method3"
-    }
-}
-```
-
-Of course, this is only hypothetical. You may still want to keep your methods localised within the module's JavaScript file and *not* have it as configuration (it is not recommended to store a module's methods as configuration), but still want to keep the rest of the configuration contained within a separate JSON file, especially if the values could also be useful in the module's corresponding Sass file (which is the main purpose of keeping a module's configuration contained within a JSON file).
 
 ### Exposing The Methods/Interactions
 
@@ -374,7 +333,7 @@ ReactDOM.Render(...);
 
 ###### accordion.jsx
 
-> In the below code, `this.toggle` is a reference to `window.Synergy.modules.accordion.methods.toggle` thanks to `Synergize`
+> In the below code, `this.toggle` is a reference to `window.Synergy.modules.accordion.methods.toggle` thanks to [`Synergize`](Using-With-React#synergize)
 
 ```jsx
 class Accordion extends Synergize {
