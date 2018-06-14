@@ -7,7 +7,7 @@ Synergy is a unique collection of tools and can be used to solve many different 
 * [Create configurable modules](#create-configurable-modules)
 * [Create themes](#create-themes)
 * [Smarter selectors & dryer markup](#smarter-selectors--dryer-markup)
-* [Render modules using React](render-modules-using-react)
+* [Render modules using JSX/React](render-modules-using-react)
 
 ### Create Configurable Modules
 
