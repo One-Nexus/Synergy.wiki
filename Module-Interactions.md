@@ -146,6 +146,8 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 );
 ```
 
+What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
+
 #### Define New Interaction Method
 
 > Tip: get desired parent component from target via `event.target.closest('[data-component="componentName"]')`
@@ -233,8 +235,6 @@ class Accordion extends Synergize {
     }
 }
 ```
-
-What we are left with is the [`interaction interface`](Module-Interactions#the-interaction-interface) of the module, which calls the predefined methods when a suitable interaction has occurred on a module or component. This allows you to keep your interaction logic separate from your rendering logic, and let's you pass whatever methods you want to the `interaction interface`.
 
 #### Using React State & Refs
 
