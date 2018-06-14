@@ -173,13 +173,36 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 #### Using Classes
 
+###### Importing [Synergy Interaction Interface](#plain-javascript-module-interface)
+
+```jsx
+import accordion from 'accordion.js';
+
+class Accordion extends React.Component {
+    componentDidMount() {
+        accordion(ReactDOM.findDOMNode(this));
+    }
+
+    render() {
+        return (
+            <Module name='accordion' {...this.props}>
+                {this.props.panels.map(({ title, content }, index) => (
+                    <Component name='panel' key={index}>
+                        <Component name='title'>{title}</Component>
+                        <Component name='content'>{content}</Component>
+                    </Component>
+                ))}
+            </Module>
+        )
+    }
+}
+```
+
+###### Moving The Interaction Interface Into The React Component
+
 > Without a [state and lifecycle](https://reactjs.org/docs/state-and-lifecycle.html), consider that this approach may be unnecessary 
 
 ```jsx
-Accordion.defaultProps = {
-    name: 'accordion'
-};
-
 class Accordion extends React.Component {
     toggle(event) {
         const panel = event.target.closest('[data-component="panel"]');
@@ -189,7 +212,7 @@ class Accordion extends React.Component {
 
     render() {
         return (
-            <Module {...this.props}>
+            <Module name='accordion' {...this.props}>
                 {this.props.panels.map(({ title, content }, index) => (
                     <Component name='panel' key={index}>
                         <Component name='title' onClick={this.toggle}>{title}</Component>
@@ -207,10 +230,6 @@ class Accordion extends React.Component {
 > [Learn how](JavaScript#exposing-the-methods) to expose methods to React components
 
 ```jsx
-Accordion.defaultProps = {
-    name: 'accordion'
-};
-
 class Accordion extends Synergize {
     render() {
         // Outputs anything found under `window.Synergy.modules.accordion.config`
@@ -223,7 +242,7 @@ class Accordion extends Synergize {
         console.log(this[method]);
 
         return (
-            <Module {...this.props}>
+            <Module name={this.config.name} {...this.props}>
                 {this.props.panels.map(({ title, content }, index) => (
                     <Component name='panel' key={index}>
                         <Component name='title' onClick={this.toggle}>{title}</Component>
