@@ -1,5 +1,5 @@
 * [Overview](#overview)
-* [Installation/Setup](#reviewsetup)
+* [Installation/Setup](#installationsetup)
 * [Creating a Module](#creating-a-module)
 * [API](#api)
 
