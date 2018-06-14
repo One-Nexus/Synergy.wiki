@@ -1,6 +1,6 @@
 #### Useful Pages
 
-* [What Is Synergy](https://github.com/esr360/Synergy/wiki/What-Is-Synergy)
+* [About Synergy](https://github.com/esr360/Synergy/wiki/About-Synergy)
 * [Why Use Synergy](https://github.com/esr360/Synergy/wiki/Why-Use-Synergy)
 * [Installation](https://github.com/esr360/Synergy/wiki/Installation)
 * [Sass](https://github.com/esr360/Synergy/wiki/Sass)
