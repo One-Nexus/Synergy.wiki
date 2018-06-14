@@ -453,7 +453,7 @@ Should you decide to expose the `grid` configuration to your modules' JavaScript
 Now inside your module's `jsx` file, the grid configuration values can be accessed through `window.theme.grid`:
 
 ```jsx
-const breakpoint = (media, value) => {
+function breakpoint(media, value) {
     return window.matchMedia(`(${media}: ${window.theme.grid.breakpoints[value]})`).matches;
 }
 
