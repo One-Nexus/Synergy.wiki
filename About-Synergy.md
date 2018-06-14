@@ -4,7 +4,7 @@ Synergy is a framework for creating modular and configurable user-interfaces wit
 
 The Synergy library consists of:
 
-##### Sass - [learn more](Sass)
+#### Sass - [learn more](Sass)
 
 > https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss
 
@@ -12,7 +12,7 @@ The Synergy library consists of:
 @import '../PATH/TO/synergy';
 ```
 
-##### JavaScript - [learn more](JavaScript)
+#### JavaScript - [learn more](JavaScript)
 
 > https://github.com/esr360/Synergy/blob/master/dist/synergy.web.js
 
@@ -20,7 +20,7 @@ The Synergy library consists of:
 import { Synergy } from 'Synergy';
 ```
 
-##### JSX - [learn more](Using-With-React)
+#### JSX - [learn more](Using-With-React)
 
 > https://github.com/esr360/Synergy/blob/master/dist/synergy.js
 
