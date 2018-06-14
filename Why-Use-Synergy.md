@@ -96,7 +96,9 @@ panels-list__item--blog--featured--no-summary--image
 
 Synergy takes advantage of CSS attribute wildcard selectors. By looking for classes which contain certain strings as opposed to looking for specific classes, your markup can be much more flexible, allowing you to chain modifiers and components, removing the need for any repetition (i.e. no more 'button button--large button--round').
 
-### Render Modules Using React
+### Render Modules Using JSX/React
+
+> [Learn more](Using-With-React) about using Synergy with JSX/React
 
 ```jsx
 import React from 'react';
