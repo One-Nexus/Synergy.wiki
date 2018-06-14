@@ -175,6 +175,8 @@ const Accordion = ({name = 'accordion', panels, modifiers}) => (
 
 ###### Importing [Synergy Interaction Interface](#plain-javascript-module-interface)
 
+> [Learn more](JavaScript#import-into-react-component) about this approach
+
 ```jsx
 import accordion from 'accordion.js';
 
