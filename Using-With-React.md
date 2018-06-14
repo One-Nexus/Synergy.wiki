@@ -9,10 +9,9 @@
 
 ```jsx
 import React from 'react';
-import ReactDOM from 'react-dom';
 import { Module, Component } from 'Synergy';
 
-const Accordion = ({ name = 'accordion', panels, modifiers }) => (
+const Accordion = ({name = 'accordion', panels, modifiers}) => (
     <Module name={name} modifiers={modifiers}>
         {panels.map(({title, content}, index) => (
             <Component name="panel" key={index}>
@@ -23,20 +22,17 @@ const Accordion = ({ name = 'accordion', panels, modifiers }) => (
     </Module>
 );
 
-// Accordion content
-const panels = [
-    {title: 'foo', content: 'bar'},
-    {title: 'fizz', content: 'buzz'},
-];
-
-// Render Accordion
-ReactDOM.render(
-    <Accordion panels={panels} modifiers={['foo', 'bar]} />, 
-    document.getElementById('react')
+const App = () => (
+    <Accordion modifiers={['foo', 'bar']} panels={[
+        {title: 'foo', content: 'bar'},
+        {title: 'fizz', content: 'buzz'},
+    ]} />, 
 );
+
+export default App;
 ```
 
-##### Output:
+##### Render output:
 
 ```html
 <div class="accordion-foo-bar">
