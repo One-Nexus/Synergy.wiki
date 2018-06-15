@@ -1,3 +1,5 @@
+<img height="56px" src="http://www.onenexus.io/synergy/github-sass-logo.png" />
+
 * [Overview](#overview)
 * [Installation/Setup](#installationsetup)
 * [Creating a Module](#creating-a-module)
