@@ -424,7 +424,7 @@ class Accordion extends Synergize {
 
 ## API
 
-> API for the `Synergy()` function
+> API for the `Synergy()` function - [looking for the React API?](Using-With-React#api)
 
 * [Function Parameters](#parameters)
 * [Methods](#methods)
