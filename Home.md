@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/Synergy.svg)](https://badge.fury.io/js/Synergy)
 [![npm version](https://img.shields.io/npm/dm/synergy.svg)](https://badge.fury.io/js/Synergy)
 
-[![Synergy](https://raw.githubusercontent.com/esr360/Synergy/gh-pages/logo-small.png "Synergy Logo")](https://github.com/esr360/Synergy)
+<img width="272px" src="http://www.onenexus.io/synergy/synergy-logo.png" />
 
 > A front-end framework for creating modular, configurable and scalable UI components for the web
 
