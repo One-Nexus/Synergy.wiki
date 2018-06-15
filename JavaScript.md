@@ -456,10 +456,10 @@ The `els` parameter can either be a single HTML Element, a NodeList, or a string
 The below examples would all target the above HTML element:
 
 ```js
-Synergy(document.getElementByID('bar'), function() {...});
-Synergy(document.querySelectorAll('.foo'), function() {...});
-Synergy('.foo', function() {...});
-Synergy('foo', function() {...});
+Synergy(document.getElementByID('bar'), el => {...});
+Synergy(document.querySelectorAll('.foo'), el => {...});
+Synergy('.foo', el => {...});
+Synergy('foo', el => {...});
 ```
 
 #### Parameter - `callback`
@@ -539,10 +539,11 @@ Synergy('foo', function(el, options) {
 
 String - the modifier of interest
 
-* If the `[operator|callback]` parameter is not passed and the target element contains any children with the passed modifier, they will be returned, otherwise a boolean will be returned stating whether or not the target element has the passed modifier
+* If the target element contains any children with the passed modifier, they will be returned; otherwise, and if the `[operator|callback]` parameter is not passed, a boolean will be returned stating whether or not the target element has the passed modifier
 
 ###### Parameter - `[operator|callback]`
 
+* If this parameter is passed as either `add` or `remove`, the modifier will either be added to or removed from the target element
 * If this parameter is passed as either `set` or `unset`, the modifier will either be set or unset on the target element
 * If this parameter is passed as 'isSet', a boolean will be returned stating whether or not the target element has the passed modifier
 * If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the modifier query
@@ -550,16 +551,25 @@ String - the modifier of interest
 ##### Examples
 
 ```html
-<div class="foo-fizz-buzz">...</div>
+<div id="alpha" class="foo-bar">
+    <div id="beta" class="foo-fizz-buzz">...</div>
+</div>
 ```
 
 ```js
-Synergy('foo').modifier('fizz'); // returns true
-Synergy('foo').modifier('buzz'); // returns true
-Synergy('foo').modifier('qux'); // returns false
-Synergy('foo').modifier(); // returns ['fizz', 'buzz']
-Synergy('foo').modifier('baz', 'set'); // sets new modifier of 'baz'
-Synergy('foo').modifier('fizz', 'unset'); // unsets 'fizz' modifier
+Synergy('#beta').modifier('fizz'); // returns true
+Synergy('#beta').modifier('buzz'); // returns true
+Synergy('#beta').modifier('qux'); // returns false
+Synergy('#beta').modifier(); // returns ['fizz', 'buzz']
+Synergy('#beta').modifier('baz', 'add'); // adds new modifier of `baz`
+Synergy('#beta').modifier('fizz', 'remove'); // removes `fizz` modifier
+
+Synergy('#alpha').modifier('fizz'); // returns `#beta` DOM element
+Synergy('#alpha').modifier('fizz', 'isSet'); // returns false
+Synergy('#alpha').modifier('bar'); // returns true
+
+// adds `qux` modifier to `#beta` element (all children with 'fizz' modifier)
+Synergy('#alpha').modifier('fizz', el => el.modifier('qux', 'add'));
 ```
 
 #### Method - `component(component, [operator|callback])`
@@ -572,6 +582,7 @@ String - the component of interest
 
 ###### Parameter - `[operator|callback]`
 
+* If this parameter is passed as either `add` or `remove`, the target element will either be set or unset as the passed component
 * If this parameter is passed as either `set` or `unset`, the target element will either be set or unset as the passed component
 * If this parameter is passed as 'isSet', a boolean will be returned stating whether or not the target element is set as the passed component
 * If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the `component` query
@@ -579,22 +590,23 @@ String - the component of interest
 ##### Examples
 
 ```html
-<div id="foo">
-    <div class="foo_fizz" id="fooFizz"></div>
-    <div class="foo_buzz" id="fooBuzz">...</div>
+<div id="alpha" class="foo">
+    <div id="beta" class="foo_fizz"></div>
+    <div id="gamma" class="foo_buzz">...</div>
 </div>
 ```
 
 ```js
-const el_1 = document.getElementByID('foo');
-const el_2 = document.getElementByID('fooFizz');
+Synergy('#alpha').component('fizz'); // returns `beta` HTML Element
+Synergy('#alpha').component('buzz'); // returns `gamma` HTML Element
+Synergy('#alpha').component('qux'); // returns false
+Synergy('#beta').component(); // returns ['fizz']
+Synergy('#beta').component('fizz'); // returns true
+Synergy('#alpha').component('baz', 'set'); // sets new component of `baz`
+Synergy('#alpha').component('fizz', 'unset'); // unsets `fizz` component (element is now root module)
 
-Synergy(el_1).component('fizz'); // returns HTML Element
-Synergy(el_1).component('buzz'); // returns HTML Element
-Synergy(el_1).component('qux'); // returns false
-Synergy(el_2).component(); // returns ['fizz']
-Synergy(el_1).component('baz', 'set'); // sets new component of 'baz'
-Synergy(el_1).component('fizz', 'unset'); // unsets 'fizz' component
+// adds `large` modifier to `#gamma` element (all children `buzz` components)
+Synergy('#alpha').component('buzz', el => el.modifier('large', 'add'));
 ```
 
 A useful tip is to add the `component` and `modifier` methods to the `Element` prototype:
