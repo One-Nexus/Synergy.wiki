@@ -431,12 +431,13 @@ class Accordion extends Synergize {
 
 ### Parameters
 
-The `Synergy()` function accepts 4 parameters:
+The `Synergy()` function accepts the following parameters:
 
 * [`els`](#parameter---els) {String|NodeList|HTMLElement} - The element(s) on which to call `callback`
 * [`callback`](#parameter---callback) {function} - The function to call on each element matched by `els`
 * [`config`](#parameter---config) {Object} - Default confiuration to use for the function
 * [`custom`](#parameter---custom) {Object} - Custom configuration to use when calling the function
+* [`parser`](#parameter---parser) {Object} - Custom function to process merged configuration
 
 ```js
 Synergy(els, callback, config, custom);
@@ -463,19 +464,15 @@ Synergy('foo', function() {...});
 
 #### Parameter - `callback`
 
-The callback parameter is a callback function with 3 paramaters available: `function(el, options, exports)`
+The callback parameter is a callback function with the following parameters available: `function(el, options)`
 
-##### Paramater - `el`
+###### Paramater - `el`
 
 This will be a single HTML Element - if you passed a NodeList to the main function the callback will iterate through each element, accessed by this parameter.
 
-##### Paramater - `options`
+###### Paramater - `options`
 
-This returns a merged object of the objects retreived by the original `config` and `custom` parameters.
-
-##### Paramater - `exports`
-
-This returns the available [exports](#methods) of the Synergy module (currently ['modifier'](#method---modifiermodifier-operator) and ['component'](#method---componentcomponent-operator)).
+This returns a merged object of the objects retrieved by the original `config` and `custom` parameters.
 
 ##### Examples
 
@@ -489,13 +486,11 @@ const defaults = {
     bar: 2
 };
 
-Synergy('foo', function(el, options, exports) {
-
+Synergy('foo', function(el, options) {
     console.log(options.foo); // returns 'qux'
     console.log(options.bar); // returns 2
     console.log(el.id); // returns 'bar'
     console.log(el.modifier('buzz')); // returns true
-
 }, defaults, {foo: 'qux'});
 ```
 
@@ -507,17 +502,50 @@ This is a JavaScript object containing any default configuration to use for the 
 
 This is a JavaScript object containing any default configuration to use for the callback, which will get merged with the `config` object.
 
+#### Parameter - `parser`
+
+The values of `config` and `custom` become merged to form `options` in the `callback` function. The values can be parsed through a custom function before returning them to you as `options`. 
+
+##### Example
+
+> The first parameter is the merged config
+
+```js
+// Convert all string values to lower case
+function parser(config) {
+    for (let option in config) {
+        if (typeof config[option] === 'string') {
+            config[option] = config[options].toLowerCase();
+        }
+    }
+
+    return config;
+}
+
+Synergy('foo', function(el, options) {
+    // all values in `options` will now be lowercase
+    ...
+}, defaults, custom, parser);
+```
+
 ### Methods
 
-#### Method - `modifier(modifier, operator)`
+* [Modifier](#method---modifiermodifier-operator)
+* [Component](#method---componentcomponent-operator)
 
-##### Parameter - `modifier`
+#### Method - `modifier(modifier, [operator|callback])`
+
+###### Parameter - `modifier`
 
 String - the modifier of interest
 
-##### Parameter - `operator`
+* If the `[operator|callback]` parameter is not passed and the target element contains any children with the passed modifier, they will be returned, otherwise a boolean will be returned stating whether or not the target element has the passed modifier
 
-If this parameter is passed as either `set` or `unset`, the modifier will either be set or unset on the target element.
+###### Parameter - `[operator|callback]`
+
+* If this parameter is passed as either `set` or `unset`, the modifier will either be set or unset on the target element
+* If this parameter is passed as 'isSet', a boolean will be returned stating whether or not the target element has the passed modifier
+* If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the modifier query
 
 ##### Examples
 
@@ -534,15 +562,19 @@ Synergy('foo').modifier('baz', 'set'); // sets new modifier of 'baz'
 Synergy('foo').modifier('fizz', 'unset'); // unsets 'fizz' modifier
 ```
 
-#### Method - `component(component, operator)`
+#### Method - `component(component, [operator|callback])`
 
-##### Parameter - `modifier`
+###### Parameter - `component`
 
 String - the component of interest
 
-##### Parameter - `set`
+* If the `[operator|callback]` parameter is not passed and the target element contains any children that match the passed component, they will be returned, otherwise a boolean will be returned stating whether or not the target element is set as the passed component
 
-If this parameter is passed as either `set` or `unset`, the component will either be set or unset on the target element.
+###### Parameter - `[operator|callback]`
+
+* If this parameter is passed as either `set` or `unset`, the target element will either be set or unset as the passed component
+* If this parameter is passed as 'isSet', a boolean will be returned stating whether or not the target element is set as the passed component
+* If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the `component` query
 
 ##### Examples
 
@@ -575,4 +607,16 @@ Element.prototype.component = function(component, operator) {
 Element.prototype.modifier = function(modifier, operator) {
     return Synergy(this).modifier(modifier, operator, this);
 };
+```
+
+Now instead of:
+
+```js
+Synergy(document.getElementById('foo')).modifier(...);
+```
+
+You can simply do:
+
+```js
+document.getElementById('foo').modifier(...);
 ```
