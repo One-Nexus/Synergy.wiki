@@ -223,7 +223,7 @@ The `<Module>` component is what ultimately renders the module HTML.
 
 #### More Than One Module
 
-It's possible to render an element as multiple modules by passing additional module names as props. In order for the `<Module>` component to know what modules exist, you must add them to a global `window.Synergy.modules` object (this object is also [used elsewhere](JavaScript#exposing-the-methodsinteractions)):
+It's possible to render an element as multiple modules by passing additional module names as props. In order for the `<Module>` component to know what modules exist, you must add them to a global `window.Synergy.modules` object (this object is also [used elsewhere](#dynamic-init-method)):
 
 ```js
 window.Synergy.modules = {
