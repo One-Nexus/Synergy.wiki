@@ -36,7 +36,7 @@ import {
 
 The primary goal of Synergy is to allow for the creation of sane and abstract web user-interfaces, isolated from all content and substance, which can be easily modified and manipulated with no risk of unexpected or unwanted changes. Synergy makes it easy to understand your entire project's UI from a bird's-eye view, giving you the freedom you need whilst constraining everything else.
 
-This makes Synergy the perfect tool for creating [front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/).
+This makes Synergy the perfect tool for creating [front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/) (or [_living styleguides_](https://www.smashingmagazine.com/2016/05/creating-a-living-style-guide-case-study/)).
 
 As far as Synergy is concerned, there is no such thing as a backend. Synergy focuses on dry, readable and predictable source code with clean and sane naming conventions which allow for equally clean and sane styles to be written using the [Synergy Sass mixins](Sass#main-mixins), to create configurable modules. 
 
