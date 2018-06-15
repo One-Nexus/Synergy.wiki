@@ -35,6 +35,10 @@ Synergy also povides tools allowing you to combine the above aspects together to
 * [Module Interactions](https://github.com/esr360/Synergy/wiki/Module-Interactions) (`.js`)
 * [Module Interface](https://github.com/esr360/Synergy/wiki/Using-With-React) (`.jsx`)
 
+These are the core concepts of a UI module.
+
+<p align="center"><img width="600px" src="http://www.onenexus.io/synergy/synergy.png" /></p>
+
 ```
 |-- modules
 |   |-- accordion
