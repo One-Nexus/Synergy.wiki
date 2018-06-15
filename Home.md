@@ -26,6 +26,8 @@ Synergy provides powerful tools to help you create configurable modules in `Sass
 * [Use Synergy to create JavaScript components](https://github.com/esr360/Synergy/wiki/JavaScript)
 * [Use Synergy to create React components](https://github.com/esr360/Synergy/wiki/Using-With-React)
 
+> Synergy is ideal for creating your presentational JSX components when using the [Container / Component Pattern](https://reactpatterns.com/#container-component)
+
 Synergy also povides tools allowing you to combine the above aspects together to create a `Synergy Module`. Each aspect can work independently and exists as a separate file with a specific role:
 
 * [Module Configuration](https://github.com/esr360/Synergy/wiki/Configuring-a-Module) (`.json`)
@@ -186,9 +188,13 @@ function toggle(event) {
 }
 ```
 
+> You could move the toggle interaction (and any other module interactions) into a separate `accordion.js` file
+
 ### Accordion Configuration (`accordion.json`)
 
 > [Learn more](https://github.com/esr360/Synergy/wiki/Configuring-a-Module) about module configuration
+
+> This is where cosmetic (and hence configurable) styles are applied to the module and its components
 
 ```json
 {
@@ -306,6 +312,13 @@ ReactDOM.render(
     document.getElementById('demo')
 );
 ```
+
+## Creating a Theme
+
+Using Synergy, you can create themes and control your entire project's UI from a single JSON file by passing custom options and parameters to your modules.
+
+> [Learn more](https://github.com/esr360/Synergy/wiki/Creating-a-Theme) about creating themes
+
 
 ## Changelog
 
