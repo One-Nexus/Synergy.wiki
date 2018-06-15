@@ -22,6 +22,22 @@
 
 Synergy provides powerful APIs to help you create configurable modules in `Sass`, `JavaScript` and/or `React`:
 
+<table>
+    <tr>
+        <td>
+            <a href="https://github.com/esr360/Synergy/wiki/Sass">
+                <img src="http://www.onenexus.io/synergy/github-sass-logo.png" />
+            </a>
+            <a href="https://github.com/esr360/Synergy/wiki/JavaScript">
+                <img src="http://www.onenexus.io/synergy/github-javascript-logo.png" />
+            </a>
+            <a href="https://github.com/esr360/Synergy/wiki/Using-With-React">
+                <img src="http://www.onenexus.io/synergy/github-react-logo.png" />
+            </a>
+        </td>
+    </tr>
+</table>
+
 * [Use Synergy to create Sass components](https://github.com/esr360/Synergy/wiki/Sass)
 * [Use Synergy to create JavaScript components](https://github.com/esr360/Synergy/wiki/JavaScript)
 * [Use Synergy to create React components](https://github.com/esr360/Synergy/wiki/Using-With-React)
