@@ -37,7 +37,7 @@ Synergy also povides tools allowing you to combine the above aspects together to
 
 These are the core concepts of a UI module.
 
-<p align="center"><img width="600px" src="http://www.onenexus.io/synergy/synergy.png" /></p>
+<p align="center"><img src="http://www.onenexus.io/synergy/synergy.png" width="600px" /></p>
 
 ```
 |-- modules
