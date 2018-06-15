@@ -26,7 +26,7 @@ Synergy provides powerful APIs to help you create configurable modules in `Sass`
     <tr>
         <td>
             <a href="https://github.com/esr360/Synergy/wiki/Sass">
-                <img src="http://www.onenexus.io/synergy/github-sass-logo.png" />
+                <img style="vertical-align: middle;" src="http://www.onenexus.io/synergy/github-sass-logo.png" />
             </a>
         </td>
         <td>
