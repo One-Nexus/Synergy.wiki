@@ -500,7 +500,7 @@ This is a JavaScript object containing any default configuration to use for the 
 
 #### Parameter - `custom`
 
-This is a JavaScript object containing any default configuration to use for the callback, which will get merged with the `config` object.
+This is a JavaScript object containing any custom configuration to use for the callback, which will get merged with the `config` object.
 
 #### Parameter - `parser`
 
