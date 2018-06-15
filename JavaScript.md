@@ -464,7 +464,7 @@ Synergy('foo', function() {...});
 
 #### Parameter - `callback`
 
-The callback parameter is a callback function with the following parameters available: `function(el, options)`
+The callback parameter is a callback function with the following parameters available:
 
 ###### Paramater - `el`
 
