@@ -202,8 +202,6 @@ class Accordion extends React.Component {
 
 ###### Moving The Interaction Interface Into The React Component
 
-> Without a [state and lifecycle](https://reactjs.org/docs/state-and-lifecycle.html), consider that this approach may be unnecessary 
-
 ```jsx
 class Accordion extends React.Component {
     toggle(event) {
