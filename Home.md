@@ -188,7 +188,7 @@ function toggle(event) {
 }
 ```
 
-> You could move the toggle interaction (and any other module interactions) into a separate `accordion.js` file
+> You could move the toggle interaction (and any other module interactions) into a [separate `accordion.js` file](Module-Interactions#import-existing-interaction-method)
 
 ### Accordion Configuration (`accordion.json`)
 
