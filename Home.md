@@ -20,8 +20,6 @@
 
 ## Overview
 
-Synergy provides powerful APIs to help you create configurable modules in `Sass`, `JavaScript` and/or `React`:
-
 <table>
     <tr>
         <td>
@@ -41,6 +39,8 @@ Synergy provides powerful APIs to help you create configurable modules in `Sass`
         </td>
     </tr>
 </table>
+
+Synergy provides powerful APIs to help you create configurable modules in `Sass`, `JavaScript` and/or `React`:
 
 * [Use Synergy to create Sass components](https://github.com/esr360/Synergy/wiki/Sass)
 * [Use Synergy to create JavaScript components](https://github.com/esr360/Synergy/wiki/JavaScript)
