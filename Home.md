@@ -26,7 +26,7 @@ Synergy provides powerful APIs to help you create configurable modules in `Sass`
 * [Use Synergy to create JavaScript components](https://github.com/esr360/Synergy/wiki/JavaScript)
 * [Use Synergy to create React components](https://github.com/esr360/Synergy/wiki/Using-With-React)
 
-> Synergy is ideal for creating your presentational JSX components when using the [Container / Component Pattern](https://reactpatterns.com/#container-component)
+> Synergy is ideal for creating your presentational React components when using the [Container / Component Pattern](https://reactpatterns.com/#container-component)
 
 Synergy also povides tools allowing you to combine the above aspects together to create a `Synergy Module`. Each aspect can work independently and exists as a separate file with a specific role:
 
