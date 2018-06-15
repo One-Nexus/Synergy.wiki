@@ -440,7 +440,7 @@ The `Synergy()` function accepts the following parameters:
 * [`parser`](#parameter---parser) {Object} - Custom function to process merged configuration
 
 ```js
-Synergy(els, callback, config, custom);
+Synergy(els, callback, config, custom, parser);
 ```
 
 #### Parameter - `els`
