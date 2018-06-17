@@ -532,8 +532,8 @@ Synergy('foo', function(el, options) {
 
 ### Methods
 
-* [Modifier](#method---modifiermodifier-operator)
-* [Component](#method---componentcomponent-operator)
+* [Modifier](#method---modifiermodifier-operatorcallback)
+* [Component](#method---componentcomponent-operatorcallback)
 
 #### Method - `modifier(modifier, [operator|callback])`
 
@@ -547,7 +547,7 @@ String - the modifier of interest
 
 * If this parameter is passed as either `add` or `remove`, the modifier will either be added to or removed from the target element
 * If this parameter is passed as either `set` or `unset`, the modifier will either be set or unset on the target element
-* If this parameter is passed as 'isSet', a boolean will be returned stating whether or not the target element has the passed modifier
+* If this parameter is passed as `isSet, a boolean will be returned stating whether or not the target element has the passed modifier
 * If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the modifier query
 
 ##### Examples
@@ -586,7 +586,7 @@ String - the component of interest
 
 * If this parameter is passed as either `add` or `remove`, the target element will either be set or unset as the passed component
 * If this parameter is passed as either `set` or `unset`, the target element will either be set or unset as the passed component
-* If this parameter is passed as 'isSet', a boolean will be returned stating whether or not the target element is set as the passed component
+* If this parameter is passed as `isSet`, a boolean will be returned stating whether or not the target element is set as the passed component
 * If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the `component` query
 
 ##### Examples
@@ -607,7 +607,7 @@ Synergy('#beta').component('fizz'); // returns true
 Synergy('#alpha').component('baz', 'set'); // sets new component of `baz`
 Synergy('#alpha').component('fizz', 'unset'); // unsets `fizz` component (element is now root module)
 
-// adds `large` modifier to `#gamma` element (all children `buzz` components)
+// adds `large` modifier to `#gamma` element (all child `buzz` components)
 Synergy('#alpha').component('buzz', el => el.modifier('large', 'add'));
 ```
 
