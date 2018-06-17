@@ -85,6 +85,46 @@ You can use any number of modifiers on a single element in the HTML, and in any 
     </tr>
 </table>
 
+`$modifiers` is usually a single value but can also be a list, eg. `('small', 'large')`, should you wish to apply styles to more than one modifier. For such instances, an alias mixin of `modifiers()` is available:
+
+```scss
+@include module('button') {
+    
+    ...
+    
+    @include modifiers(('buy-now', 'add-to-basket')) {
+        text-transform: uppercase;
+    }
+    
+    @include modifier('buy-now') {
+        ...
+    }
+    
+    @include modifier('add-to-basket') {
+        ...
+    }
+    
+}
+```
+
+###### CSS Output
+
+```css
+.button, [class*="button-"] {
+    ...
+}
+[class*="button-"][class*="-buy-now"], 
+[class*="button-"][class*="-add-to-basket"] {
+    text-transform: uppercase;
+}
+[class*="button-"][class*="-buy-now"] {
+    ...
+}
+[class*="button-"][class*="-add-to-basket"] {
+    ...
+}
+```
+
 ### `$special`
 
 <table>
@@ -190,45 +230,5 @@ The `modifier()` mixin is infinitely nestable allowing you to require more than 
 }
 [class*="header-"][class*="-side"][class*="-right"] {
     right: 0;
-}
-```
-
-## Alias Mixin For Multiple Modifiers
-
-```scss
-@include module('button') {
-    
-    ...
-    
-    @include modifiers(('buy-now', 'add-to-basket')) {
-        text-transform: uppercase;
-    }
-    
-    @include modifier('buy-now') {
-        ...
-    }
-    
-    @include modifier('add-to-basket') {
-        ...
-    }
-    
-}
-```
-
-###### CSS Output
-
-```css
-.button, [class*="button-"] {
-    ...
-}
-[class*="button-"][class*="-buy-now"], 
-[class*="button-"][class*="-add-to-basket"] {
-    text-transform: uppercase;
-}
-[class*="button-"][class*="-buy-now"] {
-    ...
-}
-[class*="button-"][class*="-add-to-basket"] {
-    ...
 }
 ```
