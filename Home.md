@@ -5,7 +5,7 @@
 
 <img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
 
-> A front-end framework for creating modular, configurable and scalable UI components for the web
+> A front-end framework for creating modular, configurable and scalable UI components
 
 ### Useful Wiki Pages
 
