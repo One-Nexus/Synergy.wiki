@@ -60,7 +60,7 @@
     </tr>
 </table>
 
-`$components` is usually a single value but can also be a list, eg. ('header', 'footer'), should you wish to apply styles to more than one component. For such instances, an alias mixin of components() is available:
+`$components` is usually a single value but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one component. For such instances, an alias mixin of `components()` is available:
 
 ```scss
 @include module('footer') {
