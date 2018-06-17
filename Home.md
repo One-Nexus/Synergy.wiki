@@ -72,22 +72,6 @@ These are the core concepts of a UI module.
 
 A Synergy module is composed of `Components`. Both `Modules` and `Components` can have `Modifiers`.
 
-###### Sample Structure
-
-```xml
-<Module {modifiers}>
-    <Component {modifiers}>
-        {content}
-    </Component>
-
-    {content}
-
-    <Component {modifiers}>
-        {content}
-    </Component>
-</Module>
-```
-
 * [Learn more about Modules](https://github.com/esr360/Synergy/wiki/What-Is-a-Module)
 * [Learn more about Components](https://github.com/esr360/Synergy/wiki/What-Is-a-Component)
 * [Learn more about Modifiers](https://github.com/esr360/Synergy/wiki/What-Is-a-Modifier)
