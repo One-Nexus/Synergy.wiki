@@ -274,7 +274,29 @@ function toggle() {
 ));
 ```
 
-### Initialise Using Plain HTML/JavaScript (`app.js`)
+### Render Using React (`app.jsx`)
+
+```html
+<div id="demo"></div>
+```
+
+```js
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+import Accordion from './modules/accordion/accordion.jsx';
+
+ReactDOM.render(
+    <Accordion panels={[
+        {title: 'foo', content: 'bar'},
+        {title: 'fizz', content: 'buzz'},
+    ]} />, 
+
+    document.getElementById('demo')
+);
+```
+
+### Or Initialise Using Plain HTML/JavaScript (`app.js`)
 
 ```html
 <div class="accordion">
@@ -297,28 +319,6 @@ function toggle() {
 import accordion from './modules/accordion/accordion.js';
 
 accordion();
-```
-
-### Or Render Using React (`app.jsx`)
-
-```html
-<div id="demo"></div>
-```
-
-```js
-import React from 'react';
-import ReactDOM from 'react-dom';
-
-import Accordion from './modules/accordion/accordion.jsx';
-
-ReactDOM.render(
-    <Accordion panels={[
-        {title: 'foo', content: 'bar'},
-        {title: 'fizz', content: 'buzz'},
-    ]} />, 
-
-    document.getElementById('demo')
-);
 ```
 
 ## Creating a Theme
