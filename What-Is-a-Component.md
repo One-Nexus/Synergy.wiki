@@ -1,5 +1,4 @@
-
-A component can be thought of as a "sub-module" of the main parent module. A component is any element wihin a module:
+A component can be thought of as a "sub-module" of the main parent module. A component is any element within a module:
 
 ```html
 <div class="modal">
