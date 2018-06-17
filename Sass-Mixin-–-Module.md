@@ -17,6 +17,8 @@ The `module()` mixin is what generates the selectors for your module.
 
 > Unlock more power of modules by [making them configurable](Configuring-a-Module)
 
+> [Learn how to add modifiers](Sass-Mixin-–-Modifier) to a module
+
 ## Parameters
 
 * [`$modules`](#modules)
