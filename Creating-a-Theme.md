@@ -470,7 +470,7 @@ const MyModule = () => {
 };
 ```
 
-> The same could be done for the [`colors`](#colors) module if you needed to access the values in your JavaScript (though this use-case has personally never come up)
+> The same could be done for the [`colors`](#colors) module if you needed to access the values in your JavaScript (though with the right setup you are unlikely to need your UI's color values in your JavaScript)
 
 ## Harmony
 
