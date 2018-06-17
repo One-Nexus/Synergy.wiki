@@ -144,31 +144,9 @@ Using Synergy, you can create themes and control your entire project's UI from a
 }
 ```
 
-### Accordion Interface - Plain JavaScript (`accordion.js`)
+### Accordion Interface - JSX (`accordion.jsx`)
 
 > [Learn more](Module-Interactions#the-interaction-interface) about _module interfaces_
-
-```js
-import { Synergy } from 'Synergy';
-
-import config from './accordion.json';
-
-export default function accordion() {
-    Synergy(config.name, accordion => {
-        accordion.component('panel', panel => {
-            panel.component('title', title => {
-                title.addEventListener('click', toggle.bind(panel), false);
-            });
-        });
-    });
-}
-
-function toggle() {
-    this.modifier('active', 'toggle');
-}
-```
-
-### Accordion Interface - JSX (`accordion.jsx`)
 
 ```jsx
 import React from 'react';
@@ -197,6 +175,28 @@ function toggle(event) {
 ```
 
 > You could move the toggle interaction (and any other module interactions) into a [separate `accordion.js` file](Module-Interactions#import-existing-interaction-method)
+
+### Accordion Interface - Plain JavaScript (`accordion.js`)
+
+```js
+import { Synergy } from 'Synergy';
+
+import config from './accordion.json';
+
+export default function accordion() {
+    Synergy(config.name, accordion => {
+        accordion.component('panel', panel => {
+            panel.component('title', title => {
+                title.addEventListener('click', toggle.bind(panel), false);
+            });
+        });
+    });
+}
+
+function toggle() {
+    this.modifier('active', 'toggle');
+}
+```
 
 ### Accordion Configuration (`accordion.json`)
 
