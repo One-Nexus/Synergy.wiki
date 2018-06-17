@@ -3,7 +3,6 @@
 * [Overview](#overview)
 * [Parameters](#parameters)
 * [Nesting Modifiers](#nesting-modifiers)
-* [Alias Mixin For Multiple Modifiers](#alias-mixin-for-multiple-modifiers)
 
 ## Overview
 
