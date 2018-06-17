@@ -29,7 +29,7 @@
         </td>
         <td>
             <a href="https://github.com/esr360/Synergy/wiki/JavaScript">
-                <img src="http://www.onenexus.io/synergy/github-javascript-logo.png?v=1" />
+                <img height="36px" src="http://www.onenexus.io/synergy/github-javascript-logo.png?v=1" />
             </a>
         </td>
         <td>
