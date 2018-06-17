@@ -64,7 +64,7 @@ If `$modules` is not defined, it will look for a `name` value in your module's c
 }
 ```
 
-`$modules` is usually a single value but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one module. For such instances, an *alias* mixin of `modules()` is available:
+`$modules` is usually a single value but can also be a list, eg. `('header', 'footer')`, should you wish to apply styles to more than one module. For such instances, an alias mixin of `modules()` is available:
 
 ```scss
 @include modules(('header', 'footer')) {
