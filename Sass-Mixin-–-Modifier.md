@@ -1,12 +1,23 @@
-
 > [View Real Example](https://git.io/vHDXx) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-modifier)
 
-The `modifier()` mixin generates the selector for any modifiers for your module, for example a **small** or **large** modifier. This mixin accepts the following paramters:
+* [Overview](#overview)
+* [Parameters](#parameters)
+* [Nesting Modifiers](#nesting-modifiers)
+* [Alias Mixin For Multiple Modifiers](#alias-mixin-for-multiple-modifiers)
 
-* `$modifiers` {string|list} - the name of the desired modifier(s) (required)
-* `$special` {string} - set a special operator (optional)
-* `$glue` {string} - the glue to chain components to modules ['_'] (required)
+## Overview
 
+> [Learn more](What-Is-a-Modifier) about modifiers
+
+* Must be used within a [`Module`](Sass-Mixin-–-Module) or [`Component`](Sass-Mixin-–-Component) mixin
+
+```scss
+@include modifier($modifiers, $special, $glue) {
+    ...    
+}
+```
+
+###### Example
 
 ```scss
 @include module('button') {
@@ -43,6 +54,103 @@ The `modifier()` mixin generates the selector for any modifiers for your module,
     font-size: 1.5em;
 }
 ```
+
+You can use any number of modifiers on a single element in the HTML, and in any order, for example:
+
+```html
+<div class="button-large-round-primary">...</div>
+<div class="button-primary-large-round">...</div>
+```
+
+## Parameters
+
+* [`$modifiers`](#modifiers)
+* [`$special`](#special)
+* [`$glue`](#glue)
+
+### `$modifiers`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code> | <code>list</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>[required] the name of the desired modifier(s)</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>undefined</code></td>
+    </tr>
+</table>
+
+### `$special`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>Set a special operator</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>null</code></td>
+    </tr>
+</table>
+
+### `$glue`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>The glue to chain modifiers to modules and components</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>-</code></td>
+    </tr>
+</table>
+
+If you want to use a different string to chain modifiers to modules/components, you can pass the `$glue` parameter when including the modifier:
+
+```scss
+@include module('button') {
+    @include modifier('large', $glue: '--') {
+        ...    
+    }    
+}
+```
+
+###### CSS Output
+
+```css
+[class*="button--"][class*="--large"] {
+    ...
+}
+```
+
+To globally change the modifier glue, pass the `$modifier-glue` variable with before including your modules.
+
+```scss
+// Set custom modifier glue
+$modifier-glue: '--';
+
+// Import Synergy
+@import "path/to/synergy"
+
+// Modules
+...
+```
+
+## Nesting Modifiers
 
 The `modifier()` mixin is infinitely nestable allowing you to require more than one modifier for styles to take effect:
 
@@ -85,14 +193,7 @@ The `modifier()` mixin is infinitely nestable allowing you to require more than 
 }
 ```
 
-You can use any number of modifiers on a single element in the HTML, and in any order, for example:
-
-```html
-<div class="button-large-round-primary">...</div>
-<div class="button-primary-large-round">...</div>
-```
-
-##### Alias Mixin For Multiple Modifiers
+## Alias Mixin For Multiple Modifiers
 
 ```scss
 @include module('button') {
@@ -130,37 +231,4 @@ You can use any number of modifiers on a single element in the HTML, and in any 
 [class*="button-"][class*="-add-to-basket"] {
     ...
 }
-```
-
-##### Custom Glue
-
-If you want to use a different string to chain modifiers to modules/components, you can pass the `$glue` parameter when including the modifier:
-
-```scss
-@include module('button') {
-    @include modifier('large', $glue: '--') {
-        ...    
-    }    
-}
-```
-
-###### CSS Output
-
-```css
-[class*="button--"][class*="--large"] {
-    ...
-}
-```
-
-To globally change the modifier glue, pass the `$modifier-glue` variable with before importing Synergy.
-
-```scss
-// Set custom modifier glue
-$modifier-glue: '--';
-
-// Import Synergy
-@import "path/to/synergy"
-
-// Modules
-...
 ```
