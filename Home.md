@@ -24,17 +24,17 @@
     <tr>
         <td>
             <a href="https://github.com/esr360/Synergy/wiki/Sass">
-                <img style="vertical-align: middle;" src="http://www.onenexus.io/synergy/github-sass-logo.png" />
+                <img style="vertical-align: middle;" src="http://www.onenexus.io/synergy/github-sass-logo.png?v=1" />
             </a>
         </td>
         <td>
             <a href="https://github.com/esr360/Synergy/wiki/JavaScript">
-                <img src="http://www.onenexus.io/synergy/github-javascript-logo.png" />
+                <img src="http://www.onenexus.io/synergy/github-javascript-logo.png?v=1" />
             </a>
         </td>
         <td>
             <a href="https://github.com/esr360/Synergy/wiki/Using-With-React">
-                <img src="http://www.onenexus.io/synergy/github-react-logo.png" />
+                <img src="http://www.onenexus.io/synergy/github-react-logo.png?v=1" />
             </a>
         </td>
     </tr>
