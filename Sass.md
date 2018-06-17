@@ -3,7 +3,7 @@
 * [Overview](#overview)
 * [Installation/Setup](#installationsetup)
 * [Creating a Module](#creating-a-module)
-* [Main Mixins](#main-mixins)
+* [API](#main-mixins)
 * [Utility Mixins & Functions](#utility-mixins--functions)
 
 ## Overview
@@ -11,7 +11,7 @@
 * Synergy is used for creating modular, configurable and scalable Sass components
 * Works with both Ruby and Node Sass
 * Requires Sass 3.4+
-* To import configuration as JSON, Synergy requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer)
+* To import configuration as JSON, Synergy requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
 * Follows the naming convention `module_component-modifier` (by default - [can be customized](#global-synergy-variables))
 
 ## Installation/Setup
