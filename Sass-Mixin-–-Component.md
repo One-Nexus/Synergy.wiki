@@ -5,7 +5,6 @@
 * [Nesting Components](#nesting-components)
 * [Add Modifiers](#add-modifiers)
 * [Global Component Styles](#global-component-styles)
-* [Alias Mixin For Multiple Components](#alias-mixin-for-multiple-components)
 
 ## Overview
 
@@ -60,6 +59,39 @@
         <td><code>null</code></td>
     </tr>
 </table>
+
+`$components` is usually a single value but can also be a list, eg. ('header', 'footer'), should you wish to apply styles to more than one component. For such instances, an alias mixin of components() is available:
+
+```scss
+@include module('footer') {
+
+    ...
+    
+    @include components(('nav', 'copyright')) {
+        ...    
+    }    
+    
+}
+```
+
+```html
+<div class="footer">
+    <div class="footer_nav">...</div>
+    <div class="footer_copyright">...</div>
+</div>
+```
+
+###### CSS Output
+
+```css
+.footer, [class*='footer-'] {
+    ...
+}
+.footer_nav, [class*='footer_nav-'],
+.footer_copyright, [class*='footer_copyright-'] {
+    ...
+}
+```
 
 ### `$content`
 
@@ -330,38 +362,5 @@ By not passing a parameter to the `component()` mixin, you can apply styles to a
 }
 .widget_header, [class*='widget_header-'] {
     color: blue;
-}
-```
-
-## Alias Mixin For Multiple Components
-
-```scss
-@include module('footer') {
-
-    ...
-    
-    @include components(('nav', 'copyright')) {
-        ...    
-    }    
-    
-}
-```
-
-```html
-<div class="footer">
-    <div class="footer_nav">...</div>
-    <div class="footer_copyright">...</div>
-</div>
-```
-
-###### CSS Output
-
-```css
-.footer, [class*='footer-'] {
-    ...
-}
-.footer_nav, [class*='footer_nav-'],
-.footer_copyright, [class*='footer_copyright-'] {
-    ...
 }
 ```
