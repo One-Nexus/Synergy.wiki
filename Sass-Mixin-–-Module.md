@@ -1,4 +1,3 @@
-
 > [View Real Example](https://git.io/vHDX7) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-module)
 
 * [Overview](#overview)
@@ -6,6 +5,8 @@
 * [Nesting Modules](#nesting-modules)
 
 ## Overview
+
+> [Learn more](What-Is-a-Module) about modules
 
 The `module()` mixin is what generates the selectors for your module.
 
