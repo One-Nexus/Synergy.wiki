@@ -547,7 +547,7 @@ String - the modifier of interest
 
 * If this parameter is passed as either `add` or `remove`, the modifier will either be added to or removed from the target element
 * If this parameter is passed as either `set` or `unset`, the modifier will either be set or unset on the target element
-* If this parameter is passed as `isSet, a boolean will be returned stating whether or not the target element has the passed modifier
+* If this parameter is passed as `isSet`, a boolean will be returned stating whether or not the target element has the passed modifier
 * If this parameter is passed as a function reference (a callback), then the callback will be called on any child elements matched by the modifier query
 
 ##### Examples
