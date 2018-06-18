@@ -164,7 +164,6 @@ const Header = props => (
 * [Pass Custom CSS to Modifiers](#pass-custom-css-to-modifiers)
 * [Configuration Keywords](#configuration-keywords)
 * [Custom Property](#custom-property)
-* [Dynamic Event-Handlers](#dynamic-event-handlers)
 
 ### Pass Custom CSS to Modules
 
@@ -336,6 +335,30 @@ Certain keywords unlock special behaviour for configuration.
 * [Hover](#hover)
 * [Active](#active)
 
+#### Name
+
+By passing a value to the `name` property, you do not need to pass a parameter to the `module` mixin (the value set by `name` will be used instead) ([learn more](Sass-Mixin-–-Module#modules)).
+
+```json
+{
+    "header": {
+        "name": "header"
+    }
+}
+```
+
+```scss
+@import 'header.json';
+
+@mixin header($custom: ()) {
+    $header: config($header, $custom);
+
+    @include module {
+        ...
+    }
+}
+```
+
 #### Hover
 
 Apply CSS to the `hovered` state of a module/component by passing CSS keys and values to the `hover` option:
@@ -349,6 +372,7 @@ Apply CSS to the `hovered` state of a module/component by passing CSS keys and v
     }
 }
 ```
+
 ###### CSS Output
 
 ```css
@@ -382,5 +406,40 @@ Apply CSS to a module/component with an applied `active` modifier:
     background: blue;
 }
 ```
+### Custom Property
 
-### Dynamic Event-Handlers
+Naturally you can add any key:value pair you like and use it however you want in your module.
+
+```json
+{
+    "buttons": {
+        "myProp": "hello"
+    }
+}
+```
+
+```scss
+@import 'header.json';
+
+@mixin header() {
+    $header: config($header);
+
+    @include module('header') {
+        @if this('myProp') == 'hello' {
+            // add styles
+        }
+    }
+}
+```
+
+```js
+import config from './header.json';
+
+function header() {
+    Synergy('header', header => {
+        if (config.myProp === 'hello') {
+            // do something
+        }
+    });
+}
+```
