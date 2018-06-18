@@ -36,7 +36,7 @@ This mixin allows you to extend multiple modifiers into a new, seperate modifer,
 <div class="button-primary">...</div>
 ```
 
-###### CSS Output
+###### Output
 
 ```css
 .button, [class*="button-"] {
@@ -140,7 +140,7 @@ It is possible to extend the modifiers of one module into another module, as wel
 }
 ```
 
-###### CSS Output
+###### Output
 
 ```css
 .list, [class*='list-'] {
@@ -168,7 +168,7 @@ This only extends the list's modifier, in order to extend the core styles as wel
 }
 ```
 
-###### CSS Output
+###### Output
 
 ```css
 .list, .tabs_nav,
@@ -215,6 +215,20 @@ For usages like the above, an alias mixin of `_module()` is available. This is t
             @include _module('button', ('round', 'danger'));
         }
     }
+}
+```
+
+###### Output
+
+```css
+[class*="button-"][class*="-round"], 
+[class*="modal_action-"][class*="-close"] {
+  border-radius: 4px;
+}
+
+[class*="button-"][class*="-danger"], 
+[class*="modal_action-"][class*="-close"] {
+  background: red;
 }
 ```
 
