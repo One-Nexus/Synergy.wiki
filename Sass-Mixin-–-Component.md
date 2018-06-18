@@ -2,7 +2,7 @@
 
 * [Overview](#overview)
 * [Parameters](#parameters)
-* [Nesting Components](#nesting-components)
+* [Nested Components](#nested-components)
 * [Add Modifiers](#add-modifiers)
 * [Global Component Styles](#global-component-styles)
 
@@ -161,7 +161,7 @@ Doing this means the properties can be accessed and manipulated internally, for 
     </tr>
     <tr>
         <td><b>Description</b></td>
-        <td>Used for creating <a href="#nesting-components">sub-components</a></td>
+        <td>Used for creating <a href="#nested-components">sub-components</a></td>
     </tr>
     <tr>
         <td><b>Default</b></td>
@@ -218,7 +218,7 @@ $component-glue: '__';
 
 ```
 
-## Nesting Components
+## Nested Components
 
 It is possible to nest components within one another. In such cases, the nested component is considered to be a `sub-component`:
 
