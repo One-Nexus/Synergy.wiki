@@ -1,4 +1,4 @@
-Synergy requires several utility mixins and functions for the main mixins to function. These are all documented on the [Synergy SassDocs](http://esr360.github.io/Synergy/docs/sass/). Whilst many of these are intended to be used privately by Synergy, any project which imports Synergy will also have access to all of these utility mixins and functions anywhere in their project after Synergy is imported.
+Synergy requires several utility mixins and functions for the main mixins to function. These are all documented on the [Synergy SassDocs](http://esr360.github.io/Synergy/docs/sass/). Whilst many of these are intended to be used privately by Synergy, how they may also be useful for general development purposes.
 
 * [Config](http://esr360.github.io/Synergy/docs/sass/#undefined-function-config)
 * [CSS Properties](http://esr360.github.io/Synergy/docs/sass/#undefined-variable-css-properties)
