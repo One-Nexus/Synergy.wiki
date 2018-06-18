@@ -1,4 +1,13 @@
-A component can be thought of as a "sub-module" of the main parent module. A component is any element within a module:
+* [Overview](#overview)
+* [HTML](#html)
+* [Sass](#sass)
+* [JavaScript](#javascript)
+* [React/JSX](#reactjsx)
+* [Nested Components](#nested-components)
+
+## Overview
+
+A component can be thought of as a 'sub-module' of the main parent module. A component is any element within a module:
 
 ```html
 <div class="modal">
@@ -8,54 +17,52 @@ A component can be thought of as a "sub-module" of the main parent module. A com
 </div>
 ```
 
-Working with components:
-
-##### HTML
+## HTML
 
 ```html
 <div class="modal">
     <div class="modal_content">
-
+        ...
     </div>
 </div>
 ```
 
-##### Sass
+## Sass
 
 > [Read More](Sass-Mixin-–-Component)
 
 ```scss
 @include module('modal') {
     @include component('content') {
-
+        ...
     }
 }
 ```
 
-##### JS
+## JavaScript
 
-> [Read More](JavaScript#method---componentcomponent-operator)
+> [Learn more](JavaScript#method---componentcomponent-operatorcallback)
 
 ```js
 Synergy('modal', modal => {
-    const content = modal.component('content')[0]; // returns HTMLElement
+    modal.component('content', content => {
+
+    });
 });
 ```
 
-##### React JSX
+## React/JSX
 
-Render the above HTML using React:
-
-```jsx
-const Modal = ({title, content, modifiers}) => (
-    <Module name='modal' modifiers={modifiers}>
-        <Component name='title'>{title}</Component>
-        <Component name='content'>{content}</Component>
-        <Component name='close'>Close Modal</Component>
-    </Module>
-);
-```
+> [Learn more](Using-With-React)
 
 ```jsx
-ReactDOM.render(<Modal title='Modal Title' content='Modal Content' />, document.getElementById('app'));
+<Module name='modal'>
+    <Component name='content'>
+        ...
+    </Component>
+</Module>
 ```
+
+## Nested Components
+
+> See the [`Sass Mixin - Component` page](Sass-Mixin-–-Component#nested-components)
