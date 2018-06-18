@@ -1,7 +1,24 @@
-
 > [View Real Example](https://git.io/vHD1v) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-extend)
 
-The `context()` mixin allows you to apply styles to your module when certain conditions are met. This mixin accepts 1 parameter:
+* [Overview](#overview)
+* [Parameters](#parameters)
+
+## Overview
+
+The `context()` mixin allows you to apply styles to your module when certain conditions are met.
+
+```scss
+@include context($context) {
+    ...
+}
+```
+
+## Parameters
+
+* [`$context`](#context)
+
+### `$context`
+
 
 * `$context` - the name of the predefined condition you wish to be met (required)
 
