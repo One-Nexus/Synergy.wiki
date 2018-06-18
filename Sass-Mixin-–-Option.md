@@ -66,6 +66,27 @@ You can alternatively pass the bool value to your option like so:
 
 This allows you to pass other options to the setting.
 
+## Parameters
+
+* [`$option-path...`](#components)
+
+### `$option-path...`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>arglist</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>The nested path to your desired option</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>undefined</code></td>
+    </tr>
+</table>
+
 ## Nested Values
 
 It's possible to use the `option` mixin on nested configuration values:
