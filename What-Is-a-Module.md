@@ -1,3 +1,12 @@
+* [Overview](#overview)
+* [HTML](#html)
+* [Sass](#sass)
+* [JavaScript](#javascript)
+* [React](#react)
+* [Nested Modules](#nested-modules)
+
+## Overview
+
 A module is a UI element that represents any isolatable part of an app/page layout. Modules can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` (or any other template engine such as handlebars `.hbs`) files. Each module should have a unique name/identifier. They can have modifier variants ([modifiers](What-Is-a-Modifier)) as well as [child components](What-Is-a-Component) which can also have modifiers.
 
 * [Create a Sass Module](https://github.com/esr360/Synergy/wiki/Sass)
@@ -18,9 +27,7 @@ A module will typically resemble the following structure:
 
 > _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/master/src/ui/modules/elements/modal)
 
-Working with modules:
-
-#### HTML
+### HTML
 
 ```html
 <div class="modal">
@@ -28,7 +35,7 @@ Working with modules:
 </div>
 ```
 
-#### Sass
+### Sass
 
 > [Learn more](Sass-Mixin-–-Module)
 
@@ -38,7 +45,7 @@ Working with modules:
 }
 ```
 
-#### JavaScript
+### JavaScript
 
 > [Learn more](JavaScript)
 
@@ -48,7 +55,7 @@ Synergy('modal', modal => {
 });
 ```
 
-#### React JSX
+### React JSX
 
 > [Learn more](Using-With-React)
 
@@ -56,4 +63,59 @@ Synergy('modal', modal => {
 <Module name='modal'>
     ...
 </Module>
+```
+
+## Nested Modules
+
+Modules can be nested within one another:
+
+```html
+<div class="modal">
+    <button class="button-round-danger">Close</button>
+    ...
+</div>
+```
+
+However, if you wish to be more explicit, you could instead have something like:
+
+```html
+<div class="modal">
+    <button class="modal_action-close">Close</button>
+    ...
+</div>
+```
+
+Using the the [`_module` mixin](Sass-Mixin-–-Extend) (`extend` mixin alias), you can extend your desired `button` styles into your modal's `close` action:
+
+```scss
+@include module('button') {
+    @include modifier('round') {
+        border-radius: 4px;
+    }
+    @include modifier('danger') {
+        background: red;
+    }
+}
+
+@include module('modal') {
+    @include component('action') {
+        @include modifier('close') {
+            @include _module('button', ('round', 'danger'));
+        }
+    }
+}
+```
+
+###### Output
+
+```css
+[class*="button-"][class*="-round"], 
+[class*="modal_action-"][class*="-close"] {
+  border-radius: 4px;
+}
+
+[class*="button-"][class*="-danger"], 
+[class*="modal_action-"][class*="-close"] {
+  background: red;
+}
 ```
