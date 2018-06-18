@@ -113,12 +113,20 @@
 Instead of passing content via the module's `@content` directive, you can optionally/additionally pass content via the `$content` parameter:
 
 ```scss
-@include component('foo', (
+@include component($modules: 'foo', $content: (
     'color': red,
     'border-radius': 4px
 ));
 ```
 
+###### Shorthand
+
+```scss
+@include component('foo', (
+    'color': red,
+    'border-radius': 4px
+));
+```
 Which is equivalent to:
 
 ```scss
