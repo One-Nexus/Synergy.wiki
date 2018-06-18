@@ -2,10 +2,11 @@
 
 * [Overview](#overview)
 * [Parameters](#parameters)
+* [Contexts](#contexts)
 
 ## Overview
 
-The `context()` mixin allows you to apply styles to your module when certain conditions are met.
+The `context()` mixin allows you to apply styles to your module when a specified context is met.
 
 ```scss
 @include context($context) {
@@ -19,15 +20,28 @@ The `context()` mixin allows you to apply styles to your module when certain con
 
 ### `$context`
 
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>[required] the name of the predefined context you wish to be met</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>undefined</code></td>
+    </tr>
+</table>
 
-* `$context` - the name of the predefined condition you wish to be met (required)
+## Contexts
 
-The following conditions can be passed to the mixin:
-
-* `parent-hovered` - apply styles to a component when the parent module is hovered
-* *more coming soon*
+* [`parent-hovered`](#parent-hovered)- apply styles to a component when the parent module is hovered
 
 ##### Parent-Hovered
+
+> Apply styles to a component when the parent module is hovered
 
 ```scss
 @include module('widget') {
