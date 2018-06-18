@@ -110,7 +110,7 @@
     </tr>
 </table>
 
-Instead of passing content via the module's `@content` directive, so can optionally/additionally pass content via the `$content` parameter:
+Instead of passing content via the module's `@content` directive, you can optionally/additionally pass content via the `$content` parameter:
 
 ```scss
 @include component('foo', (
