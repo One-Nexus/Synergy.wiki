@@ -1,27 +1,34 @@
+> This feature will not work in Sass 4+ because extending compound selectors is no longer allowed. Please voice your concerns here: https://github.com/sass/sass/issues/1599
 
 > [View Real Example](https://git.io/vHDXh) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-extend)
 
+* [Overview](#overview)
+* [Parameters](#parameters)
+* [Cross-Module Support](#cross-module-support)
+
+## Overview
+
 This mixin allows you to extend multiple modifiers into a new, seperate modifer, essentially combining several modifiers into one.
 
-The extend mixin takes the following parameters:
+* Must be used within a [`Module`](Sass-Mixin-–-Module) mixin
 
-* `$modifiers` {string|list} $modifiers [null] - The modifiers which you wish to combine
-* `$parent` string} $parent [null] - The target parent module if not the current one
-* `$core` {bool} $core [false] - Extend the core '.module' styles?
+```scss
+@include extend($modifiers, $parent, $core);
+```
+
+###### Example
 
 ```scss
 @include module('button') {
-
     ...
 
-    @include modifier('round')   {border-radius: 6px}
-    @include modifier('large')   {font-size: 2em}
-    @include modifier('success') {color: green}
+    @include modifier('round')   { border-radius: 6px }
+    @include modifier('large')   { font-size: 2em }
+    @include modifier('success') { color: green }
 
     @include modifier('primary') {
         @include extend(('round', 'large', 'success'))
     }    
-
 }
 ```
 
@@ -49,11 +56,73 @@ The extend mixin takes the following parameters:
 }
 ```
 
-##### Use within another module
+## Parameters
+
+* [`$modifiers`](#modifiers)
+* [`$parent`](#parent)
+* [`$core`](#core)
+
+### `$modifiers`
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code> | <code>list</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>The modifier(s) which you wish to combine</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>null</code></td>
+    </tr>
+</table>
+
+### `$parent`
+
+> See the [Cross-Module Support](#cross-module-support) section for more information about this parameter's use-case
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>string</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>[optional] The target parent module if not the current one</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>null</code></td>
+    </tr>
+</table>
+
+### `$core`
+
+> See the [Cross-Module Support](#cross-module-support) section for more information about this parameter's use-case 
+
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>boolean</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>[optional] Extend the core <code>.module</code> styles as well?</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>false</code></td>
+    </tr>
+</table>
+
+## Cross-Module Support
+
+It is possible to extend the modifiers of one module into another module, as well as to extend an entire module into another module.
 
 ```scss
 @include module('list') {
-
     ...
 
     @include modifier('reset') {
@@ -63,7 +132,6 @@ The extend mixin takes the following parameters:
 }
 
 @include module('tabs') {
-
     ...
 
     @include component('nav') {
