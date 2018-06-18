@@ -65,4 +65,4 @@ Synergy('modal', modal => {
 
 ## Nested Components
 
-> See the [`Sass Mixin - Component` page](Sass-Mixin-–-Component#nested-components)
+> See the [Sass Mixin - Component page](Sass-Mixin-–-Component#nested-components)
