@@ -1,28 +1,28 @@
-##### Requirements
+### Requirements
 
 * Nods.js 6+
 
-##### Development Tools
+### Development Tools
 
 * Babel
 * Mocha
 
+### Setup
+
 To develop Synergy for either contributing or personal purposes, follow these recommendations:
 
-#### Either Fork or Clone the Repo
+###### Either Fork or Clone the Repo
 
 ```bash
 git clone https://github.com/esr360/Synergy.git
 ```
 
-#### Install Node Modules
+###### Install Node Modules
 
 ```bash
 # cd Synergy/
 npm install
 ```
-
----
 
 You should now be able to use the provided NPM scripts to run the various development tasks:
 
