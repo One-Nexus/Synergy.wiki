@@ -1,29 +1,18 @@
-A module is a UI element which can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` (or any other template engine such as handlebars `.hbs`) files. Each module should have a unique name/identifier. They can have modifier variants as well as child components which can also have modifiers.
-
-The below pseudocode represents the structure of a module:
-
-```html
-<module class="module-modifier">
-    <component class="module_component-modifier">{content}</component>
-</module>
-```
-___
-**As of [version 3.9](Render-Components), the above hypothetical pseudocode is now a reality thanks to React!** 
-___
+A module is a UI element that represents any isolatable part of an app/page layout. Modules can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` (or any other template engine such as handlebars `.hbs`) files. Each module should have a unique name/identifier. They can have modifier variants ([modifiers](What-Is-a-Modifier)) as well as [child components](What-Is-a-Component) which can also have modifiers.
 
 A module will typically resemble the following structure:
 
 ```
 |-- modules
 |   |-- modals
-|   |   |-- _modals.scss
 |   |   |-- modals.js
 |   |   |-- modals.jsx
 |   |   |-- modals.json
+|   |   |-- modals.scss
 |   |   |-- README.md
 ```
 
-> _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/bf8087abcc62096f26823f7454c08fed85fd635f/src/ui/modules/elements/modals)
+> _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/master/src/ui/modules/elements/modal)
 
 Working with modules:
 
@@ -31,40 +20,36 @@ Working with modules:
 
 ```html
 <div class="modal">
-
+    ...
 </div>
 ```
 
 ##### Sass
 
-> [Read More](Sass-Mixin-–-Module)
+> [Learn more](Sass-Mixin-–-Module)
 
 ```scss
 @include module('modal') {
-
+    ...
 }
 ```
 
 ##### JS
 
-> [Read More](JavaScript)
+> [Learn more](JavaScript)
 
 ```js
 Synergy('modal', modal => {
-
+    ...
 });
 ```
 
 ##### React JSX
 
-Render the above HTML using React:
+> [Learn more](Using-With-React)
 
 ```jsx
-const Modal = ({content, modifiers}) => (
-    <Module name='modal' modifiers={modifiers}>{content}</Module>
-);
-```
-
-```jsx
-ReactDOM.render(<Modal content={...} />, document.getElementById('app'));
+<Module name='modal'>
+    ...
+</Module>
 ```
