@@ -2,7 +2,7 @@
 
 * [Overview](#overview)
 * [Parameters](#parameters)
-* [Nesting Modules](#nesting-modules)
+* [Nested Modules](#nested-modules)
 
 ## Overview
 
@@ -165,7 +165,7 @@ $selector-type: 'chain';
 ...
 ```
 
-## Nesting Modules
+## Nested Modules
 
 It is possible to nest modules within one another:
 
