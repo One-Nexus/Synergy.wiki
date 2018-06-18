@@ -2,7 +2,7 @@
 * [HTML](#html)
 * [Sass](#sass)
 * [JavaScript](#javascript)
-* [React](#reactjsx)
+* [React/JSX](#reactjsx)
 * [Nested Modules](#nested-modules)
 
 ## Overview
