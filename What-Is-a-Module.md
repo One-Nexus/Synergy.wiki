@@ -69,6 +69,8 @@ Synergy('modal', modal => {
 
 Modules can be nested within one another:
 
+###### Button module nested within a Modal module
+
 ```html
 <div class="modal">
     <button class="button-round-danger">Close</button>
@@ -76,7 +78,15 @@ Modules can be nested within one another:
 </div>
 ```
 
-However, if you wish to be more explicit, you could instead have something like:
+```scss
+@include module('modal') {
+    @include module('button') {
+        // do something to all buttons within modals
+    }
+}
+```
+
+However, if you wish to be more explicit, you could instead treat any nested modules as [Components](What-Is-a-Component) of the parent module:
 
 ```html
 <div class="modal">
@@ -85,7 +95,7 @@ However, if you wish to be more explicit, you could instead have something like:
 </div>
 ```
 
-Using the the [`_module` mixin](Sass-Mixin-–-Extend) (`extend` mixin alias), you can extend your desired `button` styles into your modal's `close` action:
+Using the the [`_module` mixin](Sass-Mixin-–-Extend#_module-alias) (`extend` mixin alias), you can extend your desired `button` styles into your modal's `close` action:
 
 ```scss
 @include module('button') {
