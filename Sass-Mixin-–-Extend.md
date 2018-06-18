@@ -197,4 +197,25 @@ For usages like the above, an alias mixin of `_module()` is available. This is t
 }
 ```
 
+###### Pass Multiple Modifiers
+
+```scss
+@include module('button') {
+    @include modifier('round') {
+        border-radius: 4px;
+    }
+    @include modifier('danger') {
+        background: red;
+    }
+}
+
+@include module('modal') {
+    @include component('action') {
+        @include modifier('close') {
+            @include _module('button', ('round', 'danger'));
+        }
+    }
+}
+```
+
 > [View Real Example](https://git.io/vHDMU)
