@@ -1,47 +1,53 @@
-
 > [View Real Example](https://git.io/vHD1O) | [View SassDocs](http://esr360.github.io/Synergy/docs/sass/#undefined-mixin-value)
 
-If your option is a CSS property, to call the option in your module the `this()` *function* is used, like so:
+* [Overview](#overview)
+* [Parameters](#parameters)
+* [Detailed Example](#example)
+
+## Overview
+
+> Conditionally apply styles to a module if a defined option is a certain value
+
+* Must be used within an [Option](Sass-Mixin-–-Option) mixin
 
 ```scss
-margin-top: this('top');
+@include value($value) {
+    ...    
+}
 ```
 
-which will generate:
+## Parameters
 
-```scss
-margin-top: 50px;
-```
+* [`$value`](#value)
 
-If your desired value is nested, such as:
+### `$value`
 
-```scss
-'breakpoints': (
-    'break-1': 420px
-    ...
-)
-```
+<table>
+    <tr>
+        <td><b>Type</b></td>
+        <td><code>*</code></td>
+    </tr>
+    <tr>
+        <td><b>Description</b></td>
+        <td>The value on which to test to apply conditional styles</td>
+    </tr>
+    <tr>
+        <td><b>Default</b></td>
+        <td><code>undefined</code></td>
+    </tr>
+</table>
 
-It would be fetched it like this:
+## Example
 
-```scss
-this('breakpoints', 'break-1');
-```
-
-
-#### Hybrid Options
-
-In some cases, you may require a hybrid of the above 2 options. You may have a set of styles you wish to use conditionally, and you may wish for these styles to vary depending on the value passed. Let's look at the following example - imagine your website has a side header, and you want to easily change whether it appears on the left or right hand side:
+You may have a set of styles you wish to use conditionally, and you may wish for these styles to vary depending on the value passed to the option. Let's look at the following example - imagine your website has a side header, and you want to easily change whether it appears on the left or right hand side:
 
 ```scss
 @mixin header($custom: ()) {
-
     $header: config((
-        'side' : false // left or right
+        'side' : false // 'left' or 'right'
     ), $custom);
     
     @include module('header') {
-        
         @include option('side') {
             // core side header styles
             @include value('left') {
@@ -50,11 +56,9 @@ In some cases, you may require a hybrid of the above 2 options. You may have a s
             @include value('right') {
                 // right side styles
             }
-        }
-        
-    } // module('header')
-        
-} // @mixin header
+        } 
+    }   
+}
 ```
 
 ```scss
@@ -98,7 +102,11 @@ And setting the value to `left`:
 }
 ```
 
-The above example inserts an optional set of styles if `side` is set to anything other than **false**. Depending on the value of your option, we can choose to include additional styles by using the `value()` mixin. Again, by default these options are extended as modifiers so you can use them regardless of the setting's value:
+The above example inserts an optional set of styles if `side` is set to anything other than **false**. Depending on the value of your option, we can choose to include additional styles by using the `value()` mixin. 
+
+### Value Modifiers
+
+By default these options are extended as modifiers so you can use them regardless of the setting's value:
 
 ```html
 <div class="header-side-left">..</div>
@@ -108,7 +116,7 @@ The above example inserts an optional set of styles if `side` is set to anything
 <div class="header-side-right">..</div>
 ```
 
-If you've completely followed this documentation so far you may have already picked up on the fact you can also use:
+Because of how modifiers work, the order does not matter:
 
 ```html
 <div class="header-left-side">..</div>
@@ -118,13 +126,13 @@ If you've completely followed this documentation so far you may have already pic
 <div class="header-right-side">..</div>
 ```
 
-And just to reiterate, with the `side` option set to either left or right in the above example, you don't need to pass any modifiers to the HTML, we just use:
+For clarity, with the `side` option set to either `left` or `right` in the above example, you don't need to pass any modifiers to the HTML:
 
 ```html
 <div class="header">...</div>
 ```
 
-##### Getting Creative
+### Getting Creative
 
 In some circumstances, we can achieve the same thing without having to use the `option()` mixin. Consider the above example; "left" and "right" are both also CSS properties, so we can pass the setting's value as a CSS property:
 
@@ -136,16 +144,14 @@ In some circumstances, we can achieve the same thing without having to use the `
     ), $custom);
     
     @include module('header') {
-        
         @include option('side') {
             // Side-Header Styles
             ...
             #{this('side')}: 0; // left: 0;
         }
-        
-    } // module('header')
+    }
     
-} // @mixin header
+}
 ```
 
 The above example is assuming we have a setup where the header's position is controlled via:
@@ -153,7 +159,7 @@ The above example is assuming we have a setup where the header's position is con
 * `left: 0;` for a left header
 * `right: 0;` for a right header
 
-#### Including Your Module
+### Including Your Module
 
 Our module is now ready to be included; to include the module with the default settings you have created, all that's required is:
 
