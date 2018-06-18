@@ -39,7 +39,7 @@ The `context()` mixin allows you to apply styles to your module when a specified
 
 * [`parent-hovered`](#parent-hovered)- apply styles to a component when the parent module is hovered
 
-##### Parent-Hovered
+### Parent-Hovered
 
 > Apply styles to a component when the parent module is hovered
 
