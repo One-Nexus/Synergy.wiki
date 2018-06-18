@@ -1,5 +1,9 @@
 A module is a UI element that represents any isolatable part of an app/page layout. Modules can be comprised of any combination of `.scss`, `.js`, `.json` and `.jsx` (or any other template engine such as handlebars `.hbs`) files. Each module should have a unique name/identifier. They can have modifier variants ([modifiers](What-Is-a-Modifier)) as well as [child components](What-Is-a-Component) which can also have modifiers.
 
+* [Create a Sass Module](https://github.com/esr360/Synergy/wiki/Sass)
+* [Create a JavaScript Module](https://github.com/esr360/Synergy/wiki/JavaScript)
+* [Create a React Module](https://github.com/esr360/Synergy/wiki/Using-With-React)
+
 A module will typically resemble the following structure:
 
 ```
@@ -16,7 +20,7 @@ A module will typically resemble the following structure:
 
 Working with modules:
 
-##### HTML
+#### HTML
 
 ```html
 <div class="modal">
@@ -24,7 +28,7 @@ Working with modules:
 </div>
 ```
 
-##### Sass
+#### Sass
 
 > [Learn more](Sass-Mixin-–-Module)
 
@@ -34,7 +38,7 @@ Working with modules:
 }
 ```
 
-##### JS
+#### JavaScript
 
 > [Learn more](JavaScript)
 
@@ -44,7 +48,7 @@ Synergy('modal', modal => {
 });
 ```
 
-##### React JSX
+#### React JSX
 
 > [Learn more](Using-With-React)
 
