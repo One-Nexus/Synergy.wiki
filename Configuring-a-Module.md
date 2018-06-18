@@ -129,7 +129,7 @@ Configuration will now have a single source of truth in a `.json` file; hence th
 import config from './header.json';
 
 function header() {
-    app.Synergy(config.name, header => {
+    Synergy(config.name, header => {
         console.log(config.sticky);
         console.log(config.top);
         ...
