@@ -2,7 +2,7 @@
 
 * [Overview](#overview)
 * [Parameters](#parameters)
-* [Nesting Modifiers](#nesting-modifiers)
+* [Nested Modifiers](#nested-modifiers)
 
 ## Overview
 
@@ -189,7 +189,7 @@ $modifier-glue: '--';
 ...
 ```
 
-## Nesting Modifiers
+## Nested Modifiers
 
 The `modifier()` mixin is infinitely nestable allowing you to require more than one modifier for styles to take effect:
 
