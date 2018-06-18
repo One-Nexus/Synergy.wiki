@@ -27,7 +27,7 @@ A module will typically resemble the following structure:
 
 > _Source_: [One-Nexus/Modals](https://github.com/esr360/One-Nexus/tree/master/src/ui/modules/elements/modal)
 
-### HTML
+## HTML
 
 ```html
 <div class="modal">
@@ -35,7 +35,7 @@ A module will typically resemble the following structure:
 </div>
 ```
 
-### Sass
+## Sass
 
 > [Learn more](Sass-Mixin-–-Module)
 
@@ -45,7 +45,7 @@ A module will typically resemble the following structure:
 }
 ```
 
-### JavaScript
+## JavaScript
 
 > [Learn more](JavaScript)
 
@@ -55,7 +55,7 @@ Synergy('modal', modal => {
 });
 ```
 
-### React/JSX
+## React/JSX
 
 > [Learn more](Using-With-React)
 
