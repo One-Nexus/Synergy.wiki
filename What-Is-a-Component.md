@@ -29,7 +29,7 @@ A component can be thought of as a 'sub-module' of the main parent module. A com
 
 ## Sass
 
-> [Read More](Sass-Mixin-–-Component)
+> [Learn more](Sass-Mixin-–-Component)
 
 ```scss
 @include module('modal') {
