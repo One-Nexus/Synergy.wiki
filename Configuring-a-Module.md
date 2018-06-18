@@ -1,24 +1,24 @@
-```js
-[Module | Component | Modifier]: {
-    [Component]: {...},
-    [Modifier]: {...},
-    [CSS Property]: "...",
-    [Event Handler]: "..."
-}
-```
+* [Overview](#TODO)
+* [Sass-Level Configuration](#sass-level-configuration)
+* [JavaScript-Level Configuration](#javascript-level-configuration)
+* [Shared Configuration (Single Source of Truth)](#shared-configuration)
+* [Usage](#usage)
 
-Synergy allows you to configure your modules with customizable options. Configuration can be contained at a Sass/JavaScript level, with each module's `.scss` and `.js` files having their own configuration, or you can store a module's configuration in a JSON file, and have it be shared between the Sass and JavaScript.
+## Overview
 
-### Separate Configuration
+One of the most powerful aspects of Synergy is the ability to configure modules. Synergy allows you to to isolate and abstract all configurable aspects of your UI from the source code and have them stored as configuration, allowing you to modify and update your UI without having to touch any code.
 
-#### Sass (_header.scss)
+Configuration can be contained at a Sass/JavaScript level, with each module's `.scss` and `.js` files having their own configuration, or you can store a module's configuration in a JSON file, allowing it to be shared between the Sass and JavaScript ([which opens up the possibilities of themes](Creating-a-Theme)).
+
+## Sass-Level Configuration
+
+> Default values are defined in the module's `.scss` file
 
 ```scss
 @mixin header($custom: ()) {
-
     $header: config((
-        'bg-color' : black,
-        'top'      : 50px
+        'bg-color': black,
+        'top': 50px
     ), $custom);
 
     @include module('header') {
@@ -26,164 +26,147 @@ Synergy allows you to configure your modules with customizable options. Configur
         background-color: this('bg-color');
         margin-top: this('top');
     }
-
 }
 ```
+
+> Custom values are passed when including the module
 
 ```scss
 @include header((
-    'bg-color' : blue,
-    'top'      : 30px
+    'bg-color': blue,
+    'top': 30px
 ));
 ```
 
-###### CSS Output
+## JavaScript-Level Configuration
 
-```css
-.header, [class*='header-'] {
-    display: block;
-    background-color: blue;
-    margin-top: 30px;
-}
-```
-
-#### JavaScript (header.js)
+> Default values are defined in the module's `.js` file
 
 ```js
 function header(custom) {
-
     const defaults = {
         sticky: true
         top: '50px'
     }
 
     Synergy('header', (header, options) => {
+        console.log(options.sticky);
+        console.log(options.top);
         ...
     }, defaults, custom);
-
 }
 ```
 
-**Tip:** Configuration can be infinitely nested, like so:
+> Custom values are passed when including the module
 
-```scss
-@mixin global($custom: ()) {
-
-    $global: config((
-        // Options
-        'typography': (
-            'sizes': (
-                'size-1'      : 1em,
-                'size-2'      : 1.2em,
-                'size-3'      : 1.6em
-            ),
-            'colors': (
-                'primary'     : red,
-                'secondary'   : blue,
-                'validation'  : (
-                    'valid'   : #19d36d,
-                    'invalid' : #d32828
-                )
-            )
-        )
-    ), $custom) !global;
-    
-    ...
-        
-}
+```js
+header({
+    sticky: false,
+    top: '30px'
+});
 ```
 
-### Shared Configuration
+### Using React
+
+> Instead of config we can use [React's defaultProps method](https://reactjs.org/docs/react-without-es6.html#declaring-default-props)
+
+```jsx
+const Header = props => (
+    <Module name={props.name}>{props.children}</Module>
+);
+
+Header.defaultProps = {
+    name: 'header',
+    sticky: true
+};
+```
+
+> Custom values are passed when including the module
+
+```jsx
+<Header sticky={false}>...</Header>
+```
+
+## Shared Configuration
+
+Configuration will now have a single source of truth in a `.json` file; hence the below examples have had their ability to pass custom configuration when including them removed. There is nothing stopping you from combining the ability to have a default configuration file whilst also allowing custom options to be passed when calling the module, or from any other source.
+
+> [Learn about creating themes](Creating-a-Theme) with Synergy
 
 #### header.json
 
 ```json
 {
     "header": {
+        "name": "header",
         "bg-color": "black",
         "top": "50px",
         "sticky": true
     }
 }
 ```
-#### Sass (_header.scss)
+#### Sass (header.scss)
 
-> Ensure you have [node-sass-json-importer](https://github.com/esr360/Synergy/wiki/Installation#node-sass) setup
+* Ensure you have [node-sass-json-importer](https://github.com/esr360/Synergy/wiki/Installation#node-sass) setup
 
 ```scss
 @import 'header.json';
 
-@mixin header($custom: ()) {
+@mixin header() {
+    $header: config($header);
 
-    $header: config($header, $custom);
-
-    @include module('header') {
+    @include module(this('name')) {
         display: block;
         background-color: this('bg-color');
         margin-top: this('top');
     }
-
 }
 ```
+
 #### JavaScript (header.js)
 
 ```js
-import defaults from './header.json';
+import config from './header.json';
 
-function header(custom) {
-
-    app.Synergy('header', (header, options) => {
+function header() {
+    app.Synergy(config.name, header => {
+        console.log(config.sticky);
+        console.log(config.top);
         ...
-    }, defaults, custom);
-
+    });
 }
 ```
 
-### Configuration Types
+#### React/JSX (header.jsx)
 
-For all intents and purposes, there are 2 types of options; bools and non-bools. A bool option is one whose value determines whether or not some styles should be applied. A non-bool option is one whose value is used as a value for a CSS property. In the below example there is one of each.
+```jsx
+import config from './header.json';
 
-```scss
-@mixin header($custom: ()) {
+const Header = props => (
+    <Module name={config.name} sticky={config.sticky}>{props.children}</Module>
+);
+```
 
-    $header: config((
-        'dark' : false,
-        'top'  : 50px
-    ), $custom);
+## Usage
 
-    @include module('header') {
-        
-        margin-top: this('top');
-        
-        @include option('dark') {
-            background-color: black;
-        }
-        
-    }
-        
+```js
+[Module | Component | Modifier]: {
+    [Component]: {...},
+    [Modifier]: {...},
+    [CSS Property]: "...",
+    [Event Handler]: "...",
+    [Custom Property]: *
 }
 ```
 
-###### CSS Output
+* [Pass Custom CSS to Modules](#pass-custom-css-to-modules)
+* [Pass Custom CSS to Components](#pass-custom-css-to-components)
+* [Pass Custom CSS to Modifiers](#pass-custom-css-to-modifiers)
+* [Configuration Keywords](#configuration-keywords)
+* [Custom Property](#custom-property)
+* [Dynamic Event-Handlers](#dynamic-event-handlers)
 
-```css
-.header, [class*='header-'] {
-    margin-top: 50px;
-}
-[class*='header-'][class*='-dark'] {
-    background-color: black;
-}
-```
-
-#### Bool Options
-
-To conditionally apply styles when a certain option's value is `true`, checkout the [`option` mixin](Sass-Mixin-–-Option).
-
-#### Non-Bool Options
-
-To conditionally apply styles when a certain option's value is set to a specified value, checkout the [`value` mixin](Sass-Mixin-–-Value).
-
-#### Pass Custom CSS to Modules
+### Pass Custom CSS to Modules
 
 CSS can be passed straight to modules, components and modifiers when including them, allowing you to keep your module's source code free from any trivial CSS styles. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property.
 
@@ -205,7 +188,7 @@ CSS can be passed straight to modules, components and modifiers when including t
 }
 ```
 
-##### Pass CSS to a Component
+### Pass Custom CSS to Components
 
 There are two ways to pass CSS to a component using configuration. The first way is by preprending the key of your property with the component glue (default is '_'):
 
@@ -281,7 +264,7 @@ The above styles will only be output if the source `buttons()` mixin includes th
 }
 ```
 
-##### Pass CSS to a Modifier
+### Pass Custom CSS to Modifiers
 
 Pass CSS to a modifier by prepending the key of they property with the modifier glue (default is '-'):
 
@@ -345,9 +328,13 @@ You can target modules and components to an infinite depth:
 }
 ```
 
-### Keyword Options
+### Configuration Keywords
 
 Certain keywords unlock special behaviour for configuration. 
+
+* [Name](#name)
+* [Hover](#hover)
+* [Active](#active)
 
 #### Hover
 
@@ -394,3 +381,6 @@ Apply CSS to a module/component with an applied `active` modifier:
 [class*="button-"][class*="-active"] {
     background: blue;
 }
+```
+
+### Dynamic Event-Handlers
