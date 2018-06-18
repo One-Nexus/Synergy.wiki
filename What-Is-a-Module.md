@@ -2,7 +2,7 @@
 * [HTML](#html)
 * [Sass](#sass)
 * [JavaScript](#javascript)
-* [React](#react)
+* [React](#react-jsx)
 * [Nested Modules](#nested-modules)
 
 ## Overview
@@ -55,7 +55,7 @@ Synergy('modal', modal => {
 });
 ```
 
-### React JSX
+### React/JSX
 
 > [Learn more](Using-With-React)
 
