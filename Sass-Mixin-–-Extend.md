@@ -187,6 +187,8 @@ This only extends the list's modifier, in order to extend the core styles as wel
 }
 ```
 
+###### `_module` Alias
+
 For usages like the above, an alias mixin of `_module()` is available. This is to provide a more semantic way of achieving the above task, allowing you to pass the `$parents` parameter, which is normally the second parameter, as the first, and also has a default `$core` value of `true`:
 
 ```scss
