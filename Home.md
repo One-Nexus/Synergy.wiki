@@ -327,7 +327,6 @@ Using Synergy, you can create themes and control your entire project's UI from a
 
 > [Learn more](https://github.com/esr360/Synergy/wiki/Creating-a-Theme) about creating themes
 
-
 ## Changelog
 
 ### Version 3.10.0
