@@ -227,7 +227,7 @@ class Accordion extends React.Component {
 
 #### Dynamic Methods & Configuration
 
-> [Learn how](JavaScript#exposing-the-methods) to expose methods to React components
+> [Learn how](JavaScript#exposing-the-methodsinteractions) to expose methods to React components
 
 ```jsx
 class Accordion extends Synergize {
