@@ -40,7 +40,7 @@ npm run lint
 npm run test:js
 
 # Run Scss unit tests
-npm run test:css
+npm run test:scss
 
 # Run JS & Scss unit tests
 npm test
