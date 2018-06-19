@@ -1,271 +1,273 @@
-This page will breakdown the module example from the Overview section.
+### Structure
 
 ```
-|-- modules
-|   |-- header
-|   |   |-- _header.scss
-|   |   |-- header.js
-|   |   |-- header.json
-|-- app.scss
-|-- app.js
+|-- UI
+|   |-- modules
+|   |   |-- accordion
+|   |   |   |-- accordion.js
+|   |   |   |-- accordion.json
+|   |   |   |-- accordion.jsx
+|   |   |   |-- accordion.scss
+|   |-- app.scss
+|   |-- app.{js|jsx}
 ```
 
-#### header.json
+### Fundamental Styles (`accordion.scss`)
 
-Synergy allows you to abstract a new layer on-top of your UI module's styles and scripts to isolate all potentially configurable aspects in the form of a JSON file:
-
-```json
-{
-    "header": {
-        "name": "header",
-        "background": "#04E2C1",
-        "height": "100px",
-        "text-color": "#EFFCFA",
-        "link-color": "#FFFFFF",
-        "logo": {
-            "image-path": "../../images/logo.png",
-            "height": "50px",
-            "width": "200px",
-            "padding": "20px 0"
-        },
-        "dark": {
-            "enabled": false,
-            "background": "#353535",
-            "text-color": "#F7F7F7",
-            "link-color": "#04E2C1"
-        },
-        "sticky": {
-            "enabled": false,
-            "offset": 0
-        }
-    }
-}
-```
-
-Any items in the above configuration which correspond to a valid CSS property name will automatically be injected into the final CSS output, even if the values are not referenced in the below `_header.scss` file.
-
-#### _header.scss
-
-Using the Synergy Sass mixins, the foundation for the module's CSS can be written, hard-coding only the core styles for the module - with a goal of being to be able to change anything about the header without ever touching this file again (touching only the above `header.json` file):
+> [Learn more](https://github.com/esr360/Synergy/wiki/Sass#isolating-configurable-styles) about module styles
 
 ```scss
-@import 'header.json';
-// importing the above file now exposes the $header variable
-// which is where the default header config is stored
+// Import the Synergy Sass library - that's all you need (for Sass)
+@import '../../node_modules/Synergy/dist/synergy';
 
-// $custom will be where any custom configuration
-// is passed when the mixin is included
-@mixin header($custom: ()) {
+// Using `node-sass-json-importer` allows you to import JSON files
+// into Sass - each top-level entry in the JSON file is available 
+// in Sass by the `$key` variable, so in this example the config 
+// would now be accessible by the `$accordion` variable
+// - https://github.com/Updater/node-sass-json-importer
+@import 'accordion.json';
 
-    // update the $header variable to store merged default and custom 
-    // configuration using the `config()` function from Synergy
-    $header: config($header, $custom);
+// `$custom` is where custom configuration values will be passed to
+@mixin accordion($custom: ()) {
 
+    // The `config` function will merge default accordion config
+    // (`$accordion`) with any custom config (`$custom`)
+    $config: config($accordion, $custom);
+
+    // Because the config has a `name` property, the module knows
+    // to use that value as the module name
     @include module {
+        @include component('panel') {
+            // You can use regular CSS within modules and components
+            &:not(:last-child) {
+                // `this($value...)` is a shorthand for 
+                // `map-get($config, $value...)`, so the below code 
+                // fetches the value from the `$config` variable 
+                // created by the above `config()` function
+                margin-bottom: this('panel', 'vertical-rhythm');
+            }
 
-        // Any top level config key's which are valid CSS properties
-        // (e.g. 'height' and 'background') will be injected here
+            @include modifier('active') {
+                // Here, the `toggle` and `content` components are
+                // being overwritten when the `panel` component has
+                // the `active` modifier
+                @include component('toggle') {
+                    transform: rotate(90deg);
+                }
 
-        // because 'text-color' isn't a valid CSS property, it won't be
-        // injected here - it needs to be mapped to a valid CSS property
-        color: this('text-color');
-        // `this()` is a custom function to fetch
-        // configuration from the $header variable
-
-        a {
-            color: this('link-color');
-        }
-
-        @include component('logo') {
-            // CSS properties found within the 'logo' configuration
-            // item will automatically be injected here because it
-            // matches the name of this component
-            background-image: url(this('logo', 'image-path'));
-            background-size: cover;
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        // There is no desire or requirement to make these properties
-        // and values configurable, so they are hard coded
-        @include modifier('fixed') {
-            position: fixed;
-            width: 100%;
-            top: 0;
-        }
-
-        @include option('dark') {
-            // CSS properties found within the 'dark' configuration
-            // item will automatically be injected here because it
-            // matches the name of this option
-
-            // because 'text-color' isn't a valid CSS property, it won't be
-            // automatically injected here - it needs to be mapped to a valid 
-            // CSS property - i.e. 'color'
-            color: this('dark', 'text-color');
-
-            a {
-                color: this('dark', 'link-color');
+                @include component('content') {
+                    display: block;
+                }
             }
         }
 
+        // CSS is passed as a Sass map to the second property of the
+        // `component` mixin, allowing the values to be accessed 
+        // internally by Synergy before being compiled
+        @include component('title', (
+            'display': block,
+            'cursor': pointer
+        ));
+
+        @include component('toggle', (
+            'float': right
+        ));
+
+        @include component('content', (
+            'display': none
+        ));
     }
-
 }
 ```
 
-##### CSS Output
+### Accordion Interface - JSX (`accordion.jsx`)
 
-Including the above `header()` mixin produces the following CSS:
+> [Learn more](Module-Interactions#the-interaction-interface) about _module interfaces_
 
-```css
-.header,
-[class*='header-'] {
-    color: #EFFCFA;
-    background: #04E2C1;
-    height: 100px;
-}
-.header a,
-[class*='header-'] a {
-    color: #FFFFFF;
-}
-.header_logo,
-[class*='header_logo-'] {
-    background-image: url('../../images/header.png');
-    background-size: cover;
-    display: inline-block;
-    vertical-align: middle;
-    height: 50px;
-    width: 200px;
-    padding: 20px 0;
-}
-[class*='header-'][class*='-fixed'] {
-    position: fixed;
-    width: 100%;
-    top: 0;
-}
-[class*='header-'][class*='-dark'] {
-    background: #353535;
-    color: #F7F7F7;
-}
-[class*='header-'][class*='-dark'] a {
-    color: #04E2C1;
+```jsx
+import React from 'react';
+import { Module, Component } from 'Synergy';
+
+import config from './accordion.json';
+
+// Synergy is perfect for creating presentation components using 
+// Functional Stateless Components instead of React Classes, the 
+// below is otherwise just standard ES6/JSX syntax
+// - https://javascriptplayground.com/functional-stateless-components-react/
+export default Accordion = ({ panels, ...props }) => (
+    <Module name={config.name} {...props}>
+        {panels.map(({title, content}, index) => (
+            <Component name="panel" key={index}>
+                <Component name="title" onClick={toggle}>
+                    <Component name='toggle' /> {title}
+                </Component>
+                <Component name="content">{content}</Component>
+            </Component>
+        ))}
+    </Module>
+);
+
+function toggle(event) {
+    // Components are rendered with a `data-component` attribute,
+    // allowing for easy DOM manipulation
+    const panel = event.target.closest('[data-component="panel"]');
+    
+    // The below assumes you have added the Synergy `modifier`
+    // method to the `Element` Prototype
+    panel.modifier('active', 'toggle');
 }
 ```
 
-#### header.js
+> You could move the toggle interaction (and any other module interactions) into a [separate `accordion.js` file](Module-Interactions#import-existing-interaction-method)
 
-Modules, components and modifiers can easily be manipulated using the Synergy function and methods:
+### Accordion Interface - Plain JavaScript (`accordion.js`)
 
 ```js
 import { Synergy } from 'Synergy';
-// 'config' is the default configuration
-import config from './header.json';
 
-// 'custom' is where custom configuration will be passed
-export function header(custom) {
+import config from './accordion.json';
 
-    // 'header' finds all header modules
-    Synergy('header', (header, options) => {
+export default function accordion() {
+    // `accordion` will reference the accordion DOM element
+    Synergy(config.name, accordion => {
+        // `panel` will reference each accordion panel DOM element
+        accordion.component('panel', panel => {
+            // `title` will reference the accordion title DOM element
+            panel.component('title', title => {
+                title.addEventListener('click', toggle.bind(panel), false);
+            });
+        });
+    });
+}
 
-        // `header` is a single header module reference
-        // `options` is an object containing merged 'config' and 'custom'
-
-        const stickyOffset = options.sticky.offset || header.offsetTop;
-        // `header.component('logo')` returns all logo components found 
-        // within the current 'header'
-        const logo = header.component('logo')[0];
-
-        // `header.modifier('sticky')` returns a boolean value
-        if (options.sticky.enabled || header.modifier('sticky')) {
-            window.addEventListener('load', stickyHeaderHandler);
-            window.addEventListener('scroll', stickyHeaderHandler);
-        }
-
-        function stickyHeaderHandler() {
-            const operator = (window.scrollY > stickyOffset) ? 'set' : 'unset';
-
-            // you can 'set' or 'unset' a modifier using the `modifier()` method
-            header.modifier('fixed', operator);
-            logo.modifier('small', operator);
-        }
-
-    }, config, custom);
-
+function toggle() {
+    // The below assumes you have added the Synergy `modifier`
+    // method to the `Element` Prototype
+    this.modifier('active', 'toggle');
 }
 ```
 
-#### app.scss
+### Accordion Configuration (`accordion.json`)
+
+> [Learn more](https://github.com/esr360/Synergy/wiki/Configuring-a-Module) about module configuration
+
+> This is where cosmetic (and hence configurable) styles are applied to the module and its components
+
+```json
+{
+    "accordion": {
+        "name": "accordion",
+        "panel": {
+            "vertical-rhythm": 0
+        },
+        "title": {
+            "background": "transparent",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "border-radius": 0,
+            "padding": "1em",
+            "transition": "0.4s",
+            "hover": {
+                "background": "#2E3882",
+                "color": "white",
+                "component(toggle)": {
+                    "color": "white"
+                }
+            },
+            "active": {
+                "background": "#2E3882",
+                "color": "white",
+                "border-color": "transparent",
+                "border-radius": 0,
+                "component(toggle)": {
+                    "color": "white"
+                }
+            }
+        },
+        "content": {
+            "background": "white",
+            "color": "#444444",
+            "border": "1px solid rgba(black, 0.15)",
+            "border-radius": 0,
+            "padding": "1.5em"
+        },
+        "toggle": {
+            "color": "rgba(black, 0.4)",
+            "transition": "0.4s"
+        }
+    }
+}
+```
+
+### Loading Styles (`app.scss`)
 
 ```scss
-@import '../node_modules/Synergy/dist/synergy';
+@import '/modules/accordion/accordion';
 
-@import './modules/header/header';
+@include accordion();
+```
 
-@include header();
+###### With Custom Options
 
-// Custom values can be passed to the header
-// mixin when including it 
-@include header ((
-    'background': #04E2C1,
-    'logo': (
-        'height': 30px,
-        'width': 170px
+```scss
+@import '/modules/accordion/accordion';
+
+// Existing values can be overwritten and new values can be added
+@include accordion((
+    'panel': (
+        'vertical-rhythm': 2em
     ),
-    'dark': (
-        'enabled': true
+    'title': (
+        'background': #06d2ff,
+        'color': white
     )
 ));
 ```
 
-#### app.js
+### Render Using React (`app.jsx`)
+
+```html
+<div id="demo"></div>
+```
 
 ```js
-import { header } from './modules/header/header';
+import React from 'react';
+import ReactDOM from 'react-dom';
 
-header();
+import Accordion from './modules/accordion/accordion.jsx';
 
-// Custom values can be passed to the header
-// function when calling it
-header ({
-    background: '#04E2C1',
-    logo: {
-        height: '30px',
-        width: '170px'
-    },
-    dark: {
-        enabled: true
-    }
-});
+ReactDOM.render(
+    <Accordion panels={[
+        {title: 'foo', content: 'bar'},
+        {title: 'fizz', content: 'buzz'},
+    ]} />, 
+
+    document.getElementById('demo')
+);
 ```
 
-#### HTML Usage
-
-Given the above, we would now be able to use any of the following markup examples:
+### Or Initialise Using Plain HTML/JavaScript (`app.js`)
 
 ```html
-<header class="header">
-    <div class="header_logo"></div>
-</header>
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">
+            <div class="accordion_toggle"></div> foo
+        </div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion_title">
+            <div class="accordion_toggle"></div> fizz
+        </div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
 ```
 
-```html
-<!-- This is the equivilent of setting `dark.enabled` in `header.json` to `true` -->
-<header class="header-dark">
-    <div class="header_logo"></div>
-</header>
-```
+```js
+import accordion from './modules/accordion/accordion.js';
 
-```html
-<!-- This is the equivilent of setting `sticky.enabled` in `header.json` to `true` -->
-<header class="header-sticky">
-    <div class="header_logo"></div>
-</header>
-```
-
-```html
-<!-- This is the equivilent of setting both `dark.enabled` and `sticky.enabled` in `header.json` to `true` -->
-<header class="header-dark-sticky">
-    <div class="header_logo"></div>
-</header>
+// Call the `accordion` function after the DOM has loaded
+accordion();
 ```
