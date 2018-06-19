@@ -132,7 +132,7 @@ export default function accordion() {
     Synergy(config.name, accordion => {
         // `panel` will reference each accordion panel DOM element
         accordion.component('panel', panel => {
-            // `title` will reference the accordion title DOM element
+            // `title` will reference the panel title DOM element
             panel.component('title', title => {
                 title.addEventListener('click', toggle.bind(panel), false);
             });
