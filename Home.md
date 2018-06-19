@@ -107,9 +107,9 @@ Using Synergy, you can create themes and control your entire project's UI from a
 
 @import 'accordion.json';
 
-@mixin accordion() {
+@mixin accordion($custom: ()) {
 
-    $config: config($accordion, map-get($theme, 'accordion'));
+    $config: config($accordion, $custom);
 
     @include module {
         @include component('panel') {
