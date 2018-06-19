@@ -260,10 +260,6 @@ class Accordion extends Synergize {
 > The below example is just a proof-of-concept showing how to achieve the same functionality as a method by using native React tools, leaving Synergy to only handle the raw rendering the of HTML output.
 
 ```jsx
-Accordion.defaultProps = {
-    name: 'accordion'
-};
-
 class Accordion extends React.Component {
     constructor(props) {
         super(props);
@@ -304,4 +300,8 @@ class Accordion extends React.Component {
         )
     }
 }
+
+Accordion.defaultProps = {
+    name: 'accordion'
+};
 ```
