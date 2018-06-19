@@ -153,7 +153,7 @@ function toggle() {
 
 > This is where cosmetic (and hence configurable) styles are applied to the module and its components
 
-```json
+```js
 {
     "accordion": {
         "name": "accordion",
