@@ -167,13 +167,18 @@ function toggle() {
             "border-radius": 0,
             "padding": "1em",
             "transition": "0.4s",
+            // `hover` is a special keyword which will apply CSS
+            // values when the element is hovered
             "hover": {
                 "background": "#2E3882",
                 "color": "white",
+                // `component()` is a way of targeting components
                 "component(toggle)": {
                     "color": "white"
                 }
             },
+            // `active` is a special keyword which will apply CSS
+            // values when the element has the `active` modifier
             "active": {
                 "background": "#2E3882",
                 "color": "white",
@@ -184,6 +189,9 @@ function toggle() {
                 }
             }
         },
+        // Synergy knows that `content` is in reference to an
+        // existing component because the `component('content')`
+        // mixin is called in `accordion.scss`
         "content": {
             "background": "white",
             "color": "#444444",
