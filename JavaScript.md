@@ -8,7 +8,7 @@
 ## Overview
 
 * Works on the DOM ([using React?](#exposing-the-methodsinteractions))
-* Used for finding and manipulating modules/components
+* Used for finding and manipulating [modules](What-Is-a-Module)/[components](What-Is-a-Component)
 * Works on DOM elements that follow the naming convention `module_component-modifier` (by default - [can be customized](#global-synergy-object))
 
 ```js
