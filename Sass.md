@@ -152,7 +152,11 @@ To make this module reusable and configurable, it needs to be supplied to a mixi
 
 ```scss
 @include button();
+```
 
+###### With Custom Options
+
+```scss
 // with custom options
 @include button((
     'padding': 0.6em 1em;
