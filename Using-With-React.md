@@ -194,12 +194,12 @@ The `<Module>` component is what ultimately renders the module HTML.
         <tr>
             <td>id</td>
             <td>String</td>
-            <td>The `id` HTML attribute to add to the rendered module</td>
+            <td>The <code>id</code> HTML attribute to add to the rendered module</td>
         </tr>
         <tr>
             <td>href</td>
             <td>String</td>
-            <td>The `href` HTML attribute</td>
+            <td>The <code>href</code> HTML attribute</td>
         </tr>
         <tr>
             <td>data&#8209;{attribute}</td>
