@@ -1,4 +1,4 @@
-Synergy used to be a library for [writing sane and modular Sass](https://github.com/esr360/Synergy/tree/1.0.0). Today Synergy offers tools for creating modular and configurable UI components in [Sass](https://github.com/esr360/Synergy/wiki/Sass), [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript) and [React](https://github.com/esr360/Synergy/wiki/Using-With-React). Synergy's core philosophy is to be as DRY and extensible as possible to allow for easy maintenance and scaling.
+Synergy used to be a library for [writing sane and modular Sass](https://github.com/esr360/Synergy/tree/1.0.0). Today, Synergy offers tools for creating modular and configurable UI components in [Sass](https://github.com/esr360/Synergy/wiki/Sass), [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript) and [React](https://github.com/esr360/Synergy/wiki/Using-With-React). Synergy's core philosophy is to be as DRY and extensible as possible to allow for easy maintenance and scaling.
 
 ## So Why Use Synergy?
 
