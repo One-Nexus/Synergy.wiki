@@ -53,7 +53,9 @@ export default App;
 
 ## Installation/Setup
 
-> Head over to the [installation](Installation) page for installation instructions
+> npm install Synergy --save
+
+> Head over to the [installation](Installation) page for full installation instructions
 
 To use Synergy in your project, simply import/require the relevant parts from 'Synergy':
 
