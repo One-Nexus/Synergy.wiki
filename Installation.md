@@ -1,6 +1,6 @@
 ### Requirements
 
-* Sass 3.4+
+* Sass 3.4+ (Node-Sass 4.9+)
 * Node.js
 
 ### Install Via NPM
