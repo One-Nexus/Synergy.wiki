@@ -10,7 +10,7 @@
 
 * Synergy is used for creating modular, configurable and scalable Sass components
 * Works with Sass implementation (Ruby, Dart, Node...)
-* Requires Sass 3.4+
+* Requires Sass 3.4+ (4.9+ if using Node-Sass)
 * To import configuration as JSON, Synergy requires [node-sass-json-importer](https://github.com/Updater/node-sass-json-importer) (for Node Sass) or [sass-json-vars](https://github.com/vigetlabs/sass-json-vars) (for Ruby Sass)
 * Follows the naming convention `module_component-modifier` (by default - [can be customized](#global-synergy-variables))
 
