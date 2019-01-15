@@ -2,7 +2,7 @@ _Synergy allows you to create, style and interact with modular and configurable 
 
 Synergy is a framework for creating modular and configurable user-interfaces with APIs for [Sass](Sass), [JavaScript](JavaScript) and [JSX](Using-With-React).
 
-The Synergy library consists of (test):
+The Synergy library consists of:
 
 #### Sass - [learn more](Sass)
 
