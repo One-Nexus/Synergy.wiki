@@ -59,7 +59,7 @@ If using `<Component>` instead of `<SubComponent>` this would instead render:
 </div>
 ```
 
-Using `SubComponent` in the above example saves from having to do something like:
+...which is not as useful. Using `SubComponent` in the above example saves from having to do something like:
 
 ```xml
 <Module name='header'>

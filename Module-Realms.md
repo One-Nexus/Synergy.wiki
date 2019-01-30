@@ -16,11 +16,11 @@ In Synergy, a module can be represented in each realm. A Synergy Module may rese
 |   |   |-- styles.scss
 ```
 
-Each file within the `accordion` directory represents the module in different realms.
+Each file within the `accordion` directory represents the module in different realms, with the `interface` realm tying them together.
 
 ## Configuration
 
-Synergy uses plain JSON/JavaScript to represent a module within the *configuration* realm.
+A Synergy module can be represented by either JSON, Javascript and/or Sass within the *configuration* realm.
 
 > [Learn more](#TODO) about module configuration
 
@@ -333,7 +333,7 @@ const styles = (element, config, globals) => ({
 
 ##### HasModifier API
 
-Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](#TODO) to apply different values to individual properties.
+Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](#TODO) to apply different values to individual properties depending on the presence of specified modifiers.
 
 ```js
 const styles = (element, config, globals) => ({
@@ -391,8 +391,6 @@ Given the following interface of a module:
 
 ...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`] method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
 
-> The `onClick` event handler is assumed to be bound by the [component's interface](#TODO)
-
 ```js
 const interactions = {
     toggle: event => {
@@ -400,14 +398,14 @@ const interactions = {
         const panel = title.parent('panel');
 
         ...
-    }
+    },
     ...
 }
 ```
 
 #### Retrieve From Parent Module
 
-Rather than calling individual interactions directly on event handlers within the [component's interface](#TODO), you can define an *initialisation* function containing all of your module's interactions that accepts a single argument corresponding to the module's DOM node.
+Rather than calling individual interactions directly on event handlers within the module's interface, you can define an *initialisation* function containing all of your module's interactions that accepts a single argument corresponding to the module's DOM node.
 
 * The function should be assigned to the `init` property of the [module's interactions](#TODO) Object
 * The function should be passed to the `init` property of the parent module in the interface
@@ -420,7 +418,7 @@ const interactions = {
 
     toggle: event => {
         ...
-    }
+    },
     ...
 }
 ```
@@ -452,7 +450,7 @@ const interactions = {
             const title = panel.getComponent('title');
 
             // handle toggle interaction
-            title.addEventListener('onClick', interactions.toggle);
+            title.addEventListener('click', interactions.toggle);
 
             ...
         });
@@ -482,17 +480,10 @@ const interactions = {
             ...
         }
 
-        const panels = element.getComponents('panel');
-
-        panels.forEach(panel => {
+        element.getComponents('panel').forEach(panel => {
             if (panel.hasModifier(['bar', 'fizz'])) {
                 ...
             }
-
-            const title = panel.getComponent('title');
-
-            // handle toggle interaction
-            title.addEventListener('onClick', interactions.toggle);
 
             ...
         });
@@ -502,6 +493,8 @@ const interactions = {
 ```
 
 ## Interface
+
+> The interface realm is responsible for bringing all other realms together ([learn more](#TODO))
 
 Synergy uses React to represent a module in the *interface* realm.
 
@@ -571,4 +564,86 @@ const Accordion = (props) => (
 
 ## Synergising The Realms
 
-Alone, each realm is of little use to anyone - it's only when they come together to create a Synergy Module that they start to shine.
+Alone, each realm is of little use to anyone - it's only when they come together to create a Synergy Module that they start to shine. The *interface* realm is ultimately responsible for tying everything together and exporting the complete module.
+
+* [Magic Method](#magic-method)
+* [Muggle Method](#muggle-method)
+
+> See the [`<Module> Documentation`](#TODO) for more information
+
+### Magic Method
+
+This is the recommended method as it allows for the creation of [themes](#TODO) and is generally more flexible and uses more white magic.
+
+* Import the configuration, interactions and styles (if using JavaScript for styles)
+* Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
+* Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's interface
+* Assign each individual interaction to the functional component object
+* Assign the styles to a `styles` key attached to the functional component object
+* Assign the config to a `config` key attached to the functional component object
+* Add a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component
+* Export the functional component
+
+```jsx
+import config from './configuration.js';
+import interactions from './interactions.js';
+import styles from './styles.js';
+
+const Accordion = (props) => (
+    <Module {...props}>
+        ...
+    </Module>
+);
+
+Object.assign(Accordion, {
+    ...interactions, styles, config, defaultProps: {
+        name: 'Accordion'
+    }
+});
+
+export default Accordion;
+```
+
+* Attach the module to the `Window` object before attempting to use
+
+```js
+import Accordion from './modules/accordion/accordion.jsx';
+
+window.Accordion = Accordion;
+
+const App = () => (
+    <Accordion {...} />
+
+    ...
+)
+
+export default App;
+```
+
+In a more real scenario you will have multiple modules and may even have themes, in which case see the [`Synergy.theme()`](#TODO) method for a better DX.
+
+### Muggle Method
+
+This method uses less magic and is more declarative, but is also more limiting.
+
+* Import the configuration, interactions and styles (if using JavaScript for styles)
+* Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
+* Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's interface
+* Pass the `config` to the `config` prop
+* Pass the `init` interaction to the `init` prop
+* Create an array containing `styles` and `config` and assign to the `styles` prop
+* Export the functional component
+
+```jsx
+import config from './configuration.js';
+import interactions from './interactions.js';
+import styles from './styles.js';
+
+const Accordion = (props) => (
+    <Module config={config} init={interactions.init} styles={[styles, config]} {...props}>
+        ...
+    </Module>
+);
+
+export default Accordion;
+```
