@@ -1,0 +1,574 @@
+Synergy Modules are broken up into the following realms:
+
+* [Configuration](#configutation)
+* [Styles](#configutation)
+* [Interactions](#interactions)
+* [Interface](#interface)
+
+In Synergy, a module can be represented in each realm. A Synergy Module may resemble the following structure, taking each realm into account:
+
+```
+|-- modules
+|   |-- accordion
+|   |   |-- accordion.jsx
+|   |   |-- configuration.json
+|   |   |-- interactions.js
+|   |   |-- styles.scss
+```
+
+Each file within the `accordion` directory represents the module in different realms.
+
+## Configuration
+
+Synergy uses plain JSON/JavaScript to represent a module within the *configuration* realm.
+
+> [Learn more](#TODO) about module configuration
+
+### JSON
+
+* The JSON object should contain a single top-level key called "config"
+* The `config` object should contain a `name` key whose value is the name of the module
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        ...
+    }
+}
+```
+
+#### Components
+
+> [Learn more](#TODO) about components
+
+* Configuration for a component should exist under a key named after the component within the parent [`Module`](#TODO)
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        "panel": {
+            ...
+        },
+        ...
+    }
+}
+```
+
+#### Modifiers
+
+> [Learn more](#TODO) about modifiers
+
+* Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
+* Modifiers can also be included within [components](#TODO)
+* Modifiers can be nested
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        "modifier(foo)": {
+            ...
+        },
+        "panel": {
+            "modifier(bar)": {
+                "modifier(fizz)": {
+                    ...
+                },
+                ...
+            },
+            ...
+        },
+        ...
+    }
+}
+```
+
+### JavaScript
+
+* Configuration should exist as a function that accepts an optional single parameter
+    * The parameter should should be an `Object` that represents your UI's [`theme`](#TODO)
+* The function should return an object representing your module's configuration
+* The returned object should contain a `name` key whose value is the name of the module
+
+```js
+const config = (theme) => ({
+    'name': 'accordion',
+    ...
+});
+```
+
+#### Components
+
+> [Learn more](#TODO) about components
+
+* Configuration for a component should exist under a key named after the component within the parent [`Module`](#TODO)
+
+```js
+const config = (theme) => ({
+    'name': 'accordion',
+    'panel': {
+        ...
+    },
+    ...
+});
+```
+
+#### Modifiers
+
+> [Learn more](#TODO) about modifiers
+
+* Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
+* Modifiers can also be included within [components](#TODO)
+* Modifiers can be nested
+
+```js
+const config = (theme) => ({
+    'name': 'accordion',
+    'modifier(foo)': {
+        ...
+    },
+    'panel': {
+        'modifier(bar)': {
+            'modifier(fizz)': {
+                ...
+            },
+            ...
+        },
+        ...
+    },
+    ...
+});
+```
+
+### Sass
+
+If using Sass, your module can also exist in the configuration realm as a Sass map.
+
+* The map should contain a `name` key whose value is the name of the module
+
+```scss
+$config: (
+    'name': 'accordion',
+    ...
+);
+```
+
+Synergy allows you to import JSON files into your Sass files; this is the recommended way to represent your module in the configuration realm when using Sass ([learn more](#TODO)).
+
+#### Components
+
+> [Learn more](#TODO) about components
+
+* Configuration for a component should exist under a key named after the component within the parent [`Module`](#TODO)
+
+```scss
+$config: (
+    'name': 'accordion',
+    'panel': (
+        ...
+    ),
+    ...
+);
+```
+
+#### Modifiers
+
+> [Learn more](#TODO) about modifiers
+
+* Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
+* Modifiers can also be included within [components](#TODO)
+* Modifiers can be nested
+
+```scss
+$config: (
+    'name': 'accordion',
+    'modifier(foo)': (
+        ...
+    ),
+    'panel': (
+        'modifier(bar)': (
+            'modifier(fizz)': (
+                ...
+            ),
+            ...
+        ),
+        ...
+    ),
+    ...
+);
+```
+
+## Styles
+
+Synergy provides APIs to represent your module in both Sass and JavaScript within the *style* realm.
+
+> [Learn more](#TODO) about module styles
+
+### Sass
+
+> Synergy uses [Cell](https://github.com/One-Nexus/Cell) for styling modules with Sass
+
+* Use the [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
+    * Pass the module's configuration as a Sass map for the only parameter
+* The mixin should return your module's styles
+* Wrap the `module` mixin inside a mixin named after the module
+    * Add a parameter to the mixin for the module's configuration
+
+```scss
+@mixin accordion($config) {
+    @include module($config) {
+        ...
+    }
+}
+```
+
+#### Components
+
+> [Learn more](#TODO) about components
+
+* Use the [`Component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
+    * Mixin should should be called within the parent [`Module`](#TODO)
+* The mixin should return your component's styles
+
+```scss
+@mixin accordion($config) {
+    @include module($config) {
+        @include component('panel') {
+            ...
+        }
+        ...
+    }
+}
+```
+
+#### Modifiers
+
+> [Learn more](#TODO) about modifiers
+
+* Use the [`Modifier`](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixin
+* The mixin should return your modifier's styles
+* Modifiers can also be included within [components](#TODO)
+* Modifiers can be nested
+
+```scss
+@mixin accordion($config) {
+    @include module($config) {
+        @include modifier('foo') {
+            ...
+        }
+
+        @include component('panel') {
+            @include modifier('bar') {
+                @include modifier('fizz') {
+                    ...
+                }
+                ...
+            }
+            ...
+        }
+        ...
+    }
+}
+```
+
+### JavaScript
+
+> Synergy uses [Polymorph](https://github.com/One-Nexus/Polymorph) for styling modules with JavaScript
+
+* Styles should exist as a function
+    * The `element` argument will be the DOM node of the module
+    * The `config` argument will be the module's configuration object
+    * The `globals` argument will be an object defined either by the [`module interface`](#TODO) or the `Window` ([learn more](#TODO))
+* The function should return an object containing your module's styles
+
+```js
+const styles = (element, config, globals) => ({
+    ...
+});
+```
+
+#### Components
+
+* Styles should exist as a function
+    * The function should exist within the parent [`Module`](#TODO)
+    * The only returned argument will be the DOM node of the component
+* The function should return an object containing your component's styles
+
+```js
+const styles = (element, config, globals) => ({
+    panel: panel => ({
+        ...
+    }),
+    ...
+});
+```
+
+#### Modifiers
+
+##### Modifier Keyword
+
+* Styles for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
+* Modifiers can be nested
+
+```js
+const styles = (element, config, globals) => ({
+    'modifier(foo)': {
+        ...
+    },
+
+    panel: panel => ({
+        'modifier(bar)': {
+            'modifier(fizz)': {
+                ...
+            },
+            ...
+        },
+        ...
+    }),
+    ...
+});
+```
+
+##### HasModifier API
+
+Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](#TODO) to apply different values to individual properties.
+
+```js
+const styles = (element, config, globals) => ({
+    'some-CSS-property': element.hasModifier('foo') ? someValue : someOtherValue,
+
+    panel: panel => ({
+        'some-CSS-property': panel.hasModifier(['bar', 'fizz']) ? someValue : someOtherValue,
+        ...
+    }),
+    ...
+});
+```
+
+## Interactions
+
+Synergy uses JavaScript to represent a module in the *interaction* realm.
+
+> [Learn more](#TODO) about module interactions
+
+> Synergy uses [sQuery](https://github.com/One-Nexus/Polymorph) for interacting with modules
+
+* Interactions should exist as an Object
+* Interactions should exist as methods of the object
+    * Methods should accept a single parameter which represents the interaction [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event)
+
+```js
+const interactions = {
+    ...
+}
+```
+
+### Components
+
+* Components will typically be the `target` of the [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) from an [interaction](#TODO)
+* In other cases, components can be retrieved from an event target as long as the component and the event target are both components of the same module
+* Components can also be retrieved directly from the parent module
+
+#### Retrieve From Event Target
+
+Given the following interface of a module:
+
+```jsx
+<Module name='accordion'>
+    <Component name='panel'>
+        <Component name='title' onClick={interactions.toggle} />
+        <Component name='content' />
+    </Component>
+
+    <Component name='panel'>
+        <Component name='title' onClick={interactions.toggle} />
+        <Component name='content' />
+    </Component>
+</Module>
+```
+
+...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`] method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
+
+> The `onClick` event handler is assumed to be bound by the [component's interface](#TODO)
+
+```js
+const interactions = {
+    toggle: event => {
+        const title = event.target;
+        const panel = title.parent('panel');
+
+        ...
+    }
+    ...
+}
+```
+
+#### Retrieve From Parent Module
+
+Rather than calling individual interactions directly on event handlers within the [component's interface](#TODO), you can define an *initialisation* function containing all of your module's interactions that accepts a single argument corresponding to the module's DOM node.
+
+* The function should be assigned to the `init` property of the [module's interactions](#TODO) Object
+* The function should be passed to the `init` property of the parent module in the interface
+
+```js
+const interactions = {
+    init: module => {
+        ...
+    },
+
+    toggle: event => {
+        ...
+    }
+    ...
+}
+```
+
+Given the following interface of a module:
+
+```jsx
+<Module name='accordion' init={interactions.init}>
+    <Component name='panel'>
+        <Component name='title' />
+        <Component name='content' />
+    </Component>
+
+    <Component name='panel'>
+        <Component name='title' />
+        <Component name='content' />
+    </Component>
+</Module>
+```
+
+...then to retrieve individual components from the parent module you can use the [`getComponent`](#TODO) and [`getComponents`](#TODO) methods:
+
+```js
+const interactions = {
+    init: element => {
+        const panels = element.getComponents('panel');
+
+        panels.forEach(panel => {
+            const title = panel.getComponent('title');
+
+            // handle toggle interaction
+            title.addEventListener('onClick', interactions.toggle);
+
+            ...
+        });
+    },
+
+    toggle: event => {
+        ...
+    }
+}
+```
+
+### Modifiers
+
+The following APIs exist on the prototype of Module/Component DOM elements rendered by Synergy to help interact with modifiers:
+
+* [.addModifier()](#TODO)
+* [.getModifiers()](#TODO)
+* [.hasModifier()](#TODO)
+* [.modifier()](#TODO)
+* [.removeModifier()](#TODO)
+
+
+```js
+const interactions = {
+    init: element => {
+        if (element.hasModifier('foo')) {
+            ...
+        }
+
+        const panels = element.getComponents('panel');
+
+        panels.forEach(panel => {
+            if (panel.hasModifier(['bar', 'fizz'])) {
+                ...
+            }
+
+            const title = panel.getComponent('title');
+
+            // handle toggle interaction
+            title.addEventListener('onClick', interactions.toggle);
+
+            ...
+        });
+    },
+    ...
+}
+```
+
+## Interface
+
+Synergy uses React to represent a module in the *interface* realm.
+
+> [Learn more](#TODO) about module interfaces
+
+> Synergy uses [Lucid](https://github.com/One-Nexus/Lucid) for rendering modules
+
+* The interface should exist as a functional/stateless React component
+* Return a [`<Module>`](#TODO) Higher-Order-Component
+
+```jsx
+const Accordion = (props) => (
+    <Module name='accordion' {...props}>
+        ...
+    </Module>
+);
+```
+
+### Components
+
+* Use the [`<Component>`](#TODO) Higher-Order-Component
+* The interface should exist within the parent [`Module`](#TODO)
+
+```jsx
+const Accordion = (props) => (
+    <Module name='accordion' {...props}>
+        <Component name='panel'>
+            ...
+        </Component>
+        ...
+    </Module>
+);
+```
+
+### Modifiers
+
+#### Via Modifiers Prop
+
+* Add the modifiers to an array and pass to the `modifiers` prop
+
+```jsx
+const Accordion = (props) => (
+    <Module name='accordion' modifiers={['foo']} {...props}>
+        <Component name='panel' modifiers={['bar', 'fzz']}>
+            ...
+        </Component>
+        ...
+    </Module>
+);
+```
+
+#### Smart Modifiers
+
+* Add the modifiers as props with values of `true`
+* By not passing a value to the prop it will be `true` by default as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#props-default-to-true)
+
+```jsx
+const Accordion = (props) => (
+    <Module name='accordion' foo {...props}>
+        <Component name='panel' bar fizz>
+            ...
+        </Component>
+        ...
+    </Module>
+);
+```
+
+## Synergising The Realms
+
+Alone, each realm is of little use to anyone - it's only when they come together to create a Synergy Module that they start to shine.

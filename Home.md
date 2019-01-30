@@ -5,369 +5,98 @@
 
 <img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
 
-> A front-end framework for creating modular, configurable and scalable UI components
+> Synergy is a front-end framework for building modular, configurable and scalable UI components for React apps
 
-### Useful Wiki Pages
+###### Features
 
-* [Why Use Synergy](https://github.com/esr360/Synergy/wiki/Why-Use-Synergy)
-* [Installation](https://github.com/esr360/Synergy/wiki/Installation)
-* [Sass](https://github.com/esr360/Synergy/wiki/Sass)
-* [JavaScript](https://github.com/esr360/Synergy/wiki/JavaScript)
-* [Using With React](https://github.com/esr360/Synergy/wiki/Using-With-React)
-* [Creating a Theme](https://github.com/esr360/Synergy/wiki/Creating-a-Theme)
+* Style elements using either [Sass](#TODO) or [JavaScript](#TODO) ([learn more](#TODO))
+* Make UI updates to your app without modifying source code ([learn more](#TODO))
+* Easily configure modules and create themes for your app ([learn more](#TODO))
+* Add UI interactions without requiring class components or hooks ([learn more](#TODO))
+* Everything you need to create component libraries/UI styleguides ([learn more](#TODO))
 
-[View SassDoc Documentation](http://esr360.github.io/Synergy/docs/sass) | [View JSDoc Documentation](http://esr360.github.io/Synergy/docs/js)
+###### Useful Wiki Pages
 
-## Overview
+* [Installation & Setup](#TODO)
+* [Modules, Components & Modifiers](#TODO)
+* [Creating a Synergy Module](#TODO)
+* [Module Configuration](#TODO)
+* [Themes](#TODO)
 
-<table>
-    <tr>
-        <td>
-            <a href="https://github.com/esr360/Synergy/wiki/Sass">
-                <img style="vertical-align: middle;" src="http://www.onenexus.io/synergy/github-sass-logo.png?v=1" />
-            </a>
-        </td>
-        <td>
-            <a href="https://github.com/esr360/Synergy/wiki/JavaScript">
-                <img width="99%" src="http://www.onenexus.io/synergy/github-javascript-logo.png?v=1" />
-            </a>
-        </td>
-        <td>
-            <a href="https://github.com/esr360/Synergy/wiki/Using-With-React">
-                <img src="http://www.onenexus.io/synergy/github-react-logo.png?v=1" />
-            </a>
-        </td>
-    </tr>
-</table>
-
-Synergy provides powerful APIs to help you create configurable modules in `Sass`, `JavaScript` and/or `React`:
-
-* [Use Synergy to create Sass components](https://github.com/esr360/Synergy/wiki/Sass)
-* [Use Synergy to create JavaScript components](https://github.com/esr360/Synergy/wiki/JavaScript)
-* [Use Synergy to create React components](https://github.com/esr360/Synergy/wiki/Using-With-React)
-
-> Synergy is ideal for creating your presentational React components when using the [Container Component Pattern](https://reactpatterns.com/#container-component) ([learn more](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0))
-
-Synergy also povides tools allowing you to combine the above aspects together to create a `Synergy Module`. Each aspect can work independently and exists as a separate file with a specific role:
-
-* [Module Configuration](https://github.com/esr360/Synergy/wiki/Configuring-a-Module) (`.json`)
-* [Module Styles](https://github.com/esr360/Synergy/wiki/Sass#isolating-configurable-styles) (`.scss`)
-* [Module Interactions](https://github.com/esr360/Synergy/wiki/Module-Interactions) (`.js`)
-* [Module Interface](https://github.com/esr360/Synergy/wiki/Using-With-React) (`.jsx`)
-
-These are the core concepts of a UI module.
-
-<p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
+## 60 Second Accordion From Scratch
 
 ```
-|-- modules
-|   |-- accordion
-|   |   |-- accordion.js
-|   |   |-- accordion.json
-|   |   |-- accordion.jsx
-|   |   |-- accordion.scss
+npm install --save react @onenexus/synergy;
 ```
 
-> Synergy modules can be configured and scaled without having to touch the module's source code
-
-A Synergy module is composed of `Components`. Both `Modules` and `Components` can have `Modifiers`.
-
-* [Learn more about Modules](https://github.com/esr360/Synergy/wiki/What-Is-a-Module)
-* [Learn more about Components](https://github.com/esr360/Synergy/wiki/What-Is-a-Component)
-* [Learn more about Modifiers](https://github.com/esr360/Synergy/wiki/What-Is-a-Modifier)
-
-Using Synergy, you can create themes and control your entire project's UI from a single JSON file by passing custom options and parameters to your modules.
-
-> [Learn more](https://github.com/esr360/Synergy/wiki/Creating-a-Theme) about creating themes
-
-## Example
-
-> Using Synergy to create a basic `accordion` module which will be configured by `accordion.json` - [Learn more](https://github.com/esr360/Synergy/wiki/Example-Uncovered) about this example
-
-### Structure
-
-```
-|-- UI
-|   |-- modules
-|   |   |-- accordion
-|   |   |   |-- accordion.js
-|   |   |   |-- accordion.json
-|   |   |   |-- accordion.jsx
-|   |   |   |-- accordion.scss
-|   |-- app.scss
-|   |-- app.{js|jsx}
-```
-
-### Fundamental Styles (`accordion.scss`)
-
-> [Learn more](https://github.com/esr360/Synergy/wiki/Sass#isolating-configurable-styles) about module styles
-
-```scss
-@import '../../node_modules/Synergy/dist/synergy';
-
-@import 'accordion.json';
-
-@mixin accordion($custom: ()) {
-
-    $config: config($accordion, $custom);
-
-    @include module {
-        @include component('panel') {
-            &:not(:last-child) {
-                margin-bottom: this('panel', 'vertical-rhythm');
-            }
-
-            @include modifier('active') {
-                @include component('toggle') {
-                    transform: rotate(90deg);
-                }
-
-                @include component('content') {
-                    display: block;
-                }
-            }
-        }
-
-        @include component('title', (
-            'display': block,
-            'cursor': pointer
-        ));
-
-        @include component('toggle', (
-            'float': right
-        ));
-
-        @include component('content', (
-            'display': none
-        ));
-    }
-}
-```
-
-### Accordion Interface - JSX (`accordion.jsx`)
-
-> [Learn more](https://github.com/esr360/Synergy/wiki/Module-Interactions#the-interaction-interface) about _module interfaces_
+###### accordion.jsx
 
 ```jsx
 import React from 'react';
-import { Module, Component } from 'Synergy';
+import '@onenexus/synergy';
 
-import config from './accordion.json';
+const styles = () => ({
+    title: {
+        'background': 'DodgerBlue',
+        'padding': '1em',
+        'color': '#444444',
+        ':hover': {
+            'background': 'DeepSkyBlue',
+            'color': 'white'
+        },
+        'active': {
+            'background': 'LightSeaGreen',
+            'color': 'white'
+        }
+    },
 
-export default Accordion = ({ panels, ...props }) => (
-    <Module name={config.name} {...props}>
-        {panels.map(({title, content}, index) => (
+    content: content => ({
+        'padding': '1em',
+        'color': '#444444',
+        'display': content.parent('panel').modifier('active') ? 'block' : 'none',
+    })
+});
+
+const interactions = {
+    toggle: event => event.target.parent('panel').modifier('active', 'toggle');
+}
+
+const Accordion = ({ panels }) => (
+    <Module name='accordion' styles={[styles]}>
+        {panels.map(({ title, content }, index) => (
             <Component name="panel" key={index}>
-                <Component name="title" onClick={toggle}>
-                    <Component name='toggle' /> {title}
+                <Component name="title" onClick={interactions.toggle}>
+                    {title}
                 </Component>
+
                 <Component name="content">{content}</Component>
             </Component>
         ))}
     </Module>
 );
 
-function toggle(event) {
-    const panel = event.target.closest('[data-component="panel"]');
-
-    panel.modifier('active', 'toggle');
-}
+export default Accordion;
 ```
 
-> You could move the toggle interaction (and any other module interactions) into a [separate `accordion.js` file](https://github.com/esr360/Synergy/wiki/Module-Interactions#import-existing-interaction-method)
+> This example is short and concise for demo purposes; for a more complete example utilising more features see the [Module Example](#TODO) page
 
-### Accordion Interface - Plain JavaScript (`accordion.js`)
+## Overview
 
-```js
-import { Synergy } from 'Synergy';
+A Synergy module is essentially a UI component that's been broken up into the following areas of concern:
 
-import config from './accordion.json';
+* Configuration
+* Styles
+* Interactions
+* Interface
 
-export default function accordion() {
-    Synergy(config.name, accordion => {
-        accordion.component('panel', panel => {
-            panel.component('title', title => {
-                title.addEventListener('click', toggle.bind(panel), false);
-            });
-        });
-    });
-}
+These are the main concerns of a UI module; Synergy allows you to work on each concern independently before bringing them together to form a Synergy module.
 
-function toggle() {
-    this.modifier('active', 'toggle');
-}
-```
+<p align="center"><img src="http://www.onenexus.io/synergy/module-illustration.png?v=1" width="600px" /></p>
 
-### Accordion Configuration (`accordion.json`)
+> Synergy is ideal for creating presentational React components when using the [Container Component Pattern](https://reactpatterns.com/#container-component) ([learn more](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0))
 
-> [Learn more](https://github.com/esr360/Synergy/wiki/Configuring-a-Module) about module configuration
+For more information see the [About Synergy](#TODO) page.
 
-> This is where cosmetic (and hence configurable) styles are applied to the module and its components
+###### Useful Reading
 
-```json
-{
-    "accordion": {
-        "name": "accordion",
-        "panel": {
-            "vertical-rhythm": 0
-        },
-        "title": {
-            "background": "transparent",
-            "color": "#444444",
-            "border": "1px solid rgba(black, 0.15)",
-            "border-radius": 0,
-            "padding": "1em",
-            "transition": "0.4s",
-            "hover": {
-                "background": "#2E3882",
-                "color": "white",
-                "component(toggle)": {
-                    "color": "white"
-                }
-            },
-            "active": {
-                "background": "#2E3882",
-                "color": "white",
-                "border-color": "transparent",
-                "border-radius": 0,
-                "component(toggle)": {
-                    "color": "white"
-                }
-            }
-        },
-        "content": {
-            "background": "white",
-            "color": "#444444",
-            "border": "1px solid rgba(black, 0.15)",
-            "border-radius": 0,
-            "padding": "1.5em"
-        },
-        "toggle": {
-            "color": "rgba(black, 0.4)",
-            "transition": "0.4s"
-        }
-    }
-}
-```
-
-### Loading Styles (`app.scss`)
-
-```scss
-@import '/modules/accordion/accordion';
-
-@include accordion();
-```
-
-###### With Custom Options
-
-```scss
-@import '/modules/accordion/accordion';
-
-@include accordion((
-    'panel': (
-        'vertical-rhythm': 2em
-    ),
-    'title': (
-        'background': #06d2ff,
-        'color': white
-    )
-));
-```
-
-### Render Using React (`app.jsx`)
-
-```html
-<div id="demo"></div>
-```
-
-```js
-import React from 'react';
-import ReactDOM from 'react-dom';
-
-import Accordion from './modules/accordion/accordion.jsx';
-
-ReactDOM.render(
-    <Accordion panels={[
-        {title: 'foo', content: 'bar'},
-        {title: 'fizz', content: 'buzz'},
-    ]} />, 
-
-    document.getElementById('demo')
-);
-```
-
-### Or Initialise Using Plain HTML/JavaScript (`app.js`)
-
-```html
-<div class="accordion">
-    <div class="accordion_panel">
-        <div class="accordion_title">
-            <div class="accordion_toggle"></div> foo
-        </div>
-        <div class="accordion_content">bar</div>
-    </div>
-    <div class="accordion_panel">
-        <div class="accordion_title">
-            <div class="accordion_toggle"></div> fizz
-        </div>
-        <div class="accordion_content">buzz</div>
-    </div>
-</div>
-```
-
-```js
-import accordion from './modules/accordion/accordion.js';
-
-accordion();
-```
-
-## Creating a Theme
-
-Using Synergy, you can create themes and control your entire project's UI from a single JSON file by passing custom options and parameters to your modules.
-
-> [Learn more](https://github.com/esr360/Synergy/wiki/Creating-a-Theme) about creating themes
-
-## Changelog
-
-### Version 3.10.0
-
-Released: 20th June 2018
-
-###### Release Notes
-
-* Added callback functions to `component` and `modifier` DOM methods
-* Allowing `<Component>`'s to accept event handlers as props
-* Allow passing of custom HTML tag to `<Module>`
-* Set module modifiers by passing as empty prop
-* Adding `<Wrapper>` and `<Group>` components
-* Specify list of CSS classes to add via empty prop
-* Allow passing of CSS through Sass map istead of through `@content`
-* Adding `sub-component` Sass mixin
-* Adding `pseudo-state` Sass mixin
-* Adding `Synergize` class (extends `React.Component`)
-* Dynamically fetch `<Component>` onClick event from window.Synergy object
-* Option to render content by passing as `content` prop
-* Set `<Module>` as another module by passing module name as prop
-* Dynamically set `tag` prop on module if `name` prop is valid HTML tag
-* Get HTML attributes from props
-* Components now render with a `data-component` attribute
-* Allow passing of data-attributes to module
-* Append content before/after module through `before` and `after` props
-* Removing Bower
-* General refactoring, syntax improvements and bug fixes
-
-### Version 3.9.2
-
-Released: 13th January 2018
-
-###### Release Notes
-
-* Fixing bug where only first modifier in module.jsx was parsed
-
-### Version 3.9.1
-
-Released: 11th January 2018
-
-###### Release Notes
-
-* Exporting transpiled module instead of ES6
+* [TODO](#TODO)

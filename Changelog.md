@@ -1,3 +1,39 @@
+### Version 3.10.3
+
+Released: 1st July 2018
+
+###### Release Notes
+
+* Updating to node-sass 4.9.0
+* Fixing regression bugs as a result of node-sass update
+
+### Version 3.10.0
+
+Released: 20th June 2018
+
+###### Release Notes
+
+* Added callback functions to `component` and `modifier` DOM methods
+* Allowing `<Component>`'s to accept event handlers as props
+* Allow passing of custom HTML tag to `<Module>`
+* Set module modifiers by passing as empty prop
+* Adding `<Wrapper>` and `<Group>` components
+* Specify list of CSS classes to add via empty prop
+* Allow passing of CSS through Sass map istead of through `@content`
+* Adding `sub-component` Sass mixin
+* Adding `pseudo-state` Sass mixin
+* Adding `Synergize` class (extends `React.Component`)
+* Dynamically fetch `<Component>` onClick event from window.Synergy object
+* Option to render content by passing as `content` prop
+* Set `<Module>` as another module by passing module name as prop
+* Dynamically set `tag` prop on module if `name` prop is valid HTML tag
+* Get HTML attributes from props
+* Components now render with a `data-component` attribute
+* Allow passing of data-attributes to module
+* Append content before/after module through `before` and `after` props
+* Removing Bower
+* General refactoring, syntax improvements and bug fixes
+
 ### Version 3.9.2
 
 Released: 13th January 2018
