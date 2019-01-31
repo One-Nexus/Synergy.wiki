@@ -78,6 +78,12 @@ const Accordion = ({ panels }) => (
 export default Accordion;
 ```
 
+###### Usage
+
+```jsx
+todo
+```
+
 > This example is short and concise for demo purposes; for a more complete example utilising more features see the [Module Example](#TODO) page
 
 ## Overview

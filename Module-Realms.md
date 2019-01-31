@@ -375,7 +375,7 @@ const interactions = {
 
 Given the following interface of a module:
 
-```jsx
+```xml
 <Module name='accordion'>
     <Component name='panel'>
         <Component name='title' onClick={interactions.toggle} />
@@ -425,7 +425,7 @@ const interactions = {
 
 Given the following interface of a module:
 
-```jsx
+```xml
 <Module name='accordion' init={interactions.init}>
     <Component name='panel'>
         <Component name='title' />
@@ -529,6 +529,24 @@ const Accordion = (props) => (
 );
 ```
 
+#### Rendering Multiple Components
+
+Whilst the following is a [React standard](https://reactjs.org/docs/lists-and-keys.html#rendering-multiple-components) it's also worth re-iterating here; in practice the above `panel` component would need to be rendered multiple times based off some input data, so in practice the above would be written like so:
+
+```jsx
+const Accordion = ({ panels, ...props }) => (
+    <Module name='accordion' {...props}>
+        {panels.map((panel, index) => (
+            <Component name='panel' key={index}>
+                ...
+            </Component>
+        ))}
+    </Module>
+);
+```
+
+...where `panels` would be a data array containing the accordion panels information. For each item in the array, a new `panel` component will be rendered.
+
 ### Modifiers
 
 #### Via Modifiers Prop
@@ -569,8 +587,6 @@ Alone, each realm is of little use to anyone - it's only when they come together
 * [Magic Method](#magic-method)
 * [Muggle Method](#muggle-method)
 
-> See the [`<Module> Documentation`](#TODO) for more information
-
 ### Magic Method
 
 This is the recommended method as it allows for the creation of [themes](#TODO) and is generally more flexible and uses more white magic.
@@ -578,11 +594,13 @@ This is the recommended method as it allows for the creation of [themes](#TODO) 
 * Import the configuration, interactions and styles (if using JavaScript for styles)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's interface
-* Assign each individual interaction to the functional component object
-* Assign the styles to a `styles` key attached to the functional component object
-* Assign the config to a `config` key attached to the functional component object
-* Add a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component
+* Assign each individual interaction to the functional component object (the [Spread Syntac](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) is useful for this)
+* Assign the styles to a `styles` property attached to the functional component object
+* Assign the config to a `config` property attached to the functional component object
+* Assign a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
 * Export the functional component
+
+> See the [`<Module> Documentation`](#TODO) for more information
 
 ```jsx
 import config from './configuration.js';
@@ -604,7 +622,7 @@ Object.assign(Accordion, {
 export default Accordion;
 ```
 
-* Attach the module to the `Window` object before attempting to use
+* Attach the module to the `Window` object before attempting to use it
 
 ```js
 import Accordion from './modules/accordion/accordion.jsx';
@@ -620,19 +638,23 @@ const App = () => (
 export default App;
 ```
 
+> You are now able to use `<Accordion />` anywhere in your app without importing it as it is available globally
+
 In a more real scenario you will have multiple modules and may even have themes, in which case see the [`Synergy.theme()`](#TODO) method for a better DX.
 
 ### Muggle Method
 
-This method uses less magic and is more declarative, but is also more limiting.
+This method uses less magic and is more declarative, but is also more limiting (the main limitation being no [themes](#TODO)).
 
 * Import the configuration, interactions and styles (if using JavaScript for styles)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's interface
 * Pass the `config` to the `config` prop
-* Pass the `init` interaction to the `init` prop
+* Pass the [`init` interaction](#TODO) (if applicable) to the `init` prop
 * Create an array containing `styles` and `config` and assign to the `styles` prop
 * Export the functional component
+
+> See the [`<Module> Documentation`](#TODO) for more information
 
 ```jsx
 import config from './configuration.js';
@@ -646,4 +668,22 @@ const Accordion = (props) => (
 );
 
 export default Accordion;
+```
+
+###### Usage
+
+```js
+import Accordion from './modules/accordion/accordion.jsx';
+
+const App = () => (
+    <div>
+        ...
+
+        <Accordion {...} />
+
+        ...
+    </div>
+)
+
+export default App;
 ```
