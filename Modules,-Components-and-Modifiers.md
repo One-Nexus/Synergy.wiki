@@ -200,7 +200,7 @@ Since it's recommended to avoid using Sub-Components, the above example should i
 
 #### When to Use
 
-It can be tempting to use sub-components, and whilst they do have their legitimate use-cases, always ask yourself if a regular component would be better. Consider the following Accordion HTML:
+It can be tempting to use sub-components, and whilst they do have their legitimate use-cases, always ask yourself if a regular component would be better. Using too many Sub-Components within a module can be a sign that your modules aren't generic enough (which can lead to issues with scalability and maintainability). Consider the following HTML rendered by a hypothetical Accordion Synergy module:
 
 ```xml
 <div class="accordion">
@@ -248,7 +248,7 @@ Here `accordion_panel_title` and `accordion_panel_content` are sub-components, b
 </div>
 ```
 
-...in which case you have no better choice than to use sub-components as there are two layers of `title` elements (one for the accordion as a whole, and one for each panel). One thing can be said for sure and that is that the above is certainly better than:
+...in which case you have no better choice than to use sub-components as there are two layers of `title` elements (one for the accordion as a whole, and one for each panel). Consider that this may be a sign that the module isn't generic enough (will all accordions really require their own title? Could the title instead be abstracted to a higher-order component?). One thing can be said for sure and that is that the above is certainly better than:
 
 ```xml
 <div class="accordion">
@@ -266,7 +266,7 @@ Here `accordion_panel_title` and `accordion_panel_content` are sub-components, b
 </div>
 ```
 
-It's absolutely unnecessary to make each `panel` a sub-component of `panels`, and this goes for any singular/plural combination (`item` and `items`, `feature` and `features`, `article` and `articles` etc...)
+It's absolutely unnecessary to make each `panel` a sub-component of `panels`, and this goes for any singular/plural combination (`item` and `items`, `feature` and `features`, `article` and `articles` etc...).
 
 ## Modifiers
 

@@ -375,7 +375,7 @@ const interactions = {
 
 Given the following interface of a module:
 
-```xml
+```jsx
 <Module name='accordion'>
     <Component name='panel'>
         <Component name='title' onClick={interactions.toggle} />
@@ -425,7 +425,7 @@ const interactions = {
 
 Given the following interface of a module:
 
-```xml
+```jsx
 <Module name='accordion' init={interactions.init}>
     <Component name='panel'>
         <Component name='title' />
@@ -584,106 +584,7 @@ const Accordion = (props) => (
 
 Alone, each realm is of little use to anyone - it's only when they come together to create a Synergy Module that they start to shine. The *interface* realm is ultimately responsible for tying everything together and exporting the complete module.
 
-* [Magic Method](#magic-method)
-* [Muggle Method](#muggle-method)
+There are two methods for bringing the realms together; a basic method and and advanced method.
 
-### Magic Method
-
-This is the recommended method as it allows for the creation of [themes](#TODO) and is generally more flexible and uses more white magic.
-
-* Import the configuration, interactions and styles (if using JavaScript for styles)
-* Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
-* Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's interface
-* Assign each individual interaction to the functional component object (the [Spread Syntac](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) is useful for this)
-* Assign the styles to a `styles` property attached to the functional component object
-* Assign the config to a `config` property attached to the functional component object
-* Assign a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
-* Export the functional component
-
-> See the [`<Module> Documentation`](#TODO) for more information
-
-```jsx
-import config from './configuration.js';
-import interactions from './interactions.js';
-import styles from './styles.js';
-
-const Accordion = (props) => (
-    <Module {...props}>
-        ...
-    </Module>
-);
-
-Object.assign(Accordion, {
-    ...interactions, styles, config, defaultProps: {
-        name: 'Accordion'
-    }
-});
-
-export default Accordion;
-```
-
-* Attach the module to the `Window` object before attempting to use it
-
-```js
-import Accordion from './modules/accordion/accordion.jsx';
-
-window.Accordion = Accordion;
-
-const App = () => (
-    <Accordion {...} />
-
-    ...
-)
-
-export default App;
-```
-
-> You are now able to use `<Accordion />` anywhere in your app without importing it as it is available globally
-
-In a more real scenario you will have multiple modules and may even have themes, in which case see the [`Synergy.theme()`](#TODO) method for a better DX.
-
-### Muggle Method
-
-This method uses less magic and is more declarative, but is also more limiting (the main limitation being no [themes](#TODO)).
-
-* Import the configuration, interactions and styles (if using JavaScript for styles)
-* Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
-* Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's interface
-* Pass the `config` to the `config` prop
-* Pass the [`init` interaction](#TODO) (if applicable) to the `init` prop
-* Create an array containing `styles` and `config` and assign to the `styles` prop
-* Export the functional component
-
-> See the [`<Module> Documentation`](#TODO) for more information
-
-```jsx
-import config from './configuration.js';
-import interactions from './interactions.js';
-import styles from './styles.js';
-
-const Accordion = (props) => (
-    <Module config={config} init={interactions.init} styles={[styles, config]} {...props}>
-        ...
-    </Module>
-);
-
-export default Accordion;
-```
-
-###### Usage
-
-```js
-import Accordion from './modules/accordion/accordion.jsx';
-
-const App = () => (
-    <div>
-        ...
-
-        <Accordion {...} />
-
-        ...
-    </div>
-)
-
-export default App;
-```
+* [Advanced/Magic Method](#TODO)
+* [Basic/Muggle Method](#TODO)

@@ -1,0 +1,265 @@
+One of the most powerful aspects of Synergy is the ability to configure modules. Synergy allows you to to isolate and abstract all configurable aspects of your UI from the source code and have them stored as configuration, allowing you to modify and update your UI without having to touch any code.
+
+A module's configuration is controlled by the [`configuration realm`](#TODO), typically as a separate `configuration.{js|json}` file.
+
+* [Learn more about JavaScript configuration](#TODO)
+* [Learn more about JSON configuration](#TODO)
+* [Learn more about configuration when using Sass for styles](#TODO)
+* [Learn more about configuration when using themes](#TODO)
+
+## Apply Cosmetic CSS Via Configuration
+
+> See the [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) article for more information
+
+CSS can be retrieved from configuration and automatically applied to your modules and components when rendering them ([learn how](#TODO)), allowing you to keep your module's source code free from any trivial/configurable CSS properties. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property. You should only use this feature for [*cosmetic*](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) properties, and not [*layout*](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) properties.
+
+> Using Sass for styles instead of JavaScript? See the [Using Sass with Synergy](#TODO) page
+
+* [Pass Cosmetic Styles to Modules](#TODO)
+* [Pass Cosmetic Styles to Components](#TODO)
+* [Pass Cosmetic Styles to Sub-Components](#TODO)
+* [Pass Cosmetic Styles to Modifiers](#TODO)
+* [Configuration Keywords](#TODO)
+
+### Pass Cosmetic Styles to Modules
+
+###### modules/accordion/assets/configuration.js
+
+> [Learn more about the configuration realm](#TODO)
+
+```js
+export default () => ({
+    'name': 'button',
+    'letter-spacing': '-1px',
+    'text-transform': 'uppercase'
+})
+```
+
+...the above `letter-spacing` and `text-transform` properties will be treated as CSS values and applied to `button` modules when rendered.
+
+### Pass Cosmetic Styles to Components
+
+> [Learn more about Components](#TODO)
+
+#### Magic Method
+
+* Pass configuration/CSS for a component to a key named after your component (e.g. `panel`); if Synergy can find a corresponding component within the module the styles will be applied
+
+###### modules/accordion/assets/configuration.js
+
+```js
+export default () => ({
+    'name': 'accordion',
+    
+    panel: {
+        'padding': '1em'
+    }
+})
+```
+
+...the above `padding` property will be treated as CSS and applied to `panel` components of `accordion` modules.
+
+#### Muggle Method
+
+* You can be more explicit if you have concerns about conflicts, and pass configuration for a component to a key that resembles `component(foo)` where `foo` is the name of the component
+
+###### modules/accordion/assets/configuration.js
+
+```js
+export default () => ({
+    'name': 'accordion',
+    
+    'component(panel)': {
+        'padding': '1em'
+    }
+})
+```
+
+Or alternatively by prepending the key with `_` which is the default [component glue](#TODO):
+
+```js
+export default () => ({
+    'name': 'accordion',
+    
+    '_panel': {
+        'padding': '1em'
+    }
+})
+```
+
+### Pass Cosmetic Styles to Sub-Components
+
+> [Learn more about Sub-Components](#TODO)
+
+#### Magic Method
+
+* Pass configuration/CSS for a sub-component to a key named after your sub-component (e.g. `item`); if Synergy can find a corresponding sub-component the styles will be applied
+
+> Caution: In the below example you could not also have `item` as a Component of `header` as Synergy wouldn't know whether `item` should be treated as a Component of the `header` Module or a Sub-Component of the `navigation` Component; if both exist, it will be treated as a Component of the `header` module
+
+###### modules/header/assets/configuration.js
+
+```js
+export default () => ({
+    'name': 'header',
+    
+    navigation: {
+        item: {
+            'padding': '1em'
+        }
+    }
+})
+```
+
+...the above `padding` property will be treated as CSS and applied to `item` sub-components of the `navigation` component of the `header` module.
+
+#### Muggle Method
+
+* You can be more explicit if you have concerns about conflicts, and pass configuration for a sub-component to a key that resembles `sub-component(foo)` where `foo` is the name of the sub-component
+
+###### modules/accordion/assets/configuration.js
+
+```js
+export default () => ({
+    'name': 'header',
+    
+    navigation: {
+        'sub-component(item)': {
+            'padding': '1em'
+        }
+    }
+})
+```
+
+### Pass Cosmetic Styles to Modifiers
+
+> [Learn more about modifiers](#TODO)
+
+* Pass configuration for a modifier to a key that resembles `modifier(foo)` where `foo` is the name of the modifier
+* Modifiers can be applied to components/sub-components
+
+###### modules/accordion/assets/configuration.js
+
+```js
+export default () => ({
+    'name': 'accordion',
+    
+    'modifier(small)': {
+        'width': '75%'
+    },
+
+    panel: {
+        'modifier(open)': {
+            'background': 'blue'
+        }
+    }
+})
+```
+
+Or alternatively by prepending the key with `-` which is the default [modifier glue](#TODO):
+
+```js
+export default () => ({
+    'name': 'accordion',
+    
+    '-small': {
+        'width': '75%'
+    },
+
+    panel: {
+        '-open': {
+            'background': 'blue'
+        }
+    }
+})
+```
+
+...the above `width` value of `75%` will be applied to `accordion` modules that are rendered with a `small` modifier, and the above `background` value of `blue` will be applied to `panel` components that have the `open` modifier.
+
+### Configuration Keywords
+
+Certain keywords unlock special behaviour for configuration. 
+
+* [name](#name)
+* [:hover](#hover)
+* [:focus](#hover)
+* [active](#active)
+
+#### name
+
+The `name` keyword is required for a Synergy module's configuration - the value acts as the module namespace when rendering the module.
+
+> [See how the `name` keyword is used](#TODO)
+
+#### :hover
+
+> Apply CSS to the `hovered` state of a module/component by passing CSS keys and values to the `:hover` property
+
+```js
+export default () => ({
+    name: 'accordion',
+
+    panel: {
+        ':hover': {
+            'background': 'green'
+        }
+    }
+})
+```
+
+...the above `background` value of `green` will be applied to `panel` components when they are hovered.
+
+#### :focus
+
+> Apply CSS to the `focused` state of a module/component by passing CSS keys and values to the `:focus` property
+
+```js
+export default () => ({
+    name: 'button',
+
+    ':focus': {
+        'outline': '3px solid red'
+    }
+})
+```
+
+#### active
+
+The `active` keyword does two things:
+
+* Applies CSS to modules/components that have the `active` modifier
+* Applies CSS to modules/components that are considered to be [_activated_](https://developer.mozilla.org/en-US/docs/Web/CSS/:active)
+
+```js
+export default () => ({
+    name: 'button',
+
+    'active': {
+        'background': 'blue'
+    }
+})
+```
+
+------
+
+__Note:__ Remember that we are not treating this feature as `CSS-in-JSON` - we are still treating it as general *configuration* from which we cleverly determine CSS properties that only account for *cosmetic* changes, so the end configuration may contain non-CSS properties:
+
+> Synergy encourages encapsulating CSS keys with single quotes, and non-CSS keys with no quotes
+
+```js
+export default () => ({
+    name: 'accordion',
+
+    panel: {
+        defaultOpen: true,
+
+        ':hover': {
+            triggerAnalytics: true,
+
+            'background': 'green'
+        }
+    }
+})
+```
+
+This apparent contamination of concerns (mixing CSS properties with non-CSS properties) may seem confusing/unintuitive at first, but the rationale is that keeping all configurable aspects of a module in one place is a concern of greater importance than keeping cosmetic and layout CSS properties of a module in the same place. For more information see the [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) article.
