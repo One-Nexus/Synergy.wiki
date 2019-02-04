@@ -62,14 +62,14 @@ const interactions = {
 }
 
 const Accordion = ({ panels }) => (
-    <Module name='accordion' styles={[styles]}>
+    <Module name='accordion' styles={styles}>
         {panels.map(({ title, content }, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title" onClick={interactions.toggle}>
+            <Component name='panel' key={index}>
+                <Component name='title' onClick={interactions.toggle}>
                     {title}
                 </Component>
 
-                <Component name="content">{content}</Component>
+                <Component name='content'>{content}</Component>
             </Component>
         ))}
     </Module>

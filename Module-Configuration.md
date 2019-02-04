@@ -23,7 +23,7 @@ CSS can be retrieved from configuration and automatically applied to your module
 
 ### Pass Cosmetic Styles to Modules
 
-###### modules/accordion/assets/configuration.js
+###### modules/button/assets/configuration.js
 
 > [Learn more about the configuration realm](#TODO)
 

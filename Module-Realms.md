@@ -280,7 +280,7 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 * Styles should exist as a function
     * The `element` argument will be the DOM node of the module
     * The `config` argument will be the module's configuration object
-    * The `globals` argument will be an object defined either by the [`module interface`](#TODO) or the `Window` ([learn more](#TODO))
+    * The `globals` argument will be an object defined either by the [`module interface`](#TODO) or the `Window` Object ([learn more](#TODO))
 * The function should return an object containing your module's styles
 
 ```js
@@ -293,7 +293,7 @@ const styles = (element, config, globals) => ({
 
 * Styles should exist as a function
     * The function should exist within the parent [`Module`](#TODO)
-    * The only returned argument will be the DOM node of the component
+    * The only argument will be the DOM node of the component
 * The function should return an object containing your component's styles
 
 ```js
@@ -353,7 +353,7 @@ Synergy uses JavaScript to represent a module in the *interaction* realm.
 
 > [Learn more](#TODO) about module interactions
 
-> Synergy uses [sQuery](https://github.com/One-Nexus/Polymorph) for interacting with modules
+> Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for interacting with modules
 
 * Interactions should exist as an Object
 * Interactions should exist as methods of the object
@@ -497,8 +497,6 @@ const interactions = {
 > The interface realm is responsible for bringing all other realms together ([learn more](#TODO))
 
 Synergy uses React to represent a module in the *interface* realm.
-
-> [Learn more](#TODO) about module interfaces
 
 > Synergy uses [Lucid](https://github.com/One-Nexus/Lucid) for rendering modules
 

@@ -16,12 +16,104 @@ Typically, an interaction will either add or remove a modifier on the target mod
 
 A module's interactions are controlled by the [`interaction realm`](#TODO), typically as a separate `interactions.js` file.
 
-> Synergy uses [sQuery](https://github.com/One-Nexus/Polymorph) for interacting with modules
+> Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for interacting with modules
 
 ## Creating an Interaction
 
-> See the [Module Realms](#TODO) page for details on how to create an interaction
+> See the [Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction) for more information
 
-## Adding an Interaction to a Module
+An interaction is really just a function that updates the DOM based on some user interaction (event), such as a click event. Synergy recommends adding all of your module interactions to an object exported by an `interactions.js` file, that would then be imported in the module's [interface](#TODO):
 
-> See the [Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction) for details on how to add an interaction to modules/components
+```
+|-- modules
+|   |-- accordion
+|   |   |-- accordion.jsx
+|   |   |-- configuration.js
+|   |   |-- interactions.js
+|   |   |-- styles.js
+```
+
+###### modules/accordion/interactions.js
+
+```js
+export default {
+    open: event => {
+        ...
+    },
+    close: event => {
+        ...
+    },
+    toggle: event => {
+        ...
+    }
+}
+```
+
+###### modules/accordion/accordion.jsx
+
+* interactions can be added to events such as `onClick` ([learn more](https://reactjs.org/docs/handling-events.html))
+
+```jsx
+import interactions from './interactions';
+
+const Accordion = ({ panels }) => (
+    <Module name='accordion'>
+        {panels.map(({ title, content }, index) => (
+            <Component name='panel' key={index}>
+                <Component name='title' onClick={interactions.toggle}>
+                    {title}
+                </Component>
+
+                <Component name='content'>{content}</Component>
+            </Component>
+        ))}
+    </Module>
+);
+
+export default Accordion;
+```
+
+### sQuery
+
+Synergy uses [sQuery](#TODO) for manipulating modules, and adds the following methods to the Element and NodeList prototypes:
+
+* [.getComponent()](#TODO)
+* [...TODO](#TODO)
+
+###### Example
+
+The below is an example of a `toggle` method for a hypothetical `accordion` module that would be called from a click event:
+
+```js
+export default {
+    open: event => {
+        ...
+    },
+    close: event => {
+        ...
+    },
+    toggle: event => {
+        // use `parent` method to get parent panel component from the clicked event target
+        const panel = event.target.parent('panel');
+
+        // use `modifier` method to toggle active modifier
+        panel.modifier('active', 'toggle');
+    }
+}
+```
+
+### Init Method
+
+The `init` method, if it exists, can be called dynamically on your module when it renders by passing it to the `init` prop of your module. The `init` method accepts a single argument that will be the DOM element of the rendered module.
+
+```jsx
+import interactions from './interactions';
+
+const Accordion = ({ panels }) => (
+    <Module name='accordion' init={interactions.init}>
+        ...
+    </Module>
+);
+
+export default Accordion;
+```

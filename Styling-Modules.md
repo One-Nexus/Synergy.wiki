@@ -1,0 +1,198 @@
+One of the most powerful aspects of Synergy is the ability to style modules. Synergy allows you to use either Sass or JavaScript for styling your modules.
+
+A module's styles are controlled by the [`style realm`](#TODO), typically as a separate `styles.{js|scss}` file.
+
+> Synergy uses [Polymorph](https://github.com/One-Nexus/Polymorph) for styling modules with JavaScript
+
+> Synergy uses [Cell](https://github.com/One-Nexus/Cell) for styling modules with Sass
+
+## Styling a Module With Sass
+
+> See the [Using Sass With Synergy](#TODO) page
+
+## Styling a Module With JavaScript
+
+> See the [Polymorph Wiki](https://github.com/One-Nexus/Lucid/wiki/Polymorph) for more information
+
+* [Adding Configuration](#TODO)
+* [`globals` Argument](#TODO)
+* [Isolating Configurable Properties](#TODO)
+
+Synergy recommends adding all of your module styles to a function exported by a `styles.js` file, that would then be imported in the module's [interface](#TODO):
+
+```
+|-- modules
+|   |-- accordion
+|   |   |-- accordion.jsx
+|   |   |-- configuration.js
+|   |   |-- interactions.js
+|   |   |-- styles.js
+```
+
+###### modules/accordion/styles.js
+
+> See the [Synergy Realms](#TODO) page for more information about the Styles realm
+
+* Styles should exist as a function
+    * The `element` argument will be the DOM node of the module
+    * The `config` argument will be the module's configuration object
+    * The `globals` argument will be an object defined either by the [`module interface`](#TODO) or the `Window` Object ([learn more](#TODO))
+* The function should return an object containing your module's styles
+
+```js
+const styles = (element, config, globals) => ({
+    // core module styles
+    'width': element.hasModifer('large') ? '800px' : '400px',
+    ...,
+
+    panel: panel => ({
+        ...
+    }),
+
+    title: title => ({
+        ...
+    }),
+
+    content: content => ({
+        ...
+    })
+});
+
+export default styles;
+```
+
+###### modules/accordion/accordion.jsx
+
+* Styles should be passed to the `styles` prop of the module
+
+```jsx
+import styles from './styles';
+
+const Accordion = ({ panels }) => (
+    <Module name='accordion' styles={styles}>
+        {panels.map(({ title, content }, index) => (
+            <Component name='panel' key={index}>
+                <Component name='title' onClick={interactions.toggle}>
+                    {title}
+                </Component>
+
+                <Component name='content'>{content}</Component>
+            </Component>
+        ))}
+    </Module>
+);
+
+export default Accordion;
+```
+
+### Adding Configuration
+
+> See the `Module Configuration` page for more information
+
+* Import the configuration file
+* Pass the config object to the `config` prop of the module
+
+```jsx
+import config from './configuration';
+import styles from './styles';
+
+const Accordion = ({ panels }) => (
+    <Module name='accordion' config={config} styles={styles}>
+        ...
+    </Module>
+);
+
+export default Accordion;
+```
+
+Now inside `styles.js` you can access the modules configuration:
+
+```js
+const styles = (element, config, globals) => ({
+    // core module styles
+    'color': config.someConfigProperty,
+    'border-color': config.someConfigOption ? 'blue' : 'transparent',
+    ...,
+});
+```
+
+### `globals` Argument
+
+The `globals` argument is intended to act as a general theme/ui object, ideal for containing theme properties and helper functions that are shared between modules in a project.
+
+#### Via Module Props
+
+* Whatever Object you pass to the `ui` prop when using `<Module>` will be available in `styles.js` as the `globals` argument
+
+###### Global Object
+
+```js
+window.globals = {
+    colors: {
+        primary: 'red',
+        secondary: 'blue'
+    },
+
+    verticalRhythm: element => {
+        let styles = {};
+
+        if (element === element.parentNode.lastChild) {
+            styles['margin-bottom'] = 0
+        }
+
+        if (element === element.parentNode.firstChild) {
+            styles['margin-top'] = 0;
+        }
+
+        return styles;
+    }
+}
+```
+
+###### modules/accordion/accordion.jsx
+
+```jsx
+const Accordion = ({ panels }) => (
+    <Module name='accordion' styles={styles} ui={window.globals}>
+        ...
+    </Module>
+);
+```
+
+###### modules/accordion/styles.js
+
+```js
+const styles = (element, config, globals) => ({
+    ...globals.verticalRhythm(element),
+
+    'color': globals.colors.primary,
+    ...,
+});
+```
+
+#### Via Window Object
+
+By assiging the `globals` object to `window.ui` it will be picked up automatically by Synergy.
+
+```js
+window.ui = {
+    ...
+}
+```
+
+###### modules/accordion/styles.js
+
+* The `globals` argument will now be `window.ui`
+
+```js
+const styles = (element, config, globals) => ({
+    ...globals.verticalRhythm(element),
+
+    'color': globals.colors.primary,
+    ...,
+});
+```
+
+### Isolating Configurable Properties
+
+> See the [Apply Cosmetic CSS Via Configuration](#TODO) section of the [Module Configuration](#TODO) page

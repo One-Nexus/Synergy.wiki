@@ -33,14 +33,14 @@ const interactions = {
 }
 
 const Accordion = ({ panels }) => (
-    <Module name='accordion' styles={[styles]}>
+    <Module name='accordion' styles={styles}>
         {panels.map(({ title, content }, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title" onClick={interactions.toggle}>
+            <Component name='panel' key={index}>
+                <Component name='title' onClick={interactions.toggle}>
                     {title}
                 </Component>
 
-                <Component name="content">{content}</Component>
+                <Component name='content'>{content}</Component>
             </Component>
         ))}
     </Module>
@@ -226,12 +226,12 @@ import styles from './assets/styles.js';
 const Accordion = ({ panels, ...props }) => (
     <Module {...props}>
         {panels.map(({ title, content }, index) => (
-            <Component name="panel" key={index}>
-                <Component name="title" onClick={interactions.toggle}>
+            <Component name='panel' key={index}>
+                <Component name='title' onClick={interactions.toggle}>
                     {title}
                 </Component>
 
-                <Component name="content">{content}</Component>
+                <Component name='content'>{content}</Component>
             </Component>
         ))}
     </Module>
@@ -294,7 +294,7 @@ import interactions from './interactions.js';
 import styles from './styles.js';
 
 const Accordion = (props) => (
-    <Module config={config} init={interactions.init} styles={[styles, config]} {...props}>
+    <Module config={config} init={interactions.init} styles={styles} {...props}>
         ...
     </Module>
 );
