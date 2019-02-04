@@ -213,14 +213,10 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 * Use the [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
     * Pass the module's configuration as a Sass map for the only parameter
 * The mixin should return your module's styles
-* Wrap the `module` mixin inside a mixin named after the module
-    * Add a parameter to the mixin for the module's configuration
 
 ```scss
-@mixin accordion($config) {
-    @include module($config) {
-        ...
-    }
+@include module($config) {
+    ...
 }
 ```
 
@@ -233,13 +229,11 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 * The mixin should return your component's styles
 
 ```scss
-@mixin accordion($config) {
-    @include module($config) {
-        @include component('panel') {
-            ...
-        }
+@include module($config) {
+    @include component('panel') {
         ...
     }
+    ...
 }
 ```
 
@@ -253,23 +247,21 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 * Modifiers can be nested
 
 ```scss
-@mixin accordion($config) {
-    @include module($config) {
-        @include modifier('foo') {
-            ...
-        }
+@include module($config) {
+    @include modifier('foo') {
+        ...
+    }
 
-        @include component('panel') {
-            @include modifier('bar') {
-                @include modifier('fizz') {
-                    ...
-                }
+    @include component('panel') {
+        @include modifier('bar') {
+            @include modifier('fizz') {
                 ...
             }
             ...
         }
         ...
     }
+    ...
 }
 ```
 

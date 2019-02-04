@@ -1,112 +1,27 @@
-### Requirements
+## Requirements
 
-* Sass 3.4+ (Node-Sass 4.9+)
 * Node.js
+* React/ReactDOM
 
-### Install Via NPM
-
-> NPM modules are case sensitive; be sure to capitalise the `S` in `Synergy`
-
-```
-npm install Synergy --save
-```
-
-### Download
-
-> [Download _synergy.scss](https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss)
-
-> [Download synergy.web.min.js](https://github.com/esr360/Synergy/blob/master/dist/synergy.web.min.js)
-
-### Sass Setup
-
-> Import [this file](https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss)
-
-```scss
-@import '../PATH/TO/synergy';
-```
-
-### JavaScript Setup
-
-```js
-import { Synergy } from 'Synergy';
-```
-
-### React Setup
-
-###### Basic
-
-```js
-import { Module, Component } from 'Synergy';
-```
-
-###### Complete
-
-```js
-import { 
-    Synergize, 
-    Module, 
-    Component, 
-    Group, 
-    Wrapper 
-} from 'Synergy';
-```
-
----
-
-If you intend to use JSON configuration for your Synergy modules, you will also need to configure your Sass compiler to use [node-sass-json-importer](https://www.npmjs.com/package/node-sass-json-importer) if you are using Node-Sass, or [Sass JSON Vars](https://github.com/vigetlabs/sass-json-vars) if you are using Ruby Sass:
-
-### Node-Sass
-
-> npm install --save-dev node-sass-json-importer
-
-##### CLI
+## Installation/Setup
 
 ```
-node-sass /PATH/TO/app.scss --importer=node_modules/node-sass-json-importer/dist/node-sass-json-importer.js
+npm install --save @onenexus/synergy
 ```
 
-##### Webpack
+One-Nexus is a framework consisting of several libraries, but is not a library in and of itself, so installation is a simple as importing the framework.
+
+> `React` and `ReactDOM` need to be defined on the global scope before importing Synergy
 
 ```
-{
-    test: /\.scss$/,
-    use: [
-        {loader: 'sass-loader', options: {
-            importer: require('node-sass-json-importer'),
-        }}
-    ]
-}
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+import '@onenexus/synergy';
 ```
 
-### Ruby Sass
+## Sass Setup
 
-> gem install sass-json-vars
+If using Sass, you will need to configure your compiler to use [`sass-json-importer`](https://github.com/One-Nexus/sass-json-importer).
 
-##### CLI
-
-```
-sass /PATH/TO/app.scss -r sass-json-vars
-```
-
-##### Grunt
-
-```js
-sass: {
-    dist: {
-        options: {
-            require: 'sass-json-vars'
-        },
-        files: {...}
-    }
-}
-```
-
-##### Gulp
-
-```js
-gulp.task('sass', function () {
-   return gulp.src('/PATH/TO/app.scss ')
-       .pipe(sass({require: 'sass-json-vars'}).on('error', sass.logError))
-       .pipe(gulp.dest('./css'));
-});
-```
+> See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration#setup) page of the [Cell wiki](https://github.com/One-Nexus/Cell/wiki) for setup instructions

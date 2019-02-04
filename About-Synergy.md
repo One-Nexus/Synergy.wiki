@@ -1,77 +1,30 @@
 _Synergy allows you to create, style and interact with modular and configurable UI components_
 
-Synergy is a framework for creating modular and configurable user-interfaces with APIs for [Sass](Sass), [JavaScript](JavaScript) and [JSX](Using-With-React).
-
 The Synergy library consists of:
 
-#### Sass - [learn more](Sass)
+* [Lucid](#TODO) - for rendering Synergy modules in the DOM
+* [sQuery](#TODO) - for interacting with Synergy modules
+* [Polymorph](#TODO) - for styling Synergy modules (JavaScript)
+* [Cell](#TODO) - for styling Synergy modules (Sass)
 
-> https://github.com/esr360/Synergy/blob/master/dist/_synergy.scss
+Synergy is just a practical application of certain [theories and philosophies](#TODO). Synergy Modules are broken up into the following realms:
 
-```scss
-@import '../PATH/TO/synergy';
-```
+> [Learn more about module realms](#TODO)
 
-#### JavaScript - [learn more](JavaScript)
+* [Configuration](#TODO)
+* [Styles](#TODO)
+* [Interactions](#TODO)
+* [Interface](#TODO)
 
-> https://github.com/esr360/Synergy/blob/master/dist/synergy.web.js
-
-```js
-import { Synergy } from 'Synergy';
-```
-
-#### JSX - [learn more](Using-With-React)
-
-> https://github.com/esr360/Synergy/blob/master/dist/synergy.js
-
-```jsx
-import { 
-    Synergize, 
-    Module, 
-    Component, 
-    Group, 
-    Wrapper 
-} from 'Synergy';
-```
+In Synergy, a module can be represented in each realm.
 
 The primary goal of Synergy is to allow for the creation of sane and abstract web user-interfaces, isolated from all content and substance, which can be easily modified and manipulated with no risk of unexpected or unwanted changes. Synergy makes it easy to understand your entire project's UI from a bird's-eye view, giving you the freedom you need whilst constraining everything else.
 
-This makes Synergy the perfect tool for creating [front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/) (or [_living styleguides_](https://www.smashingmagazine.com/2016/05/creating-a-living-style-guide-case-study/)).
+This makes Synergy the perfect tool for creating [front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/) (or [_living styleguides_](https://www.smashingmagazine.com/2016/05/creating-a-living-style-guide-case-study/)) using a series a [presentational components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) forming a reusable component library.
 
-As far as Synergy is concerned, there is no such thing as a backend. Synergy focuses on dry, readable and predictable source code with clean and sane naming conventions which allow for equally clean and sane styles to be written using the [Synergy Sass mixins](Sass#main-mixins), to create configurable modules. 
+###### Useful Guides
 
-A module can be thought of as an abstract UI Element. A module should allow for all expected aspects to be configured without having to touch any source code. Synergy's JavaScript framework allows for simple and smooth interactions to easily be created for modules.
-
-At its core, Synergy follows the core philosophy of separating _code_ by markup, presentation and functionality (HTML, CSS and JS), whilst simultaneously following the philosophy of separating _files_ by _concern_ (as opposed to technology).
-
-This means that if using Synergy to its full potential, your project architecture will look something like:
-
-```
-|-- modules
-|   |-- accordion
-|   |   |-- accordion.js
-|   |   |-- accordion.scss
-```
-
-Instead of:
-
-```
-|-- assets
-|   |-- js
-|   |   |-- accordion.js
-|   |-- sass
-|   |   |-- accordion.scss
-```
-
-So whilst a `module` should be thought of as its own thing, within each one lies some Sass for style, JavaScript for interactions (where applicable), and optional JSX for rendering. Since Synergy's focus is very much the "look and feel", many modules will not require JavaScript interactions. Configuration can be shared between the Sass and JavaScript in the form of a JSON file:
-
-```
-|-- modules
-|   |-- accordion
-|   |   |-- accordion.jsx
-|   |   |-- accordion.js
-|   |   |-- accordion.json
-|   |   |-- accordion.scss
-```
-
-Synergy's naming convention is based upon having [Modules](What-Is-a-Module), [Components](What-Is-a-Component), and [Modifiers](What-Is-a-Modifier). As such, no CSS class names will be used in a module's Sass or JavaScript source code - any element of interest will in theory either be a parent module or a component of a module, and can be accessed appropriately using one of the Synergy tools.
+* [Synergy Values](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values)
+* [The Importance of Front End Styleguides](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/The-Importance-of-Front-End-Styleguides)
+* [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties)
+* [State Driven DOM Changes vs UI Driven DOM Changes](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/State-Driven-DOM-Changes-vs-UI-Driven-DOM-Changes)
