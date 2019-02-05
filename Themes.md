@@ -1,7 +1,5 @@
 One of the most powerful features of Synergy is the ability to create themes. Themes are used to create distinctly separate UI's using a combination of modules and custom configuration, without modifying any source code.
 
-A theme in Synergy is just a JavaScript object attached to the `Window` Object that will be read by your Synergy modules automatically.
-
 > Using themes requires you to create your modules using the [Magic Method](#TODO) (as opposed to the [Muggle Method](#TODO))
 
 ## Creating a Theme
@@ -22,6 +20,7 @@ As a theme should contain no logic and just raw values, it's recommended to use 
 ###### themes/myTheme.json
 
 * A theme should contain a single top-level key called `theme`, containing the theme's properties
+* Your theme should contain a `name` property representing the name of your theme
 
 ```js
 {
@@ -40,7 +39,7 @@ As a theme should contain no logic and just raw values, it's recommended to use 
 
 > [Learn more about Module Configuration](#TODO)
 
-* The `Accordion` module will have a name of `accordion` (lowercase) in the config in order to render the `Accordion` as lowercase in the DOM (the named used to reference the module internally can be different from the name used when rendering the module to the DOM, which is the purpose of the `name` property in a module's configuration)
+* The `Accordion` module will have a name of `accordion` (lowercase) in the config, which is the name used when rendering the module (the named used to reference the module internally can be different from the name used when rendering the module to the DOM, which is the purpose of the `name` property in a module's configuration)
 * If a theme exists it can be supplied as an argument to the [configuration function](#TODO) and utilised in the configuration
 
 ```js
@@ -84,40 +83,19 @@ You can override a module's default configuration by creating a `modules` object
 
 ## Using a Theme
 
-Several things need to occur for a theme to work, which can be handled with the [`Synergy.theme()` method](#TODO).
+> [View a minimal working example of a Synergy theme](#TODO)
 
-###### Attach Theme To `window.ui`
+Several things need to occur for a theme to work, which can be handled automatically with the [`Synergy.theme()` method](#TODO).
 
-* This exposes it to modules
-
-```js
-import theme from './themes/myTheme.json';
-
-window.ui = theme;
-```
-
-###### Merge Default Config with Theme Config
+* Create a new Accordion config object, mering the default and custom/theme values
+    * [`Module.config()`](#TODO) is used for merging a module's default configuration with custom configuration
+* Assign the new config object to `Accordion` and subsequently assign that to `window`.
 
 ```js
 import Accordion from './modules/Accordion/Accordion.jsx';
 import theme from './themes/myTheme.json';
 
-window.ui = theme;
-
-const AccordionConfig = Module.config(Accordion.defaults(window.ui), theme.modules.Accordion);
-```
-
-###### Assign Updated Accordion Object to Window
-
-* [`Module.config()`](#TODO) is used for merging a module's default configuration with custom configuration
-
-```js
-import Accordion from './modules/Accordion/Accordion.jsx';
-import theme from './themes/myTheme.json';
-
-window.ui = theme;
-
-const AccordionConfig = Module.config(Accordion.defaults(window.ui), theme.modules.Accordion);
+const AccordionConfig = Module.config(Accordion.defaults(theme), theme.modules.Accordion);
 
 window.Accordion = Object.assign(Accordion, {
     config: AccordionConfig
@@ -137,10 +115,46 @@ import theme from './themes/myTheme.json';
 Synergy.theme(modules, theme);
 ```
 
-#### `ui` Parameter
+#### `globals` Parameter
 
-`Synergy.theme()` accepts a third parameter to act as a `global UI` object
+`Synergy.theme()` accepts a third parameter to act as a `globals` object. The `globals` value will be merged with the `theme` object and assigned to `window.ui`, and subsequently made available to your modules (for example [within module styles](#TODO)). This is useful is you want to have a base set of values where your `theme` only changes certain values, rather than being responsible for for every thematic/cosmetic value (in which case different themes may duplicate many properties). 
+
+This object is also useful for storing common tools/utilities and helper functions for your modules.
 
 ```js
-Synergy.theme(modules, theme, );
+const globals = {
+    colors: {
+        primary: 'red',
+        secondary: 'blue'
+    },
+    sizes: {
+        small: '10px',
+        large: '18px'
+    },
+    someUtility: element => {
+        ...
+    }
+    ...
+}
+
+const theme = {
+    colors: {
+        primary: 'green',
+        tertiary: 'orange'
+    }
+}
+
+Synergy.theme(modules, theme, globals);
+```
+
+Now within some module's `styles.js` file you can access the newly created `ui` object by passing a third parameter to the `styles` function.
+
+> [Learn more about module styles](#TODO)
+
+```js
+export default (element, config, ui) => ({
+    'color': ui.someUtility(element) ? ui.colors.primary : ui.colors.tertiary,
+    'border-color': ui.colors.secondary,
+    'font-size': ui.sizes.small
+})
 ```

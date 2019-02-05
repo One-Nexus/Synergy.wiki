@@ -17,6 +17,8 @@ One-Nexus is a framework consisting of several libraries, but is not a library i
 import React from 'react';
 import ReactDOM from 'react-dom';
 
+Object.assign(window, { React, ReactDOM });
+
 import '@onenexus/synergy';
 ```
 
