@@ -6,10 +6,10 @@ Put simply, the way Synergy views a UI is a series of `Modules` that are compose
 
 Synergy Modules are broken up into the following realms:
 
-* [Configuration](#TODO)
-* [Styles](#TODO)
-* [Interactions](#TODO)
-* [Interface](#TODO)
+* [Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
+* [Styles](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles)
+* [Interactions](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interactions)
+* [Interface](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface)
 
 In Synergy, a module can be represented in each realm. A Synergy Module may resemble the following structure, taking each realm into account:
 
@@ -26,16 +26,16 @@ In Synergy, a module can be represented in each realm. A Synergy Module may rese
 
 Each file within the `accordion` directory represents the module in different realms, with the `interface` realm tying them together.
 
-> [Learn more about Module realms](#TODO)
+> [Learn more about Module realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms)
 
 ## Modules
 
-A module is a UI element that represents any isolatable part of an app/page. Modules can have modifier variants ([modifiers](#TODO)) and contain [child components](#TODO).
+A module is a UI element that represents any isolatable part of an app/page. Modules can have modifier variants ([modifiers](#modifiers)) and contain [child components](#components).
 
-* [Modules and Configuration](#TODO)
-* [Modules and Interactions](#TODO)
-* [Modules and Styling](#TODO)
-* [Modules and Interfaces](#TODO)
+* [Modules and Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
+* [Modules and Interactions](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interactions)
+* [Modules and Styling](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles)
+* [Modules and Interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface)
 
 Some common modules for a web app might include:
 
@@ -91,7 +91,7 @@ Some common modules for a web app might include:
 
 If your list of modules becomes too much, it may be worth considering looking at ways to [categorise them](#TODO).
 
-> [View a complete example of a module](#TODO)
+> [View a complete example of a module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module)
 
 ## Components
 
@@ -101,10 +101,10 @@ A component can be thought of as a 'sub-module' of a main parent module. A compo
 
 > Not to be confused with [React Components](https://reactjs.org/docs/components-and-props.html)
 
-* [Components and Configuration](#TODO)
-* [Components and Interactions](#TODO)
-* [Components and Styling](#TODO)
-* [Components and Interfaces](#TODO)
+* [Components and Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#components-1)
+* [Components and Interactions](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#components-5)
+* [Components and Styling](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#components-4)
+* [Components and Interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#components-6)
 
 ### Examples
 
@@ -272,10 +272,10 @@ It's absolutely unnecessary to make each `panel` a sub-component of `panels`, an
 
 A modifier can be applied to both modules and components, and allow for variants of the module to be used. Modifiers are useful for changing things like appearance, behaviour and state. There is no limit to the number of modifiers that can be applied to a module or component.
 
-* [Modifiers and Configuration](#TODO)
-* [Modifiers and Interactions](#TODO)
-* [Modifiers and Styling](#TODO)
-* [Modifiers and Interfaces](#TODO)
+* [Modifiers and Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#modifiers-1)
+* [Modifiers and Interactions](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#modifiers-5)
+* [Modifiers and Styling](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#modifiers-4)
+* [Modifiers and Interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#modifiers-6)
 
 ### Example
 

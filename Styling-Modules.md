@@ -1,6 +1,6 @@
 One of the most powerful aspects of Synergy is the ability to style modules. Synergy allows you to use either Sass or JavaScript for styling your modules.
 
-A module's styles are controlled by the [`style realm`](#TODO), typically as a separate `styles.{js|scss}` file.
+A module's styles are controlled by the [`style realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles), typically as a separate `styles.{js|scss}` file.
 
 > Synergy uses [Polymorph](https://github.com/One-Nexus/Polymorph) for styling modules with JavaScript
 
@@ -8,17 +8,17 @@ A module's styles are controlled by the [`style realm`](#TODO), typically as a s
 
 ## Styling a Module With Sass
 
-> See the [Using Sass With Synergy](#TODO) page
+> See the [Using Sass With Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
 ## Styling a Module With JavaScript
 
 > See the [Polymorph Wiki](https://github.com/One-Nexus/Lucid/wiki/Polymorph) for more information
 
-* [Adding Configuration](#TODO)
-* [`globals` Argument](#TODO)
-* [Isolating Configurable Properties](#TODO)
+* [Adding Configuration](#adding-configuration)
+* [`globals` Argument](#globals-argument)
+* [Isolating Configurable Properties](#isolating-configurable-properties)
 
-Synergy recommends adding all of your module styles to a function exported by a `styles.js` file, that would then be imported in the module's [interface](#TODO):
+Synergy recommends adding all of your module styles to a function exported by a `styles.js` file, that would then be imported in the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface):
 
 ```
 |-- modules
@@ -31,12 +31,12 @@ Synergy recommends adding all of your module styles to a function exported by a 
 
 ###### modules/accordion/styles.js
 
-> See the [Synergy Realms](#TODO) page for more information about the Styles realm
+> See the [Modules Realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles) page for more information about the Styles realm
 
 * Styles should exist as a function
     * The `element` argument will be the DOM node of the module
     * The `config` argument will be the module's configuration object
-    * The `globals` argument will be an object defined either by the [`module interface`](#TODO) or the `Window` Object ([learn more](#TODO))
+    * The `globals` argument will be an object defined either by the [`module interface`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface) or the `Window` Object ([learn more](#TODO))
 * The function should return an object containing your module's styles
 
 ```js
@@ -195,4 +195,4 @@ const styles = (element, config, globals) => ({
 
 ### Isolating Configurable Properties
 
-> See the [Apply Cosmetic CSS Via Configuration](#TODO) section of the [Module Configuration](#TODO) page
+> See the [Apply Cosmetic CSS Via Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration#apply-cosmetic-css-via-configuration) section of the [Module Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration) page

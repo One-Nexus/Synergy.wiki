@@ -1,6 +1,6 @@
-Taking the [60 second example](#TODO) from the Wiki homepage as a starting point, we can see how Synergy can be further utilised.
+Taking the [60 second example](https://github.com/One-Nexus/Synergy/wiki#60-second-accordion-from-scratch) from the Wiki homepage as a starting point, we can see how Synergy can be further utilised.
 
-> Want to use Sass to style your module instead of JavaScript? See the [Using Sass with Synergy](#TODO) page
+> Want to use Sass to style your module instead of JavaScript? See the [Using Sass with Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
 ```jsx
 import React from 'react';
@@ -51,7 +51,7 @@ export default Accordion;
 
 ## Separate The Realms
 
-> [Learn more about Module realms](#TODO)
+> [Learn more about Module realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms)
 
 The first thing to do is to separate the code into individual realms.
 
@@ -80,7 +80,7 @@ modules/
 
 ###### modules/accordion/assets/configuration.js
 
-> [Learn more about module configuration](#TODO)
+> [Learn more about module configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration)
 
 * Configuration should exist as a function
 * The function should return an object representing your module's configuration
@@ -94,7 +94,7 @@ export default () => ({
 
 ###### modules/accordion/assets/interactions.js
 
-> [Learn more about module interactions](#TODO)
+> [Learn more about module interactions](https://github.com/One-Nexus/Synergy/wiki/Interactions)
 
 ```js
 export default {
@@ -108,7 +108,7 @@ export function toggle(event) {
 
 ###### modules/accordion/assets/styles.js
 
-> [Learn more about module styles](#TODO)
+> [Learn more about module styles](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules)
 
 * Styles should exist as a function
     * The `element` argument will be the DOM node of the module
@@ -197,24 +197,24 @@ Viewing certain CSS properties (depending on context) as configuration allows th
 
 Alone, each realm is of little use to anyone - it's only when they come together to create a Synergy Module that they start to shine. The *interface* realm (`accordion.jsx`) is ultimately responsible for tying everything together and exporting the complete module.
 
-> [Learn more about module interfaces](#TODO)
+> [Learn more about module interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 
 * [Magic Method](#magic-method)
 * [Muggle Method](#muggle-method)
 
 ### Magic Method
 
-This is the recommended method as it allows for the creation of [themes](#TODO) and is generally more flexible and has more white magic.
+This is the recommended method as it allows for the creation of [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) and is generally more flexible and has more white magic.
 
 * Import the configuration, interactions and styles (if using JavaScript for styles) into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
-* Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's [interface](#TODO)
+* Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 * Assign each individual interaction to the functional component object (the [Spread Syntac](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) is useful for this)
 * Assign the styles to a `styles` property attached to the functional component object
 * Assign the config to a `config` property attached to the functional component object
 * Assign a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
 
-> See the [`<Module> Documentation`](#TODO) for more information
+> See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
 
 ###### modules/accordion/accordion.jsx
 
@@ -270,21 +270,21 @@ export default App;
 
 > You are now able to use `<Accordion />` anywhere else in your app without importing it as it is available globally
 
-In a more real scenario you will have multiple modules and may even have themes, in which case see the [`Synergy.theme()`](#TODO) method for a better DX.
+In a more real scenario you will have multiple modules and may even have themes, in which case see the [`Synergy.theme()`](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme) method for a better DX.
 
 ### Muggle Method
 
-This method uses less magic and is more declarative, but is also more limiting (the main limitation being no [themes](#TODO)).
+This method uses less magic and is more declarative, but is also more limiting (the main limitation being no [themes](https://github.com/One-Nexus/Synergy/wiki/Themes)).
 
 * Import the configuration, interactions and styles (if using JavaScript for styles) into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
-* Return a [`<Module>`](#TODO) Higher-Order-Component containing the module's [interface](#TODO)
+* Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 * Pass `config` to the `config` prop
-* Pass the [`init` interaction](#TODO) (if applicable) to the `init` prop
+* Pass the [`init` interaction](https://github.com/One-Nexus/Synergy/wiki/Interactions#init-method) (if applicable) to the `init` prop
 * Create an array containing `styles` and `config` and assign to the `styles` prop
 * Export the functional component
 
-> See the [`<Module> Documentation`](#TODO) for more information
+> See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
 
 ###### modules/accordion/accordion.jsx
 

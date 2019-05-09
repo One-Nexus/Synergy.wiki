@@ -2,30 +2,30 @@ One of the most powerful aspects of Synergy is the ability to configure modules.
 
 A module's configuration is controlled by the [`configuration realm`](#TODO), typically as a separate `configuration.{js|json}` file.
 
-* [Learn more about JavaScript configuration](#TODO)
-* [Learn more about JSON configuration](#TODO)
-* [Learn more about configuration when using Sass for styles](#TODO)
-* [Learn more about configuration when using themes](#TODO)
+* [Learn more about JavaScript configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#javascript)
+* [Learn more about JSON configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#json)
+* [Learn more about configuration when using Sass for styles](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#sass)
+* [Learn more about configuration when using themes](https://github.com/One-Nexus/Synergy/wiki/Themes#overriding-modules)
 
 ## Apply Cosmetic CSS Via Configuration
 
 > See the [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) article for more information
 
-CSS can be retrieved from configuration and automatically applied to your modules and components when rendering them ([learn how](#TODO)), allowing you to keep your module's source code free from any trivial/configurable CSS properties. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property. You should only use this feature for [*cosmetic*](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) properties, and not [*layout*](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) properties.
+CSS can be retrieved from configuration and automatically applied to your modules and components when rendering them, allowing you to keep your module's source code free from any trivial/configurable CSS properties. Module configuration properties are tested against a [list of known CSS properties](https://github.com/esr360/Synergy/blob/master/src/scss/utilities/_css-properties.scss), and if a match is found, the option is treated as a CSS property. You should only use this feature for [*cosmetic*](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) properties, and not [*layout*](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) properties.
 
-> Using Sass for styles instead of JavaScript? See the [Using Sass with Synergy](#TODO) page
+> Using Sass for styles instead of JavaScript? See the [Using Sass with Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
-* [Pass Cosmetic Styles to Modules](#TODO)
-* [Pass Cosmetic Styles to Components](#TODO)
-* [Pass Cosmetic Styles to Sub-Components](#TODO)
-* [Pass Cosmetic Styles to Modifiers](#TODO)
-* [Configuration Keywords](#TODO)
+* [Pass Cosmetic Styles to Modules](#pass-cosmetic-styles-to-modules)
+* [Pass Cosmetic Styles to Components](#pass-cosmetic-styles-to-components)
+* [Pass Cosmetic Styles to Sub-Components](#pass-cosmetic-styles-to-sub-components)
+* [Pass Cosmetic Styles to Modifiers](#pass-cosmetic-styles-to-modifiers)
+* [Configuration Keywords](#configuration-keywords)
 
 ### Pass Cosmetic Styles to Modules
 
 ###### modules/button/assets/configuration.js
 
-> [Learn more about the configuration realm](#TODO)
+> [Learn more about the configuration realm](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
 
 ```js
 export default () => ({
@@ -39,7 +39,7 @@ export default () => ({
 
 ### Pass Cosmetic Styles to Components
 
-> [Learn more about Components](#TODO)
+> [Learn more about Components](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components)
 
 #### Magic Method
 
@@ -89,7 +89,7 @@ export default () => ({
 
 ### Pass Cosmetic Styles to Sub-Components
 
-> [Learn more about Sub-Components](#TODO)
+> [Learn more about Sub-Components](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#sub-components)
 
 #### Magic Method
 
@@ -133,7 +133,7 @@ export default () => ({
 
 ### Pass Cosmetic Styles to Modifiers
 
-> [Learn more about modifiers](#TODO)
+> [Learn more about modifiers](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers)
 
 * Pass configuration for a modifier to a key that resembles `modifier(foo)` where `foo` is the name of the modifier
 * Modifiers can be applied to components/sub-components
@@ -187,9 +187,7 @@ Certain keywords unlock special behaviour for configuration.
 
 #### name
 
-The `name` keyword is required for a Synergy module's configuration - the value acts as the module namespace when rendering the module.
-
-> [See how the `name` keyword is used](#TODO)
+The `name` keyword is required for a Synergy module's configuration - the value acts as the module namespace when rendering the module. This can essentially be thought of as the public-facing module name, as opposed to the private/internal one.
 
 #### :hover
 

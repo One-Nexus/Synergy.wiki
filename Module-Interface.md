@@ -1,8 +1,8 @@
-In Synergy terms, the module interface is what ties all other [realms](#TODO) together (such as the [styles](#TODO) and [interaction](#TODO) realms). The module interface also acts as the place where the module's markup is defined (or the code that results in the module's rendered markup).
+In Synergy terms, the module interface is what ties all other [realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms) together (such as the [styles](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles) and [interaction](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interactions) realms). The module interface also acts as the place where the module's markup is defined (or the code that results in the module's rendered markup).
 
 *In Synergy the interface is what synergizes the module realms*
 
-> [Learn more about module realms](#TODO)
+> [Learn more about module realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms)
 
 The module's interface is imported by the project, and, along with it, all of the module's required assets, removing the need to import more than one file in one place when you want to include a new UI module.
 

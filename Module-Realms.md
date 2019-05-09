@@ -1,7 +1,7 @@
 Synergy Modules are broken up into the following realms:
 
-* [Configuration](#configutation)
-* [Styles](#configutation)
+* [Configuration](#configuration)
+* [Styles](#styles)
 * [Interactions](#interactions)
 * [Interface](#interface)
 
@@ -22,7 +22,7 @@ Each file within the `accordion` directory represents the module in different re
 
 A Synergy module can be represented by either JSON, Javascript and/or Sass within the *configuration* realm.
 
-> [Learn more](#TODO) about module configuration
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration) about module configuration
 
 ### JSON
 
@@ -40,9 +40,9 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 
 #### Components
 
-> [Learn more](#TODO) about components
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
 
-* Configuration for a component should exist under a key named after the component within the parent [`Module`](#TODO)
+* Configuration for a component should exist under a key named after the component
 
 ```js
 {
@@ -58,10 +58,10 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 
 #### Modifiers
 
-> [Learn more](#TODO) about modifiers
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
-* Modifiers can also be included within [components](#TODO)
+* Modifiers can also be included within [components](#components)
 * Modifiers can be nested
 
 ```js
@@ -88,7 +88,7 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 ### JavaScript
 
 * Configuration should exist as a function that accepts an optional single parameter
-    * The parameter should should be an `Object` that represents your UI's [`theme`](#TODO)
+    * The optional parameter should should be an `Object` that represents your UI's [`theme`](https://github.com/One-Nexus/Synergy/wiki/Themes)
 * The function should return an object representing your module's configuration
 * The returned object should contain a `name` key whose value is the name of the module
 
@@ -101,9 +101,9 @@ const config = (theme) => ({
 
 #### Components
 
-> [Learn more](#TODO) about components
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
 
-* Configuration for a component should exist under a key named after the component within the parent [`Module`](#TODO)
+* Configuration for a component should exist under a key named after the component
 
 ```js
 const config = (theme) => ({
@@ -117,10 +117,10 @@ const config = (theme) => ({
 
 #### Modifiers
 
-> [Learn more](#TODO) about modifiers
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
-* Modifiers can also be included within [components](#TODO)
+* Modifiers can also be included within [components](#components-1)
 * Modifiers can be nested
 
 ```js
@@ -155,13 +155,13 @@ $config: (
 );
 ```
 
-Synergy allows you to import JSON files into your Sass files; this is the recommended way to represent your module in the configuration realm when using Sass ([learn more](#TODO)).
+Synergy allows you to import JSON files into your Sass files; this is the recommended way to represent your module in the configuration realm when using Sass ([learn more](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy)).
 
 #### Components
 
-> [Learn more](#TODO) about components
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
 
-* Configuration for a component should exist under a key named after the component within the parent [`Module`](#TODO)
+* Configuration for a component should exist under a key named after the component
 
 ```scss
 $config: (
@@ -175,10 +175,10 @@ $config: (
 
 #### Modifiers
 
-> [Learn more](#TODO) about modifiers
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
-* Modifiers can also be included within [components](#TODO)
+* Modifiers can also be included within [components](#components-2)
 * Modifiers can be nested
 
 ```scss
@@ -204,7 +204,7 @@ $config: (
 
 Synergy provides APIs to represent your module in both Sass and JavaScript within the *style* realm.
 
-> [Learn more](#TODO) about module styles
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules) about module styles
 
 ### Sass
 
@@ -222,10 +222,10 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 #### Components
 
-> [Learn more](#TODO) about components
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
 
 * Use the [`Component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
-    * Mixin should should be called within the parent [`Module`](#TODO)
+    * Mixin should should be called within the parent module
 * The mixin should return your component's styles
 
 ```scss
@@ -239,11 +239,11 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 #### Modifiers
 
-> [Learn more](#TODO) about modifiers
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Use the [`Modifier`](https://github.com/One-Nexus/Cell/wiki/Modifier()) mixin
 * The mixin should return your modifier's styles
-* Modifiers can also be included within [components](#TODO)
+* Modifiers can also be included within [components](#components-3)
 * Modifiers can be nested
 
 ```scss
@@ -272,7 +272,7 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 * Styles should exist as a function
     * The `element` argument will be the DOM node of the module
     * The `config` argument will be the module's configuration object
-    * The `globals` argument will be an object defined either by the [`module interface`](#TODO) or the `Window` Object ([learn more](#TODO))
+    * The `globals` argument will be an object defined either by the [`module interface`](#interface) or the `Window` Object ([learn more](#TODO))
 * The function should return an object containing your module's styles
 
 ```js
@@ -284,7 +284,7 @@ const styles = (element, config, globals) => ({
 #### Components
 
 * Styles should exist as a function
-    * The function should exist within the parent [`Module`](#TODO)
+    * The function should exist within the parent Module
     * The only argument will be the DOM node of the component
 * The function should return an object containing your component's styles
 
@@ -325,7 +325,7 @@ const styles = (element, config, globals) => ({
 
 ##### HasModifier API
 
-Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](#TODO) to apply different values to individual properties depending on the presence of specified modifiers.
+Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](https://github.com/One-Nexus/sQuery/wiki/.hasModifier()) to apply different values to individual properties depending on the presence of specified modifiers.
 
 ```js
 const styles = (element, config, globals) => ({
@@ -343,7 +343,7 @@ const styles = (element, config, globals) => ({
 
 Synergy uses JavaScript to represent a module in the *interaction* realm.
 
-> [Learn more](#TODO) about module interactions
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Interactions) about module interactions
 
 > Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for interacting with modules
 
@@ -359,7 +359,7 @@ const interactions = {
 
 ### Components
 
-* Components will typically be the `target` of the [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) from an [interaction](#TODO)
+* Components will typically be the `target` of the [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) from an [interaction](https://github.com/One-Nexus/Synergy/wiki/Interactions)
 * In other cases, components can be retrieved from an event target as long as the component and the event target are both components of the same module
 * Components can also be retrieved directly from the parent module
 
@@ -399,7 +399,7 @@ const interactions = {
 
 Rather than calling individual interactions directly on event handlers within the module's interface, you can define an *initialisation* function containing all of your module's interactions that accepts a single argument corresponding to the module's DOM node.
 
-* The function should be assigned to the `init` property of the [module's interactions](#TODO) Object
+* The function should be assigned to the `init` property of the [module's interactions](https://github.com/One-Nexus/Synergy/wiki/Interactions#creating-an-interaction) Object
 * The function should be passed to the `init` property of the parent module in the interface
 
 ```js
@@ -431,7 +431,7 @@ Given the following interface of a module:
 </Module>
 ```
 
-...then to retrieve individual components from the parent module you can use the [`getComponent`](#TODO) and [`getComponents`](#TODO) methods:
+...then to retrieve individual components from the parent module you can use the [`getComponent`](https://github.com/One-Nexus/sQuery/wiki/.getComponent()) and [`getComponents`](https://github.com/One-Nexus/sQuery/wiki/.getComponents()) methods:
 
 ```js
 const interactions = {
@@ -458,11 +458,11 @@ const interactions = {
 
 The following APIs exist on the prototype of Module/Component DOM elements rendered by Synergy to help interact with modifiers:
 
-* [.addModifier()](#TODO)
-* [.getModifiers()](#TODO)
-* [.hasModifier()](#TODO)
-* [.modifier()](#TODO)
-* [.removeModifier()](#TODO)
+* [.addModifier()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
+* [.getModifiers()](https://github.com/One-Nexus/sQuery/wiki/.getModifiers())
+* [.hasModifier()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
+* [.modifier()](https://github.com/One-Nexus/sQuery/wiki/.modifier())
+* [.removeModifier()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
 
 
 ```js
@@ -486,14 +486,14 @@ const interactions = {
 
 ## Interface
 
-> The interface realm is responsible for bringing all other realms together ([learn more](#TODO))
+> The interface realm is responsible for bringing all other realms together ([learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Interface))
 
 Synergy uses React to represent a module in the *interface* realm.
 
 > Synergy uses [Lucid](https://github.com/One-Nexus/Lucid) for rendering modules
 
 * The interface should exist as a functional/stateless React component
-* Return a [`<Module>`](#TODO) Higher-Order-Component
+* Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component
 
 ```jsx
 const Accordion = (props) => (
@@ -505,8 +505,8 @@ const Accordion = (props) => (
 
 ### Components
 
-* Use the [`<Component>`](#TODO) Higher-Order-Component
-* The interface should exist within the parent [`Module`](#TODO)
+* Use the [`<Component>`](https://github.com/One-Nexus/Lucid/wiki/Component) Higher-Order-Component
+* The interface should exist within the parent Module
 
 ```jsx
 const Accordion = (props) => (
@@ -576,5 +576,5 @@ Alone, each realm is of little use to anyone - it's only when they come together
 
 There are two methods for bringing the realms together; a basic method and and advanced method.
 
-* [Advanced/Magic Method](#TODO)
-* [Basic/Muggle Method](#TODO)
+* [Advanced/Magic Method](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module#magic-method)
+* [Basic/Muggle Method](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module#muggle-method)

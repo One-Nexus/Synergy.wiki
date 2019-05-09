@@ -14,7 +14,7 @@ Example interactions/methods:
 
 Typically, an interaction will either add or remove a modifier on the target module/component to toggle a different UI state (open, visible etc...).
 
-A module's interactions are controlled by the [`interaction realm`](#TODO), typically as a separate `interactions.js` file.
+A module's interactions are controlled by the [`interaction realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interactions), typically as a separate `interactions.js` file.
 
 > Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for interacting with modules
 
@@ -22,7 +22,7 @@ A module's interactions are controlled by the [`interaction realm`](#TODO), typi
 
 > See the [Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction) for more information
 
-An interaction is really just a function that updates the DOM based on some user interaction (event), such as a click event. Synergy recommends adding all of your module interactions to an object exported by an `interactions.js` file, that would then be imported in the module's [interface](#TODO):
+An interaction is really just a function that updates the DOM based on some user interaction (event), such as a click event. Synergy recommends adding all of your module interactions to an object exported by an `interactions.js` file, that would then be imported in the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface):
 
 ```
 |-- modules
@@ -75,7 +75,7 @@ export default Accordion;
 
 ### sQuery
 
-Synergy uses [sQuery](#TODO) for manipulating modules, and adds the following methods to the Element and NodeList prototypes:
+Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for manipulating modules, and adds the following methods to the Element and NodeList prototypes:
 
 * [.getComponent()](#TODO)
 * [...TODO](#TODO)

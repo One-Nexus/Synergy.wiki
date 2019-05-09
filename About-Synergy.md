@@ -1,20 +1,20 @@
 _Synergy allows you to create, style and interact with modular and configurable UI components_
 
-The Synergy library consists of:
+The Synergy framework consists of:
 
-* [Lucid](#TODO) - for rendering Synergy modules in the DOM
-* [sQuery](#TODO) - for interacting with Synergy modules
-* [Polymorph](#TODO) - for styling Synergy modules (JavaScript)
-* [Cell](#TODO) - for styling Synergy modules (Sass)
+* [Lucid](https://github.com/One-Nexus/Lucid) - for rendering Synergy modules to the DOM
+* [sQuery](https://github.com/One-Nexus/sQuery) - for interacting with Synergy modules
+* [Polymorph](https://github.com/One-Nexus/Polymorph) - for styling Synergy modules (JavaScript)
+* [Cell](https://github.com/One-Nexus/Cell) - for styling Synergy modules (Sass)
 
-Synergy is just a practical application of certain [theories and philosophies](#TODO). Synergy Modules are broken up into the following realms:
+Synergy is just a practical application of certain [theories and philosophies](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values). Synergy Modules are broken up into the following realms:
 
-> [Learn more about module realms](#TODO)
+> [Learn more about module realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms)
 
-* [Configuration](#TODO)
-* [Styles](#TODO)
-* [Interactions](#TODO)
-* [Interface](#TODO)
+* [Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
+* [Styles](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles)
+* [Interactions](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interactions)
+* [Interface](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface)
 
 In Synergy, a module can be represented in each realm.
 

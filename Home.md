@@ -5,23 +5,23 @@
 
 <img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
 
-> Synergy is a front-end framework for building modular, configurable and scalable UI components for React apps
+> Synergy is a framework for building modular, configurable and scalable UI components for React-DOM projects
 
 ###### Features
 
-* Style elements using either [Sass](#TODO) or [JavaScript](#TODO) ([learn more](#TODO))
-* Make UI updates to your app without modifying source code ([learn more](#TODO))
-* Easily configure modules and create themes for your app ([learn more](#TODO))
-* Add UI interactions without requiring class components or hooks ([learn more](#TODO))
-* Everything you need to create component libraries/UI styleguides ([learn more](#TODO))
+* Style elements using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
+* Make cosmetic UI updates to your app without modifying source code ([learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration#apply-cosmetic-css-via-configuration))
+* Easily configure modules and create themes for your app ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes))
+* Add UI interactions without requiring class components, hooks or state ([learn more](https://github.com/One-Nexus/Synergy/wiki/Interactions))
+* Everything you need to create component libraries/UI styleguides
 
 ###### Useful Wiki Pages
 
-* [Installation & Setup](#TODO)
-* [Modules, Components & Modifiers](#TODO)
-* [Creating a Synergy Module](#TODO)
-* [Module Configuration](#TODO)
-* [Themes](#TODO)
+* [Installation & Setup](https://github.com/One-Nexus/Synergy/wiki/Installation)
+* [Modules, Components & Modifiers](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers)
+* [Creating a Synergy Module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module)
+* [Module Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration)
+* [Themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
 
 ## 60 Second Accordion From Scratch
 
@@ -125,7 +125,7 @@ These are the main concerns of a UI module; Synergy allows you to work on each c
 
 > Synergy is ideal for creating presentational React components when using the [Container Component Pattern](https://reactpatterns.com/#container-component) ([learn more](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0))
 
-For more information see the [About Synergy](#TODO) page.
+For more information see the [About Synergy](https://github.com/One-Nexus/Synergy/wiki/About-Synergy) page.
 
 ###### Useful Reading
 
