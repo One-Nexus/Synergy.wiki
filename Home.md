@@ -26,7 +26,7 @@
 ## 60 Second Accordion From Scratch
 
 ```
-npm install --save react @onenexus/synergy;
+npm install --save react react-dom @onenexus/synergy;
 ```
 
 ###### accordion.jsx
