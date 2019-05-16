@@ -27,7 +27,7 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 ### JSON
 
 * The JSON object should contain a single top-level key called "config"
-* The `config` object should contain a `name` key whose value is the name of the module
+* The `config` object should contain a `name` key whose value is the public name of the module (the name that will appear on the client)
 
 ```js
 {
@@ -56,12 +56,64 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 }
 ```
 
+If you want to be more clear that an object should belong to a component, you can convey the component within the configuration realm like so:
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        "component(panel)": {
+            ...
+        },
+        ...
+    }
+}
+```
+
+#### Sub-Components
+
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#sub-components) about sub-components
+
+* Configuration for a sub-component should exist under a key named after the sub-component wthin the parent component
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        "panel": {
+            "title": {
+                ...
+            },
+            ...
+        },
+        ...
+    }
+}
+```
+
+If you want to be more clear that an object should belong to a sub-component, you can convey the sub-component within the configuration realm like so:
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        "component(panel)": {
+            "sub-component(title)": {
+                ...
+            },
+            ...
+        },
+        ...
+    }
+}
+```
+
 #### Modifiers
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
-* Modifiers can also be included within [components](#components)
+* Modifiers can also be included within [components](#components) and [sub-components](#sub-components)
 * Modifiers can be nested
 
 ```js
@@ -115,12 +167,58 @@ const config = (theme) => ({
 });
 ```
 
+If you want to be more clear that an object should belong to a component, you can convey the component within the configuration realm like so:
+
+```js
+const config = (theme) => ({
+    'name': 'accordion',
+    'component(panel)': {
+        ...
+    },
+    ...
+});
+```
+
+#### Sub-Components
+
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#sub-components) about sub-components
+
+* Configuration for a sub-component should exist under a key named after the sub-component wthin the parent component
+
+```js
+const config = (theme) => ({
+    'name': 'accordion',
+    'panel': {
+        'title': {
+            ...
+        },
+        ...
+    },
+    ...
+});
+```
+
+If you want to be more clear that an object should belong to a sub-component, you can convey the sub-component within the configuration realm like so:
+
+```js
+const config = (theme) => ({
+    'name': 'accordion',
+    'component(panel)': {
+        'sub-component(title)': {
+            ...
+        },
+        ...
+    },
+    ...
+});
+```
+
 #### Modifiers
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
-* Modifiers can also be included within [components](#components-1)
+* Modifiers can also be included within [components](#components-1) and [sub-components](#sub-components-1)
 * Modifiers can be nested
 
 ```js
@@ -144,7 +242,9 @@ const config = (theme) => ({
 
 ### Sass
 
-If using Sass, your module can also exist in the configuration realm as a Sass map.
+If using Sass to style your Synergy modules, your module can also exist in the configuration realm as a Sass map.
+
+> You can alternatively import your configuration into your module's Sass file in JSON format ([learn more](#TODO))
 
 * The map should contain a `name` key whose value is the name of the module
 
@@ -173,12 +273,58 @@ $config: (
 );
 ```
 
+If you want to be more clear that an object should belong to a component, you can convey the component within the configuration realm like so:
+
+```scss
+$config: (
+    'name': 'accordion',
+    'component(panel)': (
+        ...
+    ),
+    ...
+);
+```
+
+#### Sub-Components
+
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#sub-components) about sub-components
+
+* Configuration for a sub-component should exist under a key named after the component wthin the parent component
+
+```scss
+$config: (
+    'name': 'accordion',
+    'panel': (
+        'title': (
+            ...
+        ),
+        ...
+    ),
+    ...
+);
+```
+
+If you want to be more clear that an object should belong to a component, you can convey the component within the configuration realm like so:
+
+```scss
+$config: (
+    'name': 'accordion',
+    'component(panel)': (
+        'sub-component(title)': (
+            ...
+        ),
+        ...
+    ),
+    ...
+);
+```
+
 #### Modifiers
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) about modifiers
 
 * Configuration for a modifier should exist under a key resembling `modifier(foo)` where `foo` is the modifier name
-* Modifiers can also be included within [components](#components-2)
+* Modifiers can also be included within [components](#components-2) and [sub-components](#sub-components-2)
 * Modifiers can be nested
 
 ```scss

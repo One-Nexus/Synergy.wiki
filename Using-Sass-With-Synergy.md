@@ -1,10 +1,56 @@
 Synergy by default uses JavaScript to handle a module's styles ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules)). You can alternatively use Sass for styling your modules.
 
-> Synergy uses [Cell](#TODO) for styling modules with Sass
+> Synergy uses [Cell](https://github.com/One-Nexus/Cell) for styling modules with Sass
 
-If using Sass to style your Synergy modules, it will be assumed that your project has a global Sass file that your app consumes; if not, you'll need to create one.
+## Importing Sass File Into The Interface
 
-Taking an `accordion` module as an example, the project may now resemble the following (note the `app.scss` file):
+The best way to inject your module's Sass styles into your app is by importing the module's Sass file into your [module's interface](#TODO), ensuring you have an appropriate loader (e.g. [Webpack's Sass Loader](https://github.com/webpack-contrib/sass-loader)).
+
+##### Example
+
+###### accordion.jsx
+
+```jsx
+import layout from './assets/layout.scss';
+
+...
+```
+
+###### config.json
+
+> It's import your configuration exists under a `config` key; this will automatically create a `$config` variable when imported into Sass
+
+```js
+{
+    "config": {
+        "name": "accordion",
+        ...
+    }
+}
+```
+
+###### layout.scss
+
+> You must import the `Cell` library into module's Sass file
+
+> Your config must exist as JSON in order to be imported by Sass ([learn more](#TODO))
+
+```scss
+@import '~@onenexus/cell/dist/cell';
+@import 'config.json';
+
+@include module {
+    ...
+}
+```
+
+>__Tip:__ Checkout the[`sass-resource-loader`](https://github.com/shakacode/sass-resources-loader) package if you want to avoid having to import Cell into every module's Sass file
+
+## Single App Sass file
+
+Alternatively, you can go a bit more old-school and have a single `.css` file for your app, which will require a corresponding `app.scss` file or equivalent thereof.
+
+Taking an `accordion` module as an example, the project may resemble the following (note the `app.scss` file):
 
 ```
 |-- modules
@@ -17,7 +63,7 @@ Taking an `accordion` module as an example, the project may now resemble the fol
 |-- app.scss
 ```
 
-The first thing is to ensure that the app is importing any modules it requires:
+Import all required modules' corresponding Sass files:
 
 ###### app.scss
 
@@ -45,7 +91,7 @@ If using Sass, you will either have to duplicate any required configuration in t
 {
     "config": {
         "name": "accordion",
-        "someOption": "blue",
+        "someOption": true,
         ...
     }
 }
@@ -55,15 +101,16 @@ If using Sass, you will either have to duplicate any required configuration in t
 
 > [Ensure your Sass compiler is setup to allow JSON imports](#TODO)
 
-* Pass `$config` to the `module` mixin
-* Use the [`option()`] utility function to retrieve configuration values 
+* Use the [`this()`](#TODO) utility function to retrieve configuration values
 
 ```scss
 // configuration will now exist under the `$config` variable
 @import 'configuration.json';
 
-@include module($config) {
-    color: option($config, 'someOption');
+@include module {
+    @if this('someOption') {
+        color: red;
+    }
     ...
 }
 ```
@@ -73,7 +120,7 @@ If using Sass, you will either have to duplicate any required configuration in t
 You can make the module configurable at the Sass level by wrapping it in a mixin that accepts a custom options argument and then including the mixin passing your custom configuration values.
 
 * Use the `config()` utility function to merge default and custom configuration values
-* Use the [`this()`] utility function to retrieve configuration values 
+* Use the [`this()`](#TODO) utility function to retrieve configuration values 
 
 ```scss
 // configuration will now exist under the `$config` variable
