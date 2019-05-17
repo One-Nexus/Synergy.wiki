@@ -24,7 +24,18 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration) about module configuration
 
+* [JSON](#JSON)
+* [JavaScript](#javascript)
+* [Sass](#sass)
+
 ### JSON
+
+* [Overview](#overview)
+* [Components](#components)
+* [Sub-Components](#sub-components)
+* [Modifiers](#modifiers)
+
+#### Overview
 
 * The JSON object should contain a single top-level key called "config"
 * The `config` object should contain a `name` key whose value is the public name of the module (the name that will appear on the client)
@@ -139,6 +150,13 @@ If you want to be more clear that an object should belong to a sub-component, yo
 
 ### JavaScript
 
+* [Overview](#overview-1)
+* [Components](#components-1)
+* [Sub-Components](#sub-components-1)
+* [Modifiers](#modifiers-1)
+
+#### Overview
+
 * Configuration should exist as a function that accepts an optional single parameter
     * The optional parameter should should be an `Object` that represents your UI's [`theme`](https://github.com/One-Nexus/Synergy/wiki/Themes)
 * The function should return an object representing your module's configuration
@@ -241,6 +259,13 @@ const config = (theme) => ({
 ```
 
 ### Sass
+
+* [Overview](#overview-2)
+* [Components](#components-2)
+* [Sub-Components](#sub-components-2)
+* [Modifiers](#modifiers-2)
+
+#### Overview
 
 If using Sass to style your Synergy modules, your module can also exist in the configuration realm as a Sass map.
 
@@ -352,11 +377,21 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules) about module styles
 
+* [Sass](#sass-1)
+* [JavaScript](#javascript-1)
+
 ### Sass
+
+* [Overview](#overview-3)
+* [Components](#components-3)
+* [Sub-Components](#sub-components-3)
+* [Modifiers](#modifiers-3)
+
+#### Overview
 
 > Synergy uses [Cell](https://github.com/One-Nexus/Cell) for styling modules with Sass
 
-* Use the [`Module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
+* Use the [`module`](https://github.com/One-Nexus/Cell/wiki/Module()) mixin
     * Pass the module's configuration as a Sass map for the only parameter
 * The mixin should return your module's styles
 
@@ -370,13 +405,33 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
 
-* Use the [`Component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
+* Use the [`component`](https://github.com/One-Nexus/Cell/wiki/Component()) mixin
     * Mixin should should be called within the parent module
 * The mixin should return your component's styles
 
 ```scss
 @include module($config) {
     @include component('panel') {
+        ...
+    }
+    ...
+}
+```
+
+#### Sub-Components
+
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about components
+
+* Use the [`sub-component`](https://github.com/One-Nexus/Cell/wiki/Component()#nested-components) mixin
+    * Mixin should should be called within the parent component
+* The mixin should return your sub-component's styles
+
+```scss
+@include module($config) {
+    @include component('panel') {
+        @include sub-component('title') {
+            ...
+        }
         ...
     }
     ...
@@ -413,6 +468,13 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 ### JavaScript
 
+#### Overview
+
+* [Overview](#overview-4)
+* [Components](#components-4)
+* [Sub-Components](#sub-components-4)
+* [Modifiers](#modifiers-4)
+
 > Synergy uses [Polymorph](https://github.com/One-Nexus/Polymorph) for styling modules with JavaScript
 
 * Styles should exist as a function
@@ -437,6 +499,25 @@ const styles = (element, config, globals) => ({
 ```js
 const styles = (element, config, globals) => ({
     panel: panel => ({
+        ...
+    }),
+    ...
+});
+```
+
+#### Sub-Components
+
+* Styles should exist as a function
+    * The function should exist within the parent component
+    * The only argument will be the DOM node of the component
+* The function should return an object containing your component's styles
+
+```js
+const styles = (element, config, globals) => ({
+    panel: panel => ({
+        title: title => ({
+            ...
+        }),
         ...
     }),
     ...
@@ -487,6 +568,12 @@ const styles = (element, config, globals) => ({
 
 ## Interactions
 
+* [Overview](#overview-5)
+* [Components/Sub-Components](#componentssub-components)
+* [Modifiers](#modifiers-5)
+
+### Overview
+
 Synergy uses JavaScript to represent a module in the *interaction* realm.
 
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Interactions) about module interactions
@@ -503,7 +590,7 @@ const interactions = {
 }
 ```
 
-### Components
+### Components/Sub-Components
 
 * Components will typically be the `target` of the [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) from an [interaction](https://github.com/One-Nexus/Synergy/wiki/Interactions)
 * In other cases, components can be retrieved from an event target as long as the component and the event target are both components of the same module
@@ -527,7 +614,9 @@ Given the following interface of a module:
 </Module>
 ```
 
-...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`] method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
+...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`](#TODO) method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
+
+> This also works for retreiving parent sub-components from a child sub-component
 
 ```js
 const interactions = {
@@ -543,7 +632,7 @@ const interactions = {
 
 #### Retrieve From Parent Module
 
-Rather than calling individual interactions directly on event handlers within the module's interface, you can define an *initialisation* function containing all of your module's interactions that accepts a single argument corresponding to the module's DOM node.
+Rather than calling individual interactions directly on event handlers within the module's interface, you can define an *initialisation* function containing all of your module's interactions that accepts a single parameter corresponding to the module's DOM node.
 
 * The function should be assigned to the `init` property of the [module's interactions](https://github.com/One-Nexus/Synergy/wiki/Interactions#creating-an-interaction) Object
 * The function should be passed to the `init` property of the parent module in the interface
@@ -600,15 +689,42 @@ const interactions = {
 }
 ```
 
+#### DOM APIS
+
+The following APIs exist on the prototype of DOM elements rendered by Synergy to help work with components/sub-components:
+
+> See the [sQuery library](https://github.com/One-Nexus/sQuery) for more information
+
+* [.component()](https://github.com/One-Nexus/sQuery/wiki/.component())
+* [.components()](https://github.com/One-Nexus/sQuery/wiki/.component())
+* [.find()](https://github.com/One-Nexus/sQuery/wiki/.find())
+* [.getComponent()](https://github.com/One-Nexus/sQuery/wiki/.getComponent())
+* [.getComponents()](https://github.com/One-Nexus/sQuery/wiki/.getComponents())
+* [.getSubComponent()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponent())
+* [.getSubComponents()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponents())
+* [.isComponent()](https://github.com/One-Nexus/sQuery/wiki/.isComponent())
+* [.parent()](https://github.com/One-Nexus/sQuery/wiki/.parent())
+* [.setComponent()](https://github.com/One-Nexus/sQuery/wiki/.setComponent())
+* [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
+* [.subComponents()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
+* [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
+
 ### Modifiers
 
 The following APIs exist on the prototype of Module/Component DOM elements rendered by Synergy to help interact with modifiers:
 
+> See the [sQuery library](https://github.com/One-Nexus/sQuery) for more information
+
+* [.add()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
 * [.addModifier()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
 * [.getModifiers()](https://github.com/One-Nexus/sQuery/wiki/.getModifiers())
+* [.has()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
 * [.hasModifier()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
+* [.is()](https://github.com/One-Nexus/sQuery/wiki/.is())
 * [.modifier()](https://github.com/One-Nexus/sQuery/wiki/.modifier())
+* [.remove()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
 * [.removeModifier()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
+* [.toggleModifier()](https://github.com/One-Nexus/sQuery/wiki/.toggleModifier())
 
 
 ```js
@@ -631,6 +747,13 @@ const interactions = {
 ```
 
 ## Interface
+
+* [Overview](#overview-6)
+* [Components](#components-5)
+* [Sub-Components](#sub-components-5)
+* [Modifiers](#modifiers-6)
+
+### Overview
 
 > The interface realm is responsible for bringing all other realms together ([learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Interface))
 
@@ -682,6 +805,23 @@ const Accordion = ({ panels, ...props }) => (
 ```
 
 ...where `panels` would be a data array containing the accordion panels information. For each item in the array, a new `panel` component will be rendered.
+
+### Sub-Components
+
+* Use the [`<SubComponent>`](https://github.com/One-Nexus/Lucid/wiki/SubComponent) Higher-Order-Component
+* The interface should exist within the parent Component
+
+```jsx
+const Accordion = (props) => (
+    <Module name='accordion' {...props}>
+        <Component name='panel'>
+            <SubComponent name='title'>...</SubComponent>
+            ...
+        </Component>
+        ...
+    </Module>
+);
+```
 
 ### Modifiers
 
