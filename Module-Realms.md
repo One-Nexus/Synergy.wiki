@@ -10,7 +10,7 @@ In Synergy, a module can be represented in each realm. A Synergy Module may rese
 ```
 |-- modules
 |   |-- accordion
-|   |   |-- accordion.jsx
+|   |   |-- interface.jsx
 |   |   |-- configuration.json
 |   |   |-- interactions.js
 |   |   |-- styles.scss
@@ -614,7 +614,7 @@ Given the following interface of a module:
 </Module>
 ```
 
-...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`](#TODO) method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
+...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`](https://github.com/One-Nexus/sQuery/wiki/.parent()) method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
 
 > This also works for retreiving parent sub-components from a child sub-component
 

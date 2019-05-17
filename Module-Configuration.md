@@ -1,19 +1,109 @@
 * [Overview](#overview)
-* [Apply Cosmetic CSS Via Configuration](#apply-cosmetic-css-via-configuration)
+* [Configuration Levels](#configuration-levels)
+* [Utilising Project Theme](#utilising-project-theme)
+* [Apply Cosmetic Styles Via Configuration](#apply-cosmetic-styles-via-configuration)
 * [Generate JSON Config From JavaScript](#generate-json-config-from-javascript)
 
 ## Overview
 
 One of the most powerful aspects of Synergy is the ability to configure modules. Synergy allows you to to isolate and abstract all configurable aspects of your UI from the source code and have them stored as configuration, allowing you to modify and update your UI without having to touch any code.
 
-A module's configuration is controlled by the [`configuration realm`](#TODO), typically as a separate `configuration.{js|json}` file.
+A module's configuration is controlled by the [`configuration realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration), typically as a separate `configuration.{js|json}` file.
 
 * [Learn more about JavaScript configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#javascript)
 * [Learn more about JSON configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#json)
 * [Learn more about configuration when using Sass for styles](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#sass)
 * [Learn more about configuration when using themes](https://github.com/One-Nexus/Synergy/wiki/Themes#overriding-modules)
 
-## Apply Cosmetic CSS Via Configuration
+## Configuration Levels
+
+There are three layers of configuration from which your modules can receive properties, with the highest (third) level taking precedence:
+
+1. Module-level configuration
+2. Theme-level configuration
+3. Project-level configuration
+
+Project-level configuration will trump theme-level configuration which will trump module-level configuration. This is to allow for overriding module properties at either the theme and/or project level.
+
+### Module-Level Configuration
+
+This is essentially a module's default configuration. Changing a value at this level will affect all instances of the module, and is handled via the module's [configuration realm](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration).
+
+###### ./src/modules/accordion/config.js
+
+```js
+export default () => ({
+    'name': 'accordion',
+    'color': 'red',
+    ...
+});
+```
+
+### Theme-Level Configuration
+
+> [Learn more about creating themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
+
+Configuration for modules can be handled at the theme level. This allows you to override a module's default configuration depending on your theme. Configuration for modules should be added within a `modules` object. The key for your module's configuration should reflect the module's private name.
+
+###### ./src/themes/myTheme.js
+
+```js
+export default {
+    'modules': {
+        'Accordion': {
+            'name': 'accordion',
+            'color': 'blue',
+            ...
+        }
+    }
+}
+```
+
+...Accordions will now have a `color` value of `blue` in their configuration, overriding the default value of `red`.
+
+### Project-Level Configuration
+
+It's possible to have a top-level configuration file (to be treated as the "app" or "project" level configuration). Should you need to provide configuration for a module that takes precedence over all themes, you can control it here. As with theme-level configuration, configuration for modules should exist within a `modules` object, which in turn exists within a `ui` object (this is to make it clear that `modules` refers to the UI of your project, otherwise it could be confused for things like node modules, as 'module' is a fairly generic term).
+
+###### ./app.json
+
+```js
+{
+    "ui": {
+        "modules": {
+            "Accordion": {
+                "name": "accordion",
+                "color": "green",
+                ...
+            }
+        }
+    }
+}
+```
+
+...Accordions will now have a `color` value of `green` in their configuration, overriding the theme's value of `blue`.
+
+## Utilising Project Theme
+
+> [Learn more about themes when using Synergy](https://github.com/One-Nexus/Synergy/wiki/Themes)
+
+If your project has a theme (or a global object containing properties to share between Synergy modules), you can expose it to your module's configuration. Your configuration should exist as a JavaScript function that returns the configuration object. The function should expose a `theme` argument ([learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#javascript)).
+
+###### modules/Accordion/config.js
+
+```js
+export default (theme) => ({
+    'name': 'accordion',
+    'color': theme.colors.primary
+    ...
+});
+```
+
+> See the [`Synergy.theme()` method](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme) to learn how to expose your theme to your modules
+
+If you use JSON for configuration (or want to access configuration in Sass), all values must be hard-coded. You can, however, dynamically generate JSON configuration files from JavaScript (which can then be imported into Sass), should you need configuration to exist statically as JSON. See the [Generate JSON Config From JavaScript](#generate-json-config-from-javascript) section of this page.
+
+## Apply Cosmetic Styles Via Configuration
 
 > See the [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) article for more information
 
@@ -268,74 +358,6 @@ export default () => ({
 
 This apparent contamination of concerns (mixing CSS properties with non-CSS properties) may seem confusing/unintuitive at first, but the rationale is that keeping all configurable aspects of a module in one place is a concern of greater importance than keeping cosmetic and layout CSS properties of a module in the same place. For more information see the [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) article.
 
-## Configuration Levels
-
-There are three layers of configuration from which your modules can receive properties, with the highest (third) level taking precedence:
-
-1. Module-level configuration
-2. Theme-level configuration
-3. Project-level configuration
-
-Project-level configuration will trump theme-level configuration which will trump module-level configuration. This is to allow for overriding module properties at either the theme and/or project level.
-
-### Module-Level Configuration
-
-This is essentially a module's default configuration. Changing a value at this level will affect all instances of the module, and is handled via the module's [configuration realm](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration).
-
-###### ./src/modules/accordion/config.js
-
-```js
-export default () => ({
-    'name': 'accordion',
-    'color': 'red',
-    ...
-});
-```
-
-### Theme-Level Configuration
-
-> [Learn more about creating themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
-
-Configuration for modules can be handled at the theme level. This allows you to override a module's default configuration depending on your theme. Configuration for modules should be added within a `modules` object. The key for your module's configuration should reflect the module's private name.
-
-###### ./src/themes/myTheme.js
-
-```js
-export default {
-    'modules': {
-        'Accordion': {
-            'name': 'accordion',
-            'color': 'blue',
-            ...
-        }
-    }
-}
-```
-
-...Accordions will now have a `color` value of `blue` in their configuration, overriding the default value of `red`.
-
-### Project-Level Configuration
-
-It's possible to have a top-level configuration file (to be treated as the "app" or "project" level configuration). Should you need to provide configuration for a module that takes precedence over all themes, you can control it here. As with theme-level configuration, configuration for modules should exist within a `modules` object, which in turn exists within a `ui` object (this is to make it clear that `modules` refers to the UI of your project, otherwise it could be confused for things like node modules, as 'module' is a fairly generic term).
-
-###### ./app.json
-
-```js
-{
-    "ui": {
-        "modules": {
-            "Accordion": {
-                "name": "accordion",
-                "color": "green",
-                ...
-            }
-        }
-    }
-}
-```
-
-...Accordions will now have a `color` value of `green` in their configuration, overriding the theme's value of `blue`.
-
 ## Generate JSON Config Using Node.js
 
-If you're using Sass, you can still use JavaScript to handle your modules' configuration. One-Nexus provides a tool called [`generate-JSON-config`](https://github.com/One-Nexus/generate-JSON-config/wiki), which essentially generates JSON files for your modules at compile time which can then be imported by your modules' Sass files. This allows you to harness the power of [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) whilst still being able to use Sass with a good Developer Experience.
+If you're using Sass, you can still use JavaScript to handle your modules' configuration. One-Nexus provides a tool called [`generate-JSON-config`](https://github.com/One-Nexus/generate-JSON-config/wiki), which essentially generates JSON files for your modules at compile time which can then be imported by your modules' Sass files. This allows you to harness the power of [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) whilst still being able to use Sass without compromising on Developer Experience.
