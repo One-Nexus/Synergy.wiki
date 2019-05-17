@@ -1,5 +1,10 @@
 One of the most powerful features of Synergy is the ability to create themes. Themes are used to create distinctly separate UI's using a combination of modules and custom configuration, without modifying any source code.
 
+* [Single Theme/Globals Object](#single-themeglobals-object)
+* [Creating a Theme](#creating-a-theme)
+* [Overriding Modules](#overriding-modules)
+* [Using a Theme](#using-a-theme)
+
 ## Single Theme/Globals Object
 
 Even if your project doesn't have multiple "themes" per se, it's likely you may still require the ability to share common properties between your modules (for things like colors and font-sizes). Synergy still views this collection of properties as a theme. And even if you do utilise multiple themes, you may still wish to have a single foundation theme on which further themes should be based off. This is so you can have a common set of properties shared by all themes, without having to duplicate them.
