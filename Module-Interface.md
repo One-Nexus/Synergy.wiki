@@ -8,8 +8,6 @@ The module's interface is imported by the project, and, along with it, all of th
 
 #### Example Interface
 
-> [See the full example](#TODO)
-
 ```
 |-- modules
 |   |-- accordion

@@ -152,7 +152,7 @@ Isolating the configurable styles from `styles.js` and moving them to `configura
 ###### modules/accordion/assets/configuration.js
 
 ```js
-export default theme => ({
+export default (theme) => ({
     'name': 'accordion',
 
     title: {

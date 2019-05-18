@@ -269,7 +269,7 @@ const config = (theme) => ({
 
 If using Sass to style your Synergy modules, your module can also exist in the configuration realm as a Sass map.
 
-> You can alternatively import your configuration into your module's Sass file in JSON format ([learn more](#TODO))
+> You can alternatively import your configuration into your module's Sass file in JSON format ([learn more](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy#creating-a-sass-module))
 
 * The map should contain a `name` key whose value is the name of the module
 
@@ -480,7 +480,7 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 * Styles should exist as a function
     * The `element` argument will be the DOM node of the module
     * The `config` argument will be the module's configuration object
-    * The `globals` argument will be an object defined either by the [`module interface`](#interface) or the `Window` Object ([learn more](#TODO))
+    * The `globals` argument will be an object defined either by the [`module interface`](#interface) or the `Window` Object ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes#globals-parameter))
 * The function should return an object containing your module's styles
 
 ```js

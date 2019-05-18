@@ -24,7 +24,7 @@ Synergy recommends keeping your themes inside a `themes` directory that exists a
 |   |   ...
 ```
 
-As a theme should contain no logic and just raw values, it's recommended to use a JSON file for your theme, though you can also use standard JavaScript if you [require more flexibility](#accessing-globalsself-from-within-theme).
+As a theme should ideally contain no logic and just raw values, it's recommended to use a JSON file for your theme, though you can also use standard JavaScript if you [require more flexibility](#accessing-globalsself-from-within-theme).
 
 ###### themes/myTheme.json
 
@@ -64,7 +64,7 @@ You can also keep your theme's properties under a top-level `theme` key:
 * If a theme/globals object exists it can be supplied as an argument to the [configuration function](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#javascript) and utilised in the configuration
 
 ```js
-export default theme => ({
+export default (theme) => ({
     'name': 'accordion',
     'color': 'blue',
 
@@ -85,19 +85,17 @@ You may find yourself wanting to use properties in your theme that are defined i
 
 ```js
 {
-    "theme": {
-        "name": "myTheme",
-        "colors": {
-            "primary": "#005DFF",
-            ...
-        },
-        "modules": {
-            "Accordion": {
-                "color": "I want to use the `primary` color here..."
-            }
-        },
+    "name": "myTheme",
+    "colors": {
+        "primary": "#005DFF",
         ...
-    }
+    },
+    "modules": {
+        "Accordion": {
+            "color": "I want to use the `primary` color here..."
+        }
+    },
+    ...
 }
 ```
 
@@ -106,7 +104,7 @@ You may find yourself wanting to use properties in your theme that are defined i
 ###### themes/myTheme.js
 
 ```js
-export default theme => ({
+export default (theme) => ({
     "colors": {
         "brand": {
             "primary": "#005DFF",
@@ -119,6 +117,7 @@ export default theme => ({
         }
     },
     ...
+});
 ```
 
 `theme` will also contain values merged from the `globals` argument passed to [`Synergy.theme()`](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme).
@@ -131,20 +130,18 @@ You can override a module's default configuration by creating a `modules` object
 
 ```js
 {
-    "theme": {
-        "name": "myTheme",
-        "colors": {
-            "primary": "#005DFF",
-        },
-        "modules": {
-            // Theme-level Accordion properties
-            "Accordion": {
-                "color": "red"
-                ...
-            }
-        },
-        ...
-    }
+    "name": "myTheme",
+    "colors": {
+        "primary": "#005DFF",
+    },
+    "modules": {
+        // Theme-level Accordion properties
+        "Accordion": {
+            "color": "red"
+            ...
+        }
+    },
+    ...
 }
 ```
 
@@ -152,12 +149,12 @@ You can override a module's default configuration by creating a `modules` object
 
 ## Using a Theme
 
-> [View a minimal working example of a Synergy theme](#TODO)
+> [View a minimal working example of a projecting using Synergy themes](#TODO)
 
 Several things need to occur for a theme to work, which can be handled automatically with the [`Synergy.theme()` method](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme).
 
 * Create a new config object for your module, merging the default and custom/theme values
-    * [`Synergy.config()`](#TODO) can used for deeply merging a module's default configuration with custom configuration
+    * [`Synergy.config()`](https://github.com/One-Nexus/Synergy/wiki/Environmental-Variables) can used for deeply merging a module's default configuration with custom configuration
 * Assign the new config object to the `config` property of `Accordion` and subsequently assign `Accordion` to `window`
 
 ```js
@@ -171,7 +168,7 @@ window.Accordion = Object.assign(Accordion, {
 });
 ```
 
-Now when you create a module using [`<Module>`](#TODO) and pass `Accordion` to the `name` prop, it will retreive the configuration from `window.Accordion.config`.
+Now wherever you subsequently use `<Accordion>`, it will retreive the configuration from `window.Accordion.config`.
 
 ### Synergy.theme()
 
@@ -181,7 +178,7 @@ The above tasks can be acted upon all of your modules at once by using the `Syne
 Synergy.theme(modules, theme, globals, trump)
 ```
 
-* It's recommended to export all of your modules in a single file so they can be imported all at once
+> It's recommended to export all of your modules in a single file so they can be imported all at once
 
 ```js
 import modules from './modules';
@@ -214,7 +211,7 @@ Synergy.theme(modules, theme);
         <tr>
             <td><a href="#globals-parameter"><code>[globals]</code></a></td>
             <td><code>Object</code></td>
-            <td>[optional] A `globals` object which will be merged with `theme`</td>
+            <td>A <code>globals</code> object which will be merged with `theme`</td>
         </tr>
         <tr>
             <td><code>[trump]</code></td>
@@ -231,7 +228,7 @@ Synergy.theme(modules, theme);
 This object is also useful for storing common tools/utilities and helper functions for your modules.
 
 ```js
-import modules from './modules/index.js';
+import modules from './modules';
 
 const globals = {
     colors: {

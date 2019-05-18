@@ -2,7 +2,7 @@
 * [Configuration Levels](#configuration-levels)
 * [Utilising Project Theme](#utilising-project-theme)
 * [Apply Cosmetic Styles Via Configuration](#apply-cosmetic-styles-via-configuration)
-* [Generate JSON Config From JavaScript](#generate-json-config-from-javascript)
+* [Generate JSON Config Using Node.js](#generate-json-config-using-nodejs)
 
 ## Overview
 
@@ -171,7 +171,7 @@ export default () => ({
 })
 ```
 
-Or alternatively by prepending the key with `_` which is the default [component glue](#TODO):
+Or alternatively by prepending the key with `_` which is the default [component glue](https://github.com/One-Nexus/Synergy/wiki/Environmental-Variables):
 
 ```js
 export default () => ({
@@ -252,7 +252,7 @@ export default () => ({
 })
 ```
 
-Or alternatively by prepending the key with `-` which is the default [modifier glue](#TODO):
+Or alternatively by prepending the key with `-` which is the default [modifier glue](https://github.com/One-Nexus/Synergy/wiki/Environmental-Variables):
 
 ```js
 export default () => ({

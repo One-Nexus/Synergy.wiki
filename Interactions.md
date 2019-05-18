@@ -77,8 +77,33 @@ export default Accordion;
 
 Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for manipulating modules, and adds the following methods to the Element and NodeList prototypes:
 
-* [.getComponent()](#TODO)
-* [...TODO](#TODO)
+* [.add()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
+* [.addModifier()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
+* [.component()](https://github.com/One-Nexus/sQuery/wiki/.component())
+* [.components()](https://github.com/One-Nexus/sQuery/wiki/.component())
+* [.find()](https://github.com/One-Nexus/sQuery/wiki/.find())
+* [.getComponent()](https://github.com/One-Nexus/sQuery/wiki/.getComponent())
+* [.getComponents()](https://github.com/One-Nexus/sQuery/wiki/.getComponents())
+* [.getModifiers()](https://github.com/One-Nexus/sQuery/wiki/.getModifiers())
+* [.getModules()](https://github.com/One-Nexus/sQuery/wiki/.getModules())
+* [.getSubComponent()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponent())
+* [.getSubComponents()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponents())
+* [.has()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
+* [.hasModifier()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
+* [.is()](https://github.com/One-Nexus/sQuery/wiki/.is())
+* [.isComponent()](https://github.com/One-Nexus/sQuery/wiki/.isComponent())
+* [.isModule()](https://github.com/One-Nexus/sQuery/wiki/.isModule())
+* [.modifier()](https://github.com/One-Nexus/sQuery/wiki/.modifier())
+* [.module()](https://github.com/One-Nexus/sQuery/wiki/.module())
+* [.modules()](https://github.com/One-Nexus/sQuery/wiki/.module())
+* [.parent()](https://github.com/One-Nexus/sQuery/wiki/.parent())
+* [.remove()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
+* [.removeModifier()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
+* [.setComponent()](https://github.com/One-Nexus/sQuery/wiki/.setComponent())
+* [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
+* [.subComponents()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
+* [.toggleModifier()](https://github.com/One-Nexus/sQuery/wiki/.toggleModifier())
+* [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
 
 ###### Example
 

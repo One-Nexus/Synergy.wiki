@@ -13,7 +13,7 @@ Synergy Modules are broken up into the following realms:
 
 In Synergy, a module can be represented in each realm. A Synergy Module may resemble the following structure, taking each realm into account:
 
-> [Learn more about module architecture](#TODO)
+> [Learn more about module architecture](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module#separate-the-realms)
 
 ```
 |-- modules
@@ -89,7 +89,7 @@ Some common modules for a web app might include:
     </tbody>
 </table>
 
-If your list of modules becomes too much, it may be worth considering looking at ways to [categorise them](#TODO).
+If your list of modules becomes too much, it may be worth considering looking at ways to [categorise them](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#2-project-architecture).
 
 > [View a complete example of a module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module)
 
@@ -136,14 +136,14 @@ A component can be thought of as a 'sub-module' of a main parent module. A compo
 
 A Sub-Component is an element that has a direct relationship to a parent Component or parent Sub-Component.
 
-* [Sub-Components and Configuration](#TODO)
-* [Sub-Components and Interactions](#TODO)
-* [Sub-Components and Styling](#TODO)
-* [Sub-Components and Interfaces](#TODO)
+* [Sub-Components and Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#sub-components-1)
+* [Sub-Components and Interactions](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#componentssub-components)
+* [Sub-Components and Styling](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#sub-components-4)
+* [Sub-Components and Interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#sub-components-5)
 
 #### Example
 
-Consider the following [module interface](#TODO):
+Consider the following [module interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface):
 
 ```xml
 <Module name='header'>

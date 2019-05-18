@@ -36,7 +36,7 @@ Synergy recommends adding all of your module styles to a function exported by a 
 * Styles should exist as a function
     * The `element` argument will be the DOM node of the module
     * The `config` argument will be the module's configuration object
-    * The `globals` argument will be an object defined either by the [`module interface`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface) or the `Window` Object ([learn more](#TODO))
+    * The `globals` argument will be an object defined either by the [`module interface`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface) or the `Window` Object ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes#globals-parameter))
 * The function should return an object containing your module's styles
 
 ```js
