@@ -171,7 +171,7 @@ export default () => ({
 })
 ```
 
-Or alternatively by prepending the key with `_` which is the default [component glue](https://github.com/One-Nexus/Synergy/wiki/Environmental-Variables):
+Or alternatively by prepending the key with `_` which is the default [component glue](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables):
 
 ```js
 export default () => ({
@@ -252,7 +252,7 @@ export default () => ({
 })
 ```
 
-Or alternatively by prepending the key with `-` which is the default [modifier glue](https://github.com/One-Nexus/Synergy/wiki/Environmental-Variables):
+Or alternatively by prepending the key with `-` which is the default [modifier glue](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables):
 
 ```js
 export default () => ({

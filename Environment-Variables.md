@@ -54,3 +54,7 @@ In order to be able to deeply merge configuration objects, Synergy exposes a uti
 ```js
 Synergy.config(someObject, someOtherObject);
 ```
+
+## Passing Environment Variables to Sass
+
+If you use Sass for styling instead of JavaScript, see the [Using-Sass-With-Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy#environment-variables) page for more information on how to pass environment variables to the Sass realm.

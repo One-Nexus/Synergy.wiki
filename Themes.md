@@ -154,7 +154,7 @@ You can override a module's default configuration by creating a `modules` object
 Several things need to occur for a theme to work, which can be handled automatically with the [`Synergy.theme()` method](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme).
 
 * Create a new config object for your module, merging the default and custom/theme values
-    * [`Synergy.config()`](https://github.com/One-Nexus/Synergy/wiki/Environmental-Variables) can used for deeply merging a module's default configuration with custom configuration
+    * [`Synergy.config()`](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables) can used for deeply merging a module's default configuration with custom configuration
 * Assign the new config object to the `config` property of `Accordion` and subsequently assign `Accordion` to `window`
 
 ```js
@@ -175,7 +175,7 @@ Now wherever you subsequently use `<Accordion>`, it will retreive the configurat
 The above tasks can be acted upon all of your modules at once by using the `Synergy.theme()` method.
 
 ```js
-Synergy.theme(modules, theme, globals, trump)
+Synergy.theme(modules, theme, globals, app)
 ```
 
 > It's recommended to export all of your modules in a single file so they can be imported all at once
@@ -214,9 +214,9 @@ Synergy.theme(modules, theme);
             <td>A <code>globals</code> object which will be merged with `theme`</td>
         </tr>
         <tr>
-            <td><code>[trump]</code></td>
+            <td><a href="#app-parameter"><code>[app]</code></a></td>
             <td><code>Object</code></td>
-            <td>An object of configuration properties to take precedence over all themes (<a href="https://github.com/One-Nexus/Synergy/wiki/Module-Configuration#project-level-configuration">project-level configuration</a>)</td>
+            <td>An object to act as your project's highest level configuration (<a href="https://github.com/One-Nexus/Synergy/wiki/Module-Configuration#project-level-configuration">project-level configuration</a>)</td>
         </tr>
     </tbody>
 </table>
@@ -266,3 +266,58 @@ export default (element, config, theme) => ({
     'font-size': ui.sizes.small
 })
 ```
+
+##### `app` Parameter
+
+This parameter can be used to pass theme options to override all themes, as well as set [environment variables](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables) for Synergy. It is recommended to have a project/app level `json` file in which you can keep such properties (e.g. `app.json`/`Synergy.json`).
+
+###### Pass Theme Options
+
+> Pass your properties under a `theme` key to override all themes
+
+```js
+{
+    ...,
+    "theme": {
+        "colors": {
+            ...
+        },
+        "modules": {
+            "Accordion": {
+                ...
+            },
+            ...
+        }
+    }
+}
+```
+
+###### Set Environment Variables
+
+> Override the below [environment variables](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables) by passing them to either an `options` or `Synergy` object
+
+```js
+{
+    ...,
+    "options": {
+        "componentGlue": "__",
+        "modifierGlue": "--",
+        "css-class-props": ["object"]
+    }
+}
+```
+
+...or:
+
+```js
+{
+    ...,
+    "Synergy": {
+        "componentGlue": "__",
+        "modifierGlue": "--",
+        "css-class-props": ["object"]
+    }
+}
+```
+
+> These values can also be [passed to the Sass realm](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy#environment-variables)
