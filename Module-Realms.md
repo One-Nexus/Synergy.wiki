@@ -9,9 +9,9 @@ In Synergy, a module can be represented in each realm. A Synergy Module may rese
 
 ```
 |-- modules
-|   |-- accordion
+|   |-- Accordion
 |   |   |-- interface.jsx
-|   |   |-- configuration.json
+|   |   |-- config.json
 |   |   |-- interactions.js
 |   |   |-- styles.scss
 ```

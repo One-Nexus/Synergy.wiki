@@ -60,7 +60,7 @@ Taking an `Accordion` module as an example, the project may resemble the followi
 |-- modules
 |   |-- Accordion
 |   |   |-- Accordion.jsx
-|   |   |-- configuration.js
+|   |   |-- config.js
 |   |   |-- interactions.js
 |   |   |-- styles.scss
 |-- app.scss
@@ -96,9 +96,9 @@ import './app.scss';
 
 > [Learn more about configuring a module with Cell](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 
-When using Sass, you will either have to duplicate any required configuration in the module's Sass file, or use [JavaScript/JSON configuration](#todo) for your modules.
+When using Sass, you will either have to duplicate any required configuration in the module's Sass file, or use [JavaScript/JSON configuration](#todo) for your modules:
 
-###### modules/Accordion/configuration.js
+###### modules/Accordion/config.js
 
 ```js
 export default (theme) => ({
@@ -110,13 +110,13 @@ export default (theme) => ({
 
 ###### modules/Accordion/styles.scss
 
-> [Ensure your Sass compiler is setup to allow JavaScript/JSON imports](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration)
+> [Ensure your Sass compiler is setup to allow JavaScript/JSON imports](#TODO)
 
 * Use the [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) utility function to retrieve configuration values
 
 ```scss
 // configuration will now exist under the `$config` variable
-@import 'configuration.js';
+@import 'config.js';
 
 @include module {
     @if this('someOption') {
@@ -143,7 +143,7 @@ This is really only useful if you have a single CSS file for your app and includ
 
 ```scss
 // default configuration will now exist under the `$config` variable
-@import 'configuration.js';
+@import 'config.js';
 
 @mixin Accordion($custom: ()) {
     // merge default and custom configuration
@@ -170,81 +170,9 @@ This is really only useful if you have a single CSS file for your app and includ
 
 > [Learn more about Synergy themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
 
-If you use themes in conjunction with JavaScript for your module's configuration, your configuration can exist as a function that accepts a `theme` argument, exposing your theme to your module's configuration. In addition to this, your theme can also be exposed to Sass (accessible by calling the `$theme` variable in Sass).
+If you use themes in conjunction with JavaScript/JSON for your module's configuration, your configuration can exist as a function that accepts a `theme` argument, exposing your theme to your module's configuration, or it can exist as a plain object. In addition to this, your theme can also be exposed to Sass (accessible by calling the `$theme` variable in Sass).
 
-Themes can exist either as JSON or JavaScript files. If your theme exists as a JavaScript file, it must export either an object or a function that returns an object. If exporting a function, the function can accept a single argument to act as a [foundation theme](#TODO) on which subsequent themes will be based off (this is to avoid having to duplicate common properties between themes, whilst allowing you to use those properties' values in themes themselves).
-
-> See the [Synergy-Sass-Importer wiki](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki) for full documentation
-
-###### modules/Accordion/config.js
-
-```js
-export default (theme) => ({
-    'name': 'accordion',
-    'someOption': theme.someProperty || false,
-    ...
-});
-```
-
-###### modules/Accordion/styles.scss
-
-```scss
-@import 'config.js';
-
-@include module {
-    @debug this('someOption'); // keep reading to see how this should output `true`
-    ...
-}
-```
-
-###### foundation.js
-
-> Unlike configuration and themes, your foundation file (if you use one) must export a plain JavaScript object (i.e not a function)
-
-```js
-export default {
-    someProperty: false,
-    colors: {
-        primary: 'red',
-        secondary: 'blue'
-    },
-    sizes: {
-        primary: '12px',
-        secondary: '16px'
-    }
-};
-```
-
-###### themes/myTheme.js
-
-> Inside your theme file, the `theme` argument can be used to pass foundation and theme values within the theme itself, by ensuring properties are added as a function that returns the desired value ([learn more](#theme-as-a-function))
-
-```js
-export default (theme) => ({
-    someProperty: true,
-    colors: {
-        secondary: 'green'
-    },
-    someNewThing: {
-        someProperty: () => theme.colors.primary // 'red'
-    },
-    modules: {
-        // Module configuration can be overwritten by themes (see - https://git.io/fjBww)
-        Accordion: {
-            'color': () => theme.colors.secondary // 'green',
-            'font-size': () => theme.sizes.primary // '12px',
-            'font-weight': 'bold' // static values do not need to be passed as functions
-        }
-    }
-    ...
-});
-```
-
-### Ensuring Theme Values Are Exposed To Sass
-
-If using themes, some setup to your local environment is required to ensure Node exposes your themes to Sass (as well as to ensure hot-reloading works properly, if you use hot-reloading).
-
-> See the [Passing Themes to Sass Through Node](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki/Passing-Themes-to-Sass-Through-Node) page of the Synergy-Sass-Importer wiki.
+Synergy uses [Synergy-Sass-Importer](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki) for handling JavaScript/JSON imports in Sass. Please see the [Synergy-Sass-Importer wiki]((https://github.com/One-Nexus/Synergy-Sass-Importer/wiki)) for documentation on using themes with Synergy and Sass.
 
 ## Environment Variables
 
@@ -294,4 +222,4 @@ export default function(env) {
 
 ### Using Synergy-Sass-Importer
 
-> See the [`CAST_TO_SASS`](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki/Passing-Themes-to-Sass-Through-Node#CAST_TO_SASS) option of Synergy-Sass-Importer
+> See the [`APP`](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki/Passing-Themes-to-Sass-Through-Node#APP) option of Synergy-Sass-Importer

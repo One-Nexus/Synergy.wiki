@@ -26,14 +26,14 @@ An interaction is really just a function that updates the DOM based on some user
 
 ```
 |-- modules
-|   |-- accordion
+|   |-- Accordion
 |   |   |-- accordion.jsx
-|   |   |-- configuration.js
+|   |   |-- config.js
 |   |   |-- interactions.js
 |   |   |-- styles.js
 ```
 
-###### modules/accordion/interactions.js
+###### modules/Accordion/interactions.js
 
 ```js
 export default {
@@ -49,7 +49,7 @@ export default {
 }
 ```
 
-###### modules/accordion/accordion.jsx
+###### modules/Accordion/accordion.jsx
 
 * interactions can be added to events such as `onClick` ([learn more](https://reactjs.org/docs/handling-events.html))
 

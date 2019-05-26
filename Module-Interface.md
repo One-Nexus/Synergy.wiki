@@ -10,18 +10,18 @@ The module's interface is imported by the project, and, along with it, all of th
 
 ```
 |-- modules
-|   |-- accordion
+|   |-- Accordion
 |   |   |-- assets
-|   |   |   |-- configuration.json
+|   |   |   |-- config.json
 |   |   |   |-- interactions.js
 |   |   |   |-- styles.scss
 |   |   |-- accordion.jsx
 ```
 
-###### modules/accordion/accordion.jsx
+###### modules/Accordion/accordion.jsx
 
 ```jsx
-import config from './assets/configuration.js';
+import config from './assets/config.js';
 import styles from './assets/styles.js';
 import interactions from './assets/interactions.js';
 

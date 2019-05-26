@@ -57,9 +57,9 @@ The first thing to do is to separate the code into individual realms.
 
 ```
 |-- modules
-|   |-- accordion
+|   |-- Accordion
 |   |   |-- accordion.jsx
-|   |   |-- configuration.js
+|   |   |-- config.js
 |   |   |-- interactions.js
 |   |   |-- styles.js
 ```
@@ -70,15 +70,15 @@ An alternative approach might be structuring the accordion files like so:
 
 ```
 modules/
-|    |-- accordion/
+|    |-- Accordion/
 |    |    |-- assets/
 |    |    |    |-- interactions.js
-|    |    |    |-- configuration.js
+|    |    |    |-- config.js
 |    |    |    |-- styles.js
 |    |    |-- accordion.jsx
 ```
 
-###### modules/accordion/assets/configuration.js
+###### modules/Accordion/assets/config.js
 
 > [Learn more about module configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration)
 
@@ -92,7 +92,7 @@ export default () => ({
 })
 ```
 
-###### modules/accordion/assets/interactions.js
+###### modules/Accordion/assets/interactions.js
 
 > [Learn more about module interactions](https://github.com/One-Nexus/Synergy/wiki/Interactions)
 
@@ -106,7 +106,7 @@ export function toggle(event) {
 }
 ```
 
-###### modules/accordion/assets/styles.js
+###### modules/Accordion/assets/styles.js
 
 > [Learn more about module styles](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules)
 
@@ -147,9 +147,9 @@ export default (element, config) => {
 
 One of the main features of Synergy is the ability to dynamically retrieve CSS values from configuration and apply them to your module. This feature should be utilised to apply [cosmetic CSS properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties#the-separation) to your modules/components.
 
-Isolating the configurable styles from `styles.js` and moving them to `configuration.js` leaves us with:
+Isolating the configurable styles from `styles.js` and moving them to `config.js` leaves us with:
 
-###### modules/accordion/assets/configuration.js
+###### modules/Accordion/assets/config.js
 
 ```js
 export default (theme) => ({
@@ -176,7 +176,7 @@ export default (theme) => ({
 })
 ```
 
-###### modules/accordion/assets/styles.js
+###### modules/Accordion/assets/styles.js
 
 * Instead of returning an object we now instead return an array, and pass `config` as the first value
     * This essentially tells Synergy to retreive styles from configuration
@@ -216,10 +216,10 @@ This is the recommended method as it allows for the creation of [themes](https:/
 
 > See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
 
-###### modules/accordion/accordion.jsx
+###### modules/Accordion/accordion.jsx
 
 ```jsx
-import config from './assets/configuration.js';
+import config from './assets/config.js';
 import interactions from './assets/interactions.js';
 import styles from './assets/styles.js';
 
@@ -249,7 +249,7 @@ export default Accordion;
 * Assign the module to the `window` object before attempting to use it
 
 ```js
-import Accordion from './modules/accordion/accordion.jsx';
+import Accordion from './modules/Accordion/accordion.jsx';
 
 Object.assign(window, {
     Accordion
@@ -286,10 +286,10 @@ This method uses less magic and is more declarative, but is also more limiting (
 
 > See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
 
-###### modules/accordion/accordion.jsx
+###### modules/Accordion/accordion.jsx
 
 ```jsx
-import config from './configuration.js';
+import config from './config.js';
 import interactions from './interactions.js';
 import styles from './styles.js';
 
@@ -305,7 +305,7 @@ export default Accordion;
 ###### Usage
 
 ```js
-import Accordion from './modules/accordion/accordion.jsx';
+import Accordion from './modules/Accordion/accordion.jsx';
 
 const App = () => (
     <div>

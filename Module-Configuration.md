@@ -2,13 +2,12 @@
 * [Configuration Levels](#configuration-levels)
 * [Utilising Project Theme](#utilising-project-theme)
 * [Apply Cosmetic Styles Via Configuration](#apply-cosmetic-styles-via-configuration)
-* [Generate JSON Config Using Node.js](#generate-json-config-using-nodejs)
 
 ## Overview
 
 One of the most powerful aspects of Synergy is the ability to configure modules. Synergy allows you to to isolate and abstract all configurable aspects of your UI from the source code and have them stored as configuration, allowing you to modify and update your UI without having to touch any code.
 
-A module's configuration is controlled by the [`configuration realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration), typically as a separate `configuration.{js|json}` file.
+A module's configuration is controlled by the [`configuration realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration), typically as a separate `config.{js|json}` file.
 
 * [Learn more about JavaScript configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#javascript)
 * [Learn more about JSON configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#json)
@@ -29,7 +28,7 @@ Project-level configuration will trump theme-level configuration which will trum
 
 This is essentially a module's default configuration. Changing a value at this level will affect all instances of the module, and is handled via the module's [configuration realm](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration).
 
-###### ./src/modules/accordion/config.js
+###### ./src/modules/Accordion/config.js
 
 ```js
 export default () => ({
@@ -43,7 +42,7 @@ export default () => ({
 
 > [Learn more about creating themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
 
-Configuration for modules can be handled at the theme level. This allows you to override a module's default configuration depending on your theme. Configuration for modules should be added within a `modules` object. The key for your module's configuration should reflect the module's private name.
+Configuration for modules can be handled at the theme level. This allows you to override a module's default configuration depending on your theme. Configuration for modules should be added within a `modules` object. The key for your module's configuration should reflect the module's [private name](#TODO).
 
 ###### ./src/themes/myTheme.js
 
@@ -63,13 +62,13 @@ export default {
 
 ### Project-Level Configuration
 
-It's possible to have a top-level configuration file (to be treated as the "app" or "project" level configuration). Should you need to provide configuration for a module that takes precedence over all themes, you can control it here. As with theme-level configuration, configuration for modules should exist within a `modules` object, which in turn exists within a `ui` object (this is to make it clear that `modules` refers to the UI of your project, otherwise it could be confused for things like node modules, as 'module' is a fairly generic term).
+It's possible to have a top-level configuration file (to be treated as the "app" or "project" level configuration). Should you need to provide configuration for a module that takes precedence over all themes, you can control it here. As with theme-level configuration, configuration for modules should exist within a `modules` object, which in turn exists within a `theme` object (this is to make it clear that `modules` refers to the theme of your project, otherwise it could be confused for things like node modules, as 'module' is a fairly generic term).
 
 ###### ./app.json
 
 ```js
 {
-    "ui": {
+    "theme": {
         "modules": {
             "Accordion": {
                 "name": "accordion",
@@ -101,7 +100,9 @@ export default (theme) => ({
 
 > See the [`Synergy.theme()` method](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme) to learn how to expose your theme to your modules
 
-If you use JSON for configuration (or want to access configuration in Sass), all values must be hard-coded. You can, however, dynamically generate JSON configuration files from JavaScript (which can then be imported into Sass), should you need configuration to exist statically as JSON. See the [Generate JSON Config From JavaScript](#generate-json-config-from-javascript) section of this page.
+### Using Themes with Sass
+
+If you use Sass, please see the [`Themes` section of the `Using Sass With Synergy` page](#TODO).
 
 ## Apply Cosmetic Styles Via Configuration
 
@@ -119,7 +120,7 @@ CSS can be retrieved from configuration and automatically applied to your module
 
 ### Pass Cosmetic Styles to Modules
 
-###### modules/button/assets/configuration.js
+###### modules/button/assets/config.js
 
 > [Learn more about the configuration realm](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
 
@@ -141,7 +142,7 @@ export default () => ({
 
 * Pass configuration/CSS for a component to a key named after your component (e.g. `panel`); if Synergy can find a corresponding component within the module the styles will be applied
 
-###### modules/accordion/assets/configuration.js
+###### modules/Accordion/assets/config.js
 
 ```js
 export default () => ({
@@ -159,7 +160,7 @@ export default () => ({
 
 * You can be more explicit if you have concerns about conflicts, and pass configuration for a component to a key that resembles `component(foo)` where `foo` is the name of the component
 
-###### modules/accordion/assets/configuration.js
+###### modules/Accordion/assets/config.js
 
 ```js
 export default () => ({
@@ -193,7 +194,7 @@ export default () => ({
 
 > Caution: In the below example you could not also have `item` as a Component of `header` as Synergy wouldn't know whether `item` should be treated as a Component of the `header` Module or a Sub-Component of the `navigation` Component; if both exist, it will be treated as a Component of the `header` module
 
-###### modules/header/assets/configuration.js
+###### modules/header/assets/config.js
 
 ```js
 export default () => ({
@@ -213,7 +214,7 @@ export default () => ({
 
 * You can be more explicit if you have concerns about conflicts, and pass configuration for a sub-component to a key that resembles `sub-component(foo)` where `foo` is the name of the sub-component
 
-###### modules/accordion/assets/configuration.js
+###### modules/Accordion/assets/config.js
 
 ```js
 export default () => ({
@@ -234,7 +235,7 @@ export default () => ({
 * Pass configuration for a modifier to a key that resembles `modifier(foo)` where `foo` is the name of the modifier
 * Modifiers can be applied to components/sub-components
 
-###### modules/accordion/assets/configuration.js
+###### modules/Accordion/assets/config.js
 
 ```js
 export default () => ({
@@ -357,7 +358,3 @@ export default () => ({
 ```
 
 This apparent contamination of concerns (mixing CSS properties with non-CSS properties) may seem confusing/unintuitive at first, but the rationale is that keeping all configurable aspects of a module in one place is a concern of greater importance than keeping cosmetic and layout CSS properties of a module in the same place. For more information see the [CSS at Scale: Cosmetic vs Layout Properties](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/CSS-at-Scale:-Cosmetic-vs-Layout-Properties) article.
-
-## Generate JSON Config Using Node.js
-
-If you're using Sass, you can still use JavaScript to handle your modules' configuration. One-Nexus provides a tool called [`generate-JSON-config`](https://github.com/One-Nexus/generate-JSON-config/wiki), which essentially generates JSON files for your modules at compile time which can then be imported by your modules' Sass files. This allows you to harness the power of [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) whilst still being able to use Sass without compromising on Developer Experience.

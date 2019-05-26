@@ -26,4 +26,4 @@ import '@onenexus/synergy';
 
 If using Sass, you will need to configure your compiler to use [`sass-json-importer`](https://github.com/One-Nexus/sass-json-importer).
 
-> See the [JSON Configuration](https://github.com/One-Nexus/Cell/wiki/JSON-Configuration#setup) page of the [Cell wiki](https://github.com/One-Nexus/Cell/wiki) for setup instructions
+> See the [JSON Configuration](#TODO) for setup instructions

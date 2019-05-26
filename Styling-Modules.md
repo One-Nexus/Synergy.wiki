@@ -22,14 +22,14 @@ Synergy recommends adding all of your module styles to a function exported by a 
 
 ```
 |-- modules
-|   |-- accordion
+|   |-- Accordion
 |   |   |-- accordion.jsx
-|   |   |-- configuration.js
+|   |   |-- config.js
 |   |   |-- interactions.js
 |   |   |-- styles.js
 ```
 
-###### modules/accordion/styles.js
+###### modules/Accordion/styles.js
 
 > See the [Modules Realms](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles) page for more information about the Styles realm
 
@@ -61,7 +61,7 @@ const styles = (element, config, globals) => ({
 export default styles;
 ```
 
-###### modules/accordion/accordion.jsx
+###### modules/Accordion/accordion.jsx
 
 * Styles should be passed to the `styles` prop of the module
 
@@ -149,7 +149,7 @@ window.globals = {
 }
 ```
 
-###### modules/accordion/accordion.jsx
+###### modules/Accordion/accordion.jsx
 
 ```jsx
 const Accordion = ({ panels }) => (
@@ -159,7 +159,7 @@ const Accordion = ({ panels }) => (
 );
 ```
 
-###### modules/accordion/styles.js
+###### modules/Accordion/styles.js
 
 ```js
 const styles = (element, config, globals) => ({
@@ -180,7 +180,7 @@ window.ui = {
 }
 ```
 
-###### modules/accordion/styles.js
+###### modules/Accordion/styles.js
 
 * The `globals` argument will now be `window.ui`
 

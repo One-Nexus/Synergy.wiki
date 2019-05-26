@@ -13,6 +13,8 @@ This "foundation" can exist as either a JSON file, a JavaScript object or a Java
 
 ## Creating a Theme
 
+Themes can exist either as JSON or JavaScript files. If your theme exists as a JavaScript file, it must export either an object or a function that returns an object [learn more](#TODO). If exporting a function, the function can accept a single argument to act as a [foundation theme](#TODO) on which subsequent themes will be based off (this is to avoid having to duplicate common properties between themes, whilst allowing you to use those properties' values in themes themselves).
+
 Synergy recommends keeping your themes inside a `themes` directory that exists alongside the `modules` directory.
 
 ```
@@ -56,7 +58,7 @@ You can also keep your theme's properties under a top-level `theme` key:
 }
 ```
 
-###### modules/Accordion/configuration.js
+###### modules/Accordion/config.js
 
 > [Learn more about Module Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration)
 
@@ -145,7 +147,7 @@ You can override a module's default configuration by creating a `modules` object
 }
 ```
 
-...the values used above will override the values in the original `modules/Accordion/configuration.js` file.
+...the values used above will override the values in the original `modules/Accordion/config.js` file.
 
 ## Using a Theme
 
