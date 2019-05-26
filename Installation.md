@@ -24,6 +24,6 @@ import '@onenexus/synergy';
 
 ## Sass Setup
 
-If using Sass, you will need to configure your compiler to use [`sass-json-importer`](https://github.com/One-Nexus/sass-json-importer).
+If using Sass, you will need to configure your compiler to use [`Synergy-Sass-Importer`](https://github.com/One-Nexus/Synergy-Sass-Importer).
 
-> See the [JSON Configuration](#TODO) for setup instructions
+> See the [Using Sass With Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page for more information

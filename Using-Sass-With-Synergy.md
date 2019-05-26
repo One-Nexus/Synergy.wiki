@@ -24,7 +24,7 @@ import layout from './layout.scss';
 
 ###### config.js
 
-> Learn more about using [JavaScript/JSON for configuration](#TODO)
+> Learn more about using [JavaScript/JSON for configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
 
 ```js
 export default (theme) => ({
@@ -96,7 +96,7 @@ import './app.scss';
 
 > [Learn more about configuring a module with Cell](https://github.com/One-Nexus/Cell/wiki/Module-Configuration)
 
-When using Sass, you will either have to duplicate any required configuration in the module's Sass file, or use [JavaScript/JSON configuration](#todo) for your modules:
+When using Sass, you will either have to duplicate any required configuration in the module's Sass file, or use [JavaScript/JSON configuration](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration) for your modules and import them into Sass:
 
 ###### modules/Accordion/config.js
 
@@ -110,7 +110,7 @@ export default (theme) => ({
 
 ###### modules/Accordion/styles.scss
 
-> [Ensure your Sass compiler is setup to allow JavaScript/JSON imports](#TODO)
+> [Ensure your Sass compiler is setup to allow JavaScript/JSON imports](https://github.com/One-Nexus/Cell/wiki/JavaScript-Configuration)
 
 * Use the [`this()`](https://github.com/One-Nexus/Cell/wiki/Utility-Functions#this) utility function to retrieve configuration values
 

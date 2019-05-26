@@ -42,14 +42,14 @@ export default () => ({
 
 > [Learn more about creating themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
 
-Configuration for modules can be handled at the theme level. This allows you to override a module's default configuration depending on your theme. Configuration for modules should be added within a `modules` object. The key for your module's configuration should reflect the module's [private name](#TODO).
+Configuration for modules can be handled at the theme level. This allows you to override a module's default configuration depending on your theme. Configuration for modules should be added within a `modules` object. The key for your module's configuration should reflect the module's private name (_not_ the value of the `name` property).
 
 ###### ./src/themes/myTheme.js
 
 ```js
 export default {
-    'modules': {
-        'Accordion': {
+    modules: {
+        Accordion: {
             'name': 'accordion',
             'color': 'blue',
             ...
@@ -102,7 +102,7 @@ export default (theme) => ({
 
 ### Using Themes with Sass
 
-If you use Sass, please see the [`Themes` section of the `Using Sass With Synergy` page](#TODO).
+If you use Sass, please see the [`Themes` section of the `Using Sass With Synergy` page](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy#themes).
 
 ## Apply Cosmetic Styles Via Configuration
 
