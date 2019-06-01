@@ -154,6 +154,7 @@ You can override a module's default configuration by creating a `modules` object
 Several things need to occur for a theme to work, which can be handled automatically with the [`Synergy.theme()` method](https://github.com/One-Nexus/Synergy/wiki/Themes#synergytheme).
 
 * Create a new config object for your module, merging the default and custom/theme values
+    * [The default configuration is accessed from the imported object](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module#magic-method) (e.g. `Accordion.config`)
     * [`Synergy.config()`](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables) can used for deeply merging a module's default configuration with custom configuration
 * Assign the new config object to the `config` property of `Accordion` and subsequently assign `Accordion` to `window`
 
@@ -161,7 +162,7 @@ Several things need to occur for a theme to work, which can be handled automatic
 import Accordion from './modules/Accordion/Accordion.jsx';
 import theme from './themes/myTheme.json';
 
-const AccordionConfig = Synergy.config(Accordion.defaults(theme), theme.modules.Accordion);
+const AccordionConfig = Synergy.config(Accordion.config(theme), theme.modules.Accordion);
 
 window.Accordion = Object.assign(Accordion, {
     config: AccordionConfig
