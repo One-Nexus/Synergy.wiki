@@ -218,13 +218,12 @@ Alone, each realm is of little use to anyone - it's only when they come together
 
 This is the recommended method as it allows for the creation of [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) and is generally more flexible and has more white magic.
 
-* Import the configuration, interactions and styles (if using JavaScript for styles) into the interface (`accordion.jsx`)
+* Import the configuration, interactions and styles into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
-* Assign each individual interaction to the functional component object (the [Spread Syntac](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) is useful for this)
-* Assign the styles to a `styles` property attached to the functional component object
-* Assign the config to a `config` property attached to the functional component object
 * Assign a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
+* Assign the config to a `config` property attached to the functional component object
+* Assign the styles to a `styles` property attached to the functional component object
 
 > See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
 
@@ -232,13 +231,13 @@ This is the recommended method as it allows for the creation of [themes](https:/
 
 ```jsx
 import config from './assets/config.js';
-import interactions from './assets/interactions.js';
 import styles from './assets/styles.js';
+import interactions from './assets/interactions.js';
 
 const Accordion = ({ panels, ...props }) => (
     <Module {...props}>
-        {panels.map(({ title, content }, index) => (
-            <Component name='panel' key={index}>
+        {panels.map(({ title, content }) => (
+            <Component name='panel'>
                 <Component name='title' onClick={interactions.toggle}>
                     {title}
                 </Component>
@@ -249,13 +248,9 @@ const Accordion = ({ panels, ...props }) => (
     </Module>
 );
 
-Object.assign(Accordion, {
-    ...interactions, styles, config, defaultProps: {
-        name: 'Accordion'
-    }
-});
+Accordion.defaultProps = { name: 'Accordion' }
 
-export default Accordion;
+export default Object.assign(Accordion, { config, styles });
 ```
 
 * Assign the module to the `window` object before attempting to use it
