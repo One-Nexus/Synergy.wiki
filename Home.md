@@ -126,3 +126,18 @@ These are the main concerns of a UI module; Synergy allows you to work on each c
 > Synergy is ideal for creating presentational React components when using the [Container Component Pattern](https://reactpatterns.com/#container-component) ([learn more](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0))
 
 For more information see the [About Synergy](https://github.com/One-Nexus/Synergy/wiki/About-Synergy) page.
+
+<table>
+    <tr>
+        <td>
+            <a href="https://twitter.com/ESR360">
+                <img src="http://edmundreed.com/assets/images/twitter.gif" />
+            </a>
+        </td>
+        <td>
+            <a href="https://github.com/ESR360">
+                <img src="http://edmundreed.com/assets/images/github.gif" />
+            </a>
+        </td>
+    </tr>
+</table>
