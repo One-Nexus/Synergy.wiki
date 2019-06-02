@@ -218,6 +218,8 @@ Alone, each realm is of little use to anyone - it's only when they come together
 
 This is the recommended method as it allows for the creation of [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) and is generally more flexible and has more white magic.
 
+> Checkout [Synergy-Boilerplate](https://github.com/One-Nexus/Synergy-Boilerplate) for a working example
+
 * Import the configuration, interactions and styles into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)

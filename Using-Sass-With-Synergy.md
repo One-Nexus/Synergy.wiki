@@ -8,6 +8,8 @@ Synergy by default uses JavaScript to handle a module's styles ([learn more](htt
 * [Themes](#themes)
 * [Environment Variables](#environment-variables)
 
+> Checkout [Synergy-Boilerplate-Sass](https://github.com/One-Nexus/Synergy-Boilerplate-Sass) for a minimal working demo
+
 ## Importing Sass File Into The Interface
 
 The best way to inject your module's Sass styles into your app is by importing the module's Sass file into your [module's interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface), ensuring you have an appropriate loader (e.g. [Webpack's Sass Loader](https://github.com/webpack-contrib/sass-loader)).
