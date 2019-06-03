@@ -7,35 +7,40 @@ import React from 'react';
 import '@onenexus/synergy';
 
 const styles = () => ({
+    panel: {
+        'modifier(active)': {
+            title: {
+                'background': '#00FFB2',
+                'color': '#FFFFFF'
+            }
+        }
+    },
+
     title: {
-        'background': 'DodgerBlue',
+        'background': '#1E90FF',
+        'color': '#005A9C',
         'padding': '1em',
-        'color': '#444444',
         ':hover': {
-            'background': 'DeepSkyBlue',
-            'color': 'white'
-        },
-        'active': {
-            'background': 'LightSeaGreen',
-            'color': 'white'
+            'background': '#01BFFF',
+            'color': '#FFFFFF'
         }
     },
 
     content: content => ({
         'padding': '1em',
         'color': '#444444',
-        'display': content.parent('panel').modifier('active') ? 'block' : 'none',
+        'display': content.parent('panel').is('active') ? 'block' : 'none',
     })
 });
 
 const interactions = {
-    toggle: event => event.target.parent('panel').modifier('active', 'toggle');
+    toggle: event => event.target.parent('panel').toggleModifier('active')
 }
 
 const Accordion = ({ panels }) => (
     <Module name='accordion' styles={styles}>
-        {panels.map(({ title, content }, index) => (
-            <Component name='panel' key={index}>
+        {panels.map(({ title, content }) => (
+            <Component name='panel'>
                 <Component name='title' onClick={interactions.toggle}>
                     {title}
                 </Component>
