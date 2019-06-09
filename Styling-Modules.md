@@ -14,9 +14,13 @@ A module's styles are controlled by the [`style realm`](https://github.com/One-N
 
 > See the [Polymorph Wiki](https://github.com/One-Nexus/Lucid/wiki/Polymorph) for more information
 
+* [Overview](#overview)
 * [Adding Configuration](#adding-configuration)
+* [Utilising sQuery + ES6 Syntax](#utilising-squery-es6-syntax)
 * [`globals` Argument](#globals-argument)
 * [Isolating Configurable Properties](#isolating-configurable-properties)
+
+### Overview
 
 Synergy recommends adding all of your module styles to a function exported by a `styles.js` file, that would then be imported in the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface):
 
@@ -114,6 +118,57 @@ const styles = (element, config, globals) => ({
     'border-color': config.someConfigOption ? 'blue' : 'transparent',
     ...,
 });
+```
+
+### Utilising sQuery + ES6 Syntax
+
+Using the [sQuery getter methods](#todo) and JavaScript's ES6 syntax, you can utilise powerfully simple APIs to construct your module's styles:
+
+```js
+const styles = {
+  ...,
+
+  panel: panel => ({
+    // apply styles to `heading` component when `panel`
+    // component has `open` modifier
+    ...(panel.is('open') && {
+      heading: {
+        'background': '#00FFB2',
+        'color': '#FFFFFF'
+      }
+    })
+  }),
+
+  content: content => ({
+    // set display of `content` component based on parent
+    // `panel` component having `open` modifier
+    'display': content.parent('panel').is('open') ? 'block' : 'none'
+  })
+};
+```
+
+The above is syntactically equivalent to:
+
+```js
+const styles = {
+  ...,
+
+  panel: {
+    'modifier(open)': {
+      heading: {
+        'background': '#00FFB2',
+        'color': '#FFFFFF'
+      },
+      content: {
+        'display': 'block'
+      }
+    }
+  },
+
+  content: {
+    'display': 'none'
+  }
+};
 ```
 
 ### `globals` Argument
