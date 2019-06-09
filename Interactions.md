@@ -1,8 +1,10 @@
-One of the most powerful aspects of Synergy is the ability to interact with modules. Whilst Synergy uses React for rendering modules, it allows you to still use plain JavaScript to handle UI interactions. In other words, you don't need to utilise a React component's [State & Lifecycle](https://reactjs.org/docs/state-and-lifecycle.html) for UI interactions.
+* [Overview](#overview)
+* [Adding an Interaction](#adding-an-interaction)
+* [Init Function](#init-function)
 
-> See the [State Driven DOM Changes vs UI Driven DOM Changes](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/State-Driven-DOM-Changes-vs-UI-Driven-DOM-Changes) article for more information
+## Overview 
 
-An `interaction` is a method that is called when a defined user interaction occurs on a module or component.
+An `interaction` is a function that is called when a defined user interaction occurs on a module or component.
 
 Example interactions/methods:
 
@@ -12,132 +14,74 @@ Example interactions/methods:
 * `open`
 * `close`
 
-Typically, an interaction will either add or remove a modifier on the target module/component to toggle a different UI state (open, visible etc...).
+Typically, an interaction will either add or remove a [modifier](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) on the target module/component to toggle a different UI state (open, visible etc...).
 
-A module's interactions are controlled by the [`interaction realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interactions), typically as a separate `interactions.js` file.
+[React Hooks](https://reactjs.org/docs/hooks-intro.html) render any need to abstract interactions into their own realm redundant. Whilst Synergy [_can_ be used this way](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction), [it's not recommended](https://github.com/One-Nexus/Synergy/issues/23). The interaction layer can comfortably exist within the [interface realm](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface) thanks to the simplicity of the hooks API.
 
-> Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for interacting with modules
+## Adding an Interaction
 
-## Creating an Interaction
+An interaction can be handled using native DOM methods, or by using [React Hooks](https://reactjs.org/docs/hooks-intro.html). It's recommended to use React Hooks to follow React's best practices.
 
-> See the [Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction) for more information
+### Example Using React Hooks
 
-An interaction is really just a function that updates the DOM based on some user interaction (event), such as a click event. Synergy recommends adding all of your module interactions to an object exported by an `interactions.js` file, that would then be imported in the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#interface):
-
-```
-|-- modules
-|   |-- Accordion
-|   |   |-- accordion.jsx
-|   |   |-- config.js
-|   |   |-- interactions.js
-|   |   |-- styles.js
-```
-
-###### modules/Accordion/interactions.js
-
-```js
-export default {
-    open: event => {
-        ...
-    },
-    close: event => {
-        ...
-    },
-    toggle: event => {
-        ...
-    }
-}
-```
-
-###### modules/Accordion/accordion.jsx
-
-* interactions can be added to events such as `onClick` ([learn more](https://reactjs.org/docs/handling-events.html))
+* Requires the [`useState` Hook](https://reactjs.org/docs/hooks-state.html)
+* State (`isOpen`) is passed to `open` parameter
+    * This parameter acts as a [`modifier`](https://github.com/One-Nexus/Lucid/Adding-Modifiers)
+* The `setState` function (`toggle`) is called on the user-driven event (`onClick`), updating the state to the opposite of what it previously was (`!isOpen`), effectivelly "toggling" the accordion panel
 
 ```jsx
-import interactions from './interactions';
-
 const Accordion = ({ panels }) => (
-    <Module name='accordion'>
-        {panels.map(({ title, content }, index) => (
-            <Component name='panel' key={index}>
-                <Component name='title' onClick={interactions.toggle}>
-                    {title}
-                </Component>
+  <Module name='accordion' styles={styles}>
+    {panels.map(({ heading, content }) => {
+      const [isOpen, toggle] = useState(false);
 
-                <Component name='content'>{content}</Component>
-            </Component>
-        ))}
-    </Module>
+      return (
+        <Component name='panel' open={isOpen}>
+          <Component name='heading' onClick={() => toggle(!isOpen)}>{heading}</Component>
+          <Component name='content'>{content}</Component>
+        </Component>
+      );
+    })}
+  </Module>
 );
-
-export default Accordion;
 ```
 
-### sQuery
+### Example Using Native DOM Methods
 
-Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for manipulating modules, and adds the following methods to the Element and NodeList prototypes:
+> This is not recommended because it manipulates the DOM directly; if React ever re-renders your component, its virtual DOM will be out-of-sync with the real DOM which can manifest in undesired ways
 
-* [.add()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
-* [.addModifier()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
-* [.component()](https://github.com/One-Nexus/sQuery/wiki/.component())
-* [.components()](https://github.com/One-Nexus/sQuery/wiki/.component())
-* [.find()](https://github.com/One-Nexus/sQuery/wiki/.find())
-* [.getComponent()](https://github.com/One-Nexus/sQuery/wiki/.getComponent())
-* [.getComponents()](https://github.com/One-Nexus/sQuery/wiki/.getComponents())
-* [.getModifiers()](https://github.com/One-Nexus/sQuery/wiki/.getModifiers())
-* [.getModules()](https://github.com/One-Nexus/sQuery/wiki/.getModules())
-* [.getSubComponent()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponent())
-* [.getSubComponents()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponents())
-* [.has()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
-* [.hasModifier()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
-* [.is()](https://github.com/One-Nexus/sQuery/wiki/.is())
-* [.isComponent()](https://github.com/One-Nexus/sQuery/wiki/.isComponent())
-* [.isModule()](https://github.com/One-Nexus/sQuery/wiki/.isModule())
-* [.modifier()](https://github.com/One-Nexus/sQuery/wiki/.modifier())
-* [.module()](https://github.com/One-Nexus/sQuery/wiki/.module())
-* [.modules()](https://github.com/One-Nexus/sQuery/wiki/.module())
-* [.parent()](https://github.com/One-Nexus/sQuery/wiki/.parent())
-* [.remove()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
-* [.removeModifier()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
-* [.setComponent()](https://github.com/One-Nexus/sQuery/wiki/.setComponent())
-* [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
-* [.subComponents()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
-* [.toggleModifier()](https://github.com/One-Nexus/sQuery/wiki/.toggleModifier())
-* [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
-
-###### Example
-
-The below is an example of a `toggle` method for a hypothetical `accordion` module that would be called from a click event:
-
-```js
-export default {
-    open: event => {
-        ...
-    },
-    close: event => {
-        ...
-    },
-    toggle: event => {
-        // use `parent` method to get parent panel component from the clicked event target
-        const panel = event.target.parent('panel');
-
-        // use `modifier` method to toggle active modifier
-        panel.modifier('active', 'toggle');
-    }
-}
-```
-
-### Init Method
-
-The `init` method, if it exists, can be called dynamically on your module when it renders by passing it to the `init` prop of your module. The `init` method accepts a single argument that will be the DOM element of the rendered module.
+> This example uses `setter` [sQuery](https://github.com/One-Nexus/sQuery) methods (i.e `toggleModifier`) that are not part of Synergy
 
 ```jsx
-import interactions from './interactions';
+const toggle = event => {
+  event.target.parent('panel').toggleModifier('open');
+};
+
+const Accordion = ({name = 'accordion', panels, modifiers}) => (
+  <Module name={name} modifiers={modifiers}>
+    {panels.map(({title, content}) => (
+      <Component name='panel'>
+        <Component name='title' onClick={toggle}>{title}</Component>
+        <Component name='content'>{content}</Component>
+      </Component>
+    ))}
+  </Module>
+);
+```
+
+## Init Function
+
+You can pass a function to be called upon the DOM element of your rendered module. The `init` function accepts a single parameter that will be the DOM element of the rendered module. This is useful, for example, for calling third party plugins on your modules after they have been rendered by React.
+
+```jsx
+function init(node) {
+  // do something with rendered `node` DOM element
+}
 
 const Accordion = ({ panels }) => (
-    <Module name='accordion' init={interactions.init}>
-        ...
-    </Module>
+  <Module name='accordion' init={init}>
+    ...
+  </Module>
 );
 
 export default Accordion;

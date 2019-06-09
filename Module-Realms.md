@@ -1,4 +1,4 @@
-Synergy Modules are broken up into the following realms:
+Synergy Modules are broken up into the following realms/layers:
 
 * [Configuration](#configuration)
 * [Styles](#styles)
@@ -17,6 +17,8 @@ In Synergy, a module can be represented in each realm. A Synergy Module may rese
 ```
 
 Each file within the `accordion` directory represents the module in different realms, with the `interface` realm tying them together.
+
+> Note that whilst interactions _can_ exist as their own realm as shown above, [React Hooks](https://reactjs.org/docs/hooks-intro.html) renders any need to do this redundant - [learn more](#interactions)
 
 ## Configuration
 
@@ -42,10 +44,10 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 
 ```js
 {
-    "config": {
-        "name": "accordion",
-        ...
-    }
+  "config": {
+    "name": "accordion",
+    ...
+  }
 }
 ```
 
@@ -57,13 +59,13 @@ A Synergy module can be represented by either JSON, Javascript and/or Sass withi
 
 ```js
 {
-    "config": {
-        "name": "accordion",
-        "panel": {
-            ...
-        },
+  "config": {
+    "name": "accordion",
+    "panel": {
         ...
-    }
+    },
+    ...
+  }
 }
 ```
 
@@ -71,13 +73,13 @@ If you want to be more clear that an object should belong to a component, you ca
 
 ```js
 {
-    "config": {
-        "name": "accordion",
-        "component(panel)": {
-            ...
-        },
-        ...
-    }
+  "config": {
+    "name": "accordion",
+    "component(panel)": {
+      ...
+    },
+    ...
+  }
 }
 ```
 
@@ -89,16 +91,16 @@ If you want to be more clear that an object should belong to a component, you ca
 
 ```js
 {
-    "config": {
-        "name": "accordion",
-        "panel": {
-            "title": {
-                ...
-            },
-            ...
-        },
+  "config": {
+    "name": "accordion",
+    "panel": {
+      "title": {
         ...
-    }
+      },
+      ...
+    },
+    ...
+  }
 }
 ```
 
@@ -106,16 +108,16 @@ If you want to be more clear that an object should belong to a sub-component, yo
 
 ```js
 {
-    "config": {
-        "name": "accordion",
-        "component(panel)": {
-            "sub-component(title)": {
-                ...
-            },
-            ...
-        },
+  "config": {
+    "name": "accordion",
+    "component(panel)": {
+      "sub-component(title)": {
         ...
-    }
+      },
+      ...
+    },
+    ...
+  }
 }
 ```
 
@@ -129,22 +131,22 @@ If you want to be more clear that an object should belong to a sub-component, yo
 
 ```js
 {
-    "config": {
-        "name": "accordion",
-        "modifier(foo)": {
-            ...
-        },
-        "panel": {
-            "modifier(bar)": {
-                "modifier(fizz)": {
-                    ...
-                },
-                ...
-            },
-            ...
+  "config": {
+    "name": "accordion",
+    "modifier(foo)": {
+        ...
+    },
+    "panel": {
+      "modifier(bar)": {
+        "modifier(fizz)": {
+          ...
         },
         ...
-    }
+      },
+      ...
+    },
+    ...
+  }
 }
 ```
 
@@ -164,8 +166,8 @@ If you want to be more clear that an object should belong to a sub-component, yo
 
 ```js
 const config = (theme) => ({
-    'name': 'accordion',
-    ...
+  'name': 'accordion',
+  ...
 });
 ```
 
@@ -177,11 +179,11 @@ const config = (theme) => ({
 
 ```js
 const config = (theme) => ({
-    'name': 'accordion',
-    'panel': {
-        ...
-    },
+  'name': 'accordion',
+  'panel': {
     ...
+  },
+  ...
 });
 ```
 
@@ -189,11 +191,11 @@ If you want to be more clear that an object should belong to a component, you ca
 
 ```js
 const config = (theme) => ({
-    'name': 'accordion',
-    'component(panel)': {
-        ...
-    },
+  'name': 'accordion',
+  'component(panel)': {
     ...
+  },
+  ...
 });
 ```
 
@@ -205,14 +207,14 @@ const config = (theme) => ({
 
 ```js
 const config = (theme) => ({
-    'name': 'accordion',
-    'panel': {
-        'title': {
-            ...
-        },
-        ...
+  'name': 'accordion',
+  'panel': {
+    'title': {
+      ...
     },
     ...
+  },
+  ...
 });
 ```
 
@@ -220,14 +222,14 @@ If you want to be more clear that an object should belong to a sub-component, yo
 
 ```js
 const config = (theme) => ({
-    'name': 'accordion',
-    'component(panel)': {
-        'sub-component(title)': {
-            ...
-        },
-        ...
+  'name': 'accordion',
+  'component(panel)': {
+    'sub-component(title)': {
+      ...
     },
     ...
+  },
+  ...
 });
 ```
 
@@ -241,20 +243,20 @@ const config = (theme) => ({
 
 ```js
 const config = (theme) => ({
-    'name': 'accordion',
-    'modifier(foo)': {
+  'name': 'accordion',
+  'modifier(foo)': {
+    ...
+  },
+  'panel': {
+    'modifier(bar)': {
+      'modifier(fizz)': {
         ...
-    },
-    'panel': {
-        'modifier(bar)': {
-            'modifier(fizz)': {
-                ...
-            },
-            ...
-        },
-        ...
+      },
+      ...
     },
     ...
+  },
+  ...
 });
 ```
 
@@ -275,8 +277,8 @@ If using Sass to style your Synergy modules, your module can also exist in the c
 
 ```scss
 $config: (
-    'name': 'accordion',
-    ...
+  'name': 'accordion',
+  ...
 );
 ```
 
@@ -290,11 +292,11 @@ Synergy allows you to import JSON files into your Sass files; this is the recomm
 
 ```scss
 $config: (
-    'name': 'accordion',
-    'panel': (
-        ...
-    ),
+  'name': 'accordion',
+  'panel': (
     ...
+  ),
+  ...
 );
 ```
 
@@ -302,11 +304,11 @@ If you want to be more clear that an object should belong to a component, you ca
 
 ```scss
 $config: (
-    'name': 'accordion',
-    'component(panel)': (
-        ...
-    ),
+  'name': 'accordion',
+  'component(panel)': (
     ...
+  ),
+  ...
 );
 ```
 
@@ -318,14 +320,14 @@ $config: (
 
 ```scss
 $config: (
-    'name': 'accordion',
-    'panel': (
-        'title': (
-            ...
-        ),
-        ...
+  'name': 'accordion',
+  'panel': (
+    'title': (
+      ...
     ),
     ...
+  ),
+  ...
 );
 ```
 
@@ -333,14 +335,14 @@ If you want to be more clear that an object should belong to a component, you ca
 
 ```scss
 $config: (
-    'name': 'accordion',
-    'component(panel)': (
-        'sub-component(title)': (
-            ...
-        ),
-        ...
+  'name': 'accordion',
+  'component(panel)': (
+    'sub-component(title)': (
+      ...
     ),
     ...
+  ),
+  ...
 );
 ```
 
@@ -354,20 +356,20 @@ $config: (
 
 ```scss
 $config: (
-    'name': 'accordion',
-    'modifier(foo)': (
+  'name': 'accordion',
+  'modifier(foo)': (
+    ...
+  ),
+  'panel': (
+    'modifier(bar)': (
+      'modifier(fizz)': (
         ...
-    ),
-    'panel': (
-        'modifier(bar)': (
-            'modifier(fizz)': (
-                ...
-            ),
-            ...
-        ),
-        ...
+      ),
+      ...
     ),
     ...
+  ),
+  ...
 );
 ```
 
@@ -397,7 +399,7 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 ```scss
 @include module($config) {
-    ...
+  ...
 }
 ```
 
@@ -411,10 +413,10 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 ```scss
 @include module($config) {
-    @include component('panel') {
-        ...
-    }
+  @include component('panel') {
     ...
+  }
+  ...
 }
 ```
 
@@ -428,13 +430,13 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 ```scss
 @include module($config) {
-    @include component('panel') {
-        @include sub-component('title') {
-            ...
-        }
-        ...
+  @include component('panel') {
+    @include sub-component('title') {
+      ...
     }
     ...
+  }
+  ...
 }
 ```
 
@@ -449,20 +451,20 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 ```scss
 @include module($config) {
-    @include modifier('foo') {
-        ...
-    }
+  @include modifier('foo') {
+    ...
+  }
 
-    @include component('panel') {
-        @include modifier('bar') {
-            @include modifier('fizz') {
-                ...
-            }
-            ...
-        }
+  @include component('panel') {
+    @include modifier('bar') {
+      @include modifier('fizz') {
         ...
+      }
+      ...
     }
     ...
+  }
+  ...
 }
 ```
 
@@ -485,7 +487,7 @@ Synergy provides APIs to represent your module in both Sass and JavaScript withi
 
 ```js
 const styles = (element, config, globals) => ({
-    ...
+  ...
 });
 ```
 
@@ -498,10 +500,10 @@ const styles = (element, config, globals) => ({
 
 ```js
 const styles = (element, config, globals) => ({
-    panel: panel => ({
-        ...
-    }),
+  panel: panel => ({
     ...
+  }),
+  ...
 });
 ```
 
@@ -514,13 +516,13 @@ const styles = (element, config, globals) => ({
 
 ```js
 const styles = (element, config, globals) => ({
-    panel: panel => ({
-        title: title => ({
-            ...
-        }),
-        ...
+  panel: panel => ({
+    title: title => ({
+      ...
     }),
     ...
+  }),
+  ...
 });
 ```
 
@@ -533,216 +535,136 @@ const styles = (element, config, globals) => ({
 
 ```js
 const styles = (element, config, globals) => ({
-    'modifier(foo)': {
-        ...
-    },
-
-    panel: panel => ({
-        'modifier(bar)': {
-            'modifier(fizz)': {
-                ...
-            },
-            ...
-        },
-        ...
-    }),
+  'modifier(foo)': {
     ...
+  },
+
+  panel: panel => ({
+    'modifier(bar)': {
+      'modifier(fizz)': {
+        ...
+      },
+      ...
+    },
+    ...
+  }),
+  ...
 });
 ```
 
-##### HasModifier API
+##### Utilising sQuery
+
+Using the [sQuery getter methods](https://github.com/One-Nexus/sQuery/wiki#api) and JavaScript's ES6 syntax, you can utilise powerfully simple APIs to construct your module's styles:
+
+```js
+const styles = {
+  ...,
+
+  panel: panel => ({
+    // apply styles to `heading` component when `panel`
+    // component has `open` modifier
+    ...(panel.is('open') && {
+      heading: {
+        'background': '#00FFB2',
+        'color': '#FFFFFF'
+      }
+    })
+  }),
+
+  content: content => ({
+    // set display of `content` component based on parent
+    // `panel` component having `open` modifier
+    'display': content.parent('panel').is('open') ? 'block' : 'none'
+  })
+};
+```
+
+The above is syntactically equivalent to:
+
+```js
+const styles = {
+  ...,
+
+  panel: {
+    'modifier(open)': {
+      heading: {
+        'background': '#00FFB2',
+        'color': '#FFFFFF'
+      },
+      content: {
+        'display': 'block'
+      }
+    }
+  },
+
+  content: {
+    'display': 'none'
+  }
+};
+```
+
+###### `.hasModifier()`
 
 Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](https://github.com/One-Nexus/sQuery/wiki/.hasModifier()) to apply different values to individual properties depending on the presence of specified modifiers.
 
 ```js
 const styles = (element, config, globals) => ({
-    'some-CSS-property': element.hasModifier('foo') ? someValue : someOtherValue,
+  'some-CSS-property': element.hasModifier('foo') ? someValue : someOtherValue,
 
-    panel: panel => ({
-        'some-CSS-property': panel.hasModifier(['bar', 'fizz']) ? someValue : someOtherValue,
-        ...
-    }),
+  panel: panel => ({
+    'some-CSS-property': panel.hasModifier(['bar', 'fizz']) ? someValue : someOtherValue,
     ...
+  }),
+  ...
 });
 ```
 
 ## Interactions
 
-* [Overview](#overview-5)
-* [Components/Sub-Components](#componentssub-components)
-* [Modifiers](#modifiers-5)
-
-### Overview
-
-Synergy uses JavaScript to represent a module in the *interaction* realm.
-
 > [Learn more](https://github.com/One-Nexus/Synergy/wiki/Interactions) about module interactions
 
-> Synergy uses [sQuery](https://github.com/One-Nexus/sQuery) for interacting with modules
+[React Hooks](https://reactjs.org/docs/hooks-intro.html) render any need to abstract interactions into their own realm redundant. Whilst Synergy [_can_ be used this way](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction), [it's not recommended](https://github.com/One-Nexus/Synergy/issues/23). The interaction layer can comfortably exist within the [interface realm](#interface) thanks to the simplicity of the hooks API.
 
-* Interactions should exist as an Object
-* Interactions should exist as methods of the object
-    * Methods should accept a single parameter which represents the interaction [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event)
-
-```js
-const interactions = {
-    ...
-}
-```
-
-### Components/Sub-Components
-
-* Components will typically be the `target` of the [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) from an [interaction](https://github.com/One-Nexus/Synergy/wiki/Interactions)
-* In other cases, components can be retrieved from an event target as long as the component and the event target are both components of the same module
-* Components can also be retrieved directly from the parent module
-
-#### Retrieve From Event Target
-
-Given the following interface of a module:
+* Events to update state such as `onClick` can be handled by both `Modules` and `Components`
+* Modifiers can be added/removed by passing the state as the value to an attribute whose name corresponds to the modifier of interest (state must be a `boolean`)
 
 ```jsx
-<Module name='accordion'>
-    <Component name='panel'>
-        <Component name='title' onClick={interactions.toggle} />
-        <Component name='content' />
-    </Component>
+const MyModule = (props) => {
+  const [state, setState] = useState(false);
 
-    <Component name='panel'>
-        <Component name='title' onClick={interactions.toggle} />
-        <Component name='content' />
-    </Component>
-</Module>
-```
+  return (
+    <Module name='myModule'>
+      <Component name='button' onClick={() => setState(!state)}>
+        Trigger
+      </Component>
 
-...then to get the `panel` component from the event target of a toggle function that we assume to be trigged by the `onClick` event handler of the `title` component (hence the event target will be the clicked `title` component), you can use the [`parent()`](https://github.com/One-Nexus/sQuery/wiki/.parent()) method directly on the event target and pass `panel` as the parameter to return the DOM node of the corresponding `panel` component:
-
-> This also works for retreiving parent sub-components from a child sub-component
-
-```js
-const interactions = {
-    toggle: event => {
-        const title = event.target;
-        const panel = title.parent('panel');
-
-        ...
-    },
-    ...
+      <Component name='content' someModifier={state}>
+        Target
+      </Component>
+    </Module>
+  );
 }
 ```
 
-#### Retrieve From Parent Module
-
-Rather than calling individual interactions directly on event handlers within the module's interface, you can define an *initialisation* function containing all of your module's interactions that accepts a single parameter corresponding to the module's DOM node.
-
-* The function should be assigned to the `init` property of the [module's interactions](https://github.com/One-Nexus/Synergy/wiki/Interactions#creating-an-interaction) Object
-* The function should be passed to the `init` property of the parent module in the interface
-
-```js
-const interactions = {
-    init: module => {
-        ...
-    },
-
-    toggle: event => {
-        ...
-    },
-    ...
-}
-```
-
-Given the following interface of a module:
+If you need more control you can use the [`modifiers` prop](https://github.com/One-Nexus/Lucid/wiki/Adding-Modifiers):
 
 ```jsx
-<Module name='accordion' init={interactions.init}>
-    <Component name='panel'>
-        <Component name='title' />
-        <Component name='content' />
-    </Component>
+const MyModule = (props) => {
+  const [state, setState] = useState(false);
 
-    <Component name='panel'>
-        <Component name='title' />
-        <Component name='content' />
-    </Component>
-</Module>
-```
+  const modifiers = [state ? 'someModifier' : 'someOtherModifier', 'anotherModifier'];
 
-...then to retrieve individual components from the parent module you can use the [`getComponent`](https://github.com/One-Nexus/sQuery/wiki/.getComponent()) and [`getComponents`](https://github.com/One-Nexus/sQuery/wiki/.getComponents()) methods:
+  return (
+    <Module name='myModule'>
+      <Component name='button' onClick={() => setState(!state)}>
+        Trigger
+      </Component>
 
-```js
-const interactions = {
-    init: element => {
-        const panels = element.getComponents('panel');
-
-        panels.forEach(panel => {
-            const title = panel.getComponent('title');
-
-            // handle toggle interaction
-            title.addEventListener('click', interactions.toggle);
-
-            ...
-        });
-    },
-
-    toggle: event => {
-        ...
-    }
-}
-```
-
-#### DOM APIS
-
-The following APIs exist on the prototype of DOM elements rendered by Synergy to help work with components/sub-components:
-
-> See the [sQuery library](https://github.com/One-Nexus/sQuery) for more information
-
-* [.component()](https://github.com/One-Nexus/sQuery/wiki/.component())
-* [.components()](https://github.com/One-Nexus/sQuery/wiki/.component())
-* [.find()](https://github.com/One-Nexus/sQuery/wiki/.find())
-* [.getComponent()](https://github.com/One-Nexus/sQuery/wiki/.getComponent())
-* [.getComponents()](https://github.com/One-Nexus/sQuery/wiki/.getComponents())
-* [.getSubComponent()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponent())
-* [.getSubComponents()](https://github.com/One-Nexus/sQuery/wiki/.getSubComponents())
-* [.isComponent()](https://github.com/One-Nexus/sQuery/wiki/.isComponent())
-* [.parent()](https://github.com/One-Nexus/sQuery/wiki/.parent())
-* [.setComponent()](https://github.com/One-Nexus/sQuery/wiki/.setComponent())
-* [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
-* [.subComponents()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
-* [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
-
-### Modifiers
-
-The following APIs exist on the prototype of Module/Component DOM elements rendered by Synergy to help interact with modifiers:
-
-> See the [sQuery library](https://github.com/One-Nexus/sQuery) for more information
-
-* [.add()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
-* [.addModifier()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
-* [.getModifiers()](https://github.com/One-Nexus/sQuery/wiki/.getModifiers())
-* [.has()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
-* [.hasModifier()](https://github.com/One-Nexus/sQuery/wiki/.hasModifier())
-* [.is()](https://github.com/One-Nexus/sQuery/wiki/.is())
-* [.modifier()](https://github.com/One-Nexus/sQuery/wiki/.modifier())
-* [.remove()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
-* [.removeModifier()](https://github.com/One-Nexus/sQuery/wiki/.removeModifier())
-* [.toggleModifier()](https://github.com/One-Nexus/sQuery/wiki/.toggleModifier())
-
-
-```js
-const interactions = {
-    init: element => {
-        if (element.hasModifier('foo')) {
-            ...
-        }
-
-        element.getComponents('panel').forEach(panel => {
-            if (panel.hasModifier(['bar', 'fizz'])) {
-                ...
-            }
-
-            ...
-        });
-    },
-    ...
+      <Component name='content' modifiers={modifiers}>
+        Target
+      </Component>
+    </Module>
+  );
 }
 ```
 
@@ -766,9 +688,9 @@ Synergy uses React to represent a module in the *interface* realm.
 
 ```jsx
 const Accordion = (props) => (
-    <Module name='accordion' {...props}>
-        ...
-    </Module>
+  <Module name='accordion' {...props}>
+    ...
+  </Module>
 );
 ```
 
@@ -779,12 +701,12 @@ const Accordion = (props) => (
 
 ```jsx
 const Accordion = (props) => (
-    <Module name='accordion' {...props}>
-        <Component name='panel'>
-            ...
-        </Component>
-        ...
-    </Module>
+  <Module name='accordion' {...props}>
+    <Component name='panel'>
+      ...
+    </Component>
+    ...
+  </Module>
 );
 ```
 
@@ -794,13 +716,13 @@ Whilst the following is a [React standard](https://reactjs.org/docs/lists-and-ke
 
 ```jsx
 const Accordion = ({ panels, ...props }) => (
-    <Module name='accordion' {...props}>
-        {panels.map((panel, index) => (
-            <Component name='panel' key={index}>
-                ...
-            </Component>
-        ))}
-    </Module>
+  <Module name='accordion' {...props}>
+    {panels.map((panel) => (
+      <Component name='panel'>
+          ...
+      </Component>
+    ))}
+  </Module>
 );
 ```
 
@@ -813,13 +735,13 @@ const Accordion = ({ panels, ...props }) => (
 
 ```jsx
 const Accordion = (props) => (
-    <Module name='accordion' {...props}>
-        <Component name='panel'>
-            <SubComponent name='title'>...</SubComponent>
-            ...
-        </Component>
-        ...
-    </Module>
+  <Module name='accordion' {...props}>
+    <Component name='panel'>
+      <SubComponent name='title'>...</SubComponent>
+      ...
+    </Component>
+    ...
+  </Module>
 );
 ```
 
@@ -831,12 +753,12 @@ const Accordion = (props) => (
 
 ```jsx
 const Accordion = (props) => (
-    <Module name='accordion' modifiers={['foo']} {...props}>
-        <Component name='panel' modifiers={['bar', 'fzz']}>
-            ...
-        </Component>
-        ...
-    </Module>
+  <Module name='accordion' modifiers={['foo']} {...props}>
+    <Component name='panel' modifiers={['bar', 'fzz']}>
+      ...
+    </Component>
+      ...
+  </Module>
 );
 ```
 
@@ -847,12 +769,12 @@ const Accordion = (props) => (
 
 ```jsx
 const Accordion = (props) => (
-    <Module name='accordion' foo {...props}>
-        <Component name='panel' bar fizz>
-            ...
-        </Component>
-        ...
-    </Module>
+  <Module name='accordion' foo {...props}>
+    <Component name='panel' bar fizz>
+      ...
+    </Component>
+    ...
+  </Module>
 );
 ```
 

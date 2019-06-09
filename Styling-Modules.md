@@ -16,7 +16,7 @@ A module's styles are controlled by the [`style realm`](https://github.com/One-N
 
 * [Overview](#overview)
 * [Adding Configuration](#adding-configuration)
-* [Utilising sQuery + ES6 Syntax](#utilising-squery-es6-syntax)
+* [Utilising sQuery + ES6 Syntax](#utilising-squery--es6-syntax)
 * [`globals` Argument](#globals-argument)
 * [Isolating Configurable Properties](#isolating-configurable-properties)
 
@@ -122,7 +122,7 @@ const styles = (element, config, globals) => ({
 
 ### Utilising sQuery + ES6 Syntax
 
-Using the [sQuery getter methods](#todo) and JavaScript's ES6 syntax, you can utilise powerfully simple APIs to construct your module's styles:
+Using the [sQuery getter methods](https://github.com/One-Nexus/sQuery/wiki#api) and JavaScript's ES6 syntax, you can utilise powerfully simple APIs to construct your module's styles:
 
 ```js
 const styles = {

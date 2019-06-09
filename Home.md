@@ -26,18 +26,18 @@
 ###### Boilerplates
 
 <table width="100%">
-    <tr>
-        <td>
-            <a href="https://github.com/One-Nexus/Synergy-Boilerplate">
-                Synergy Boilerplate (Javascript Styles)
-            </a>
-        </td>
-        <td>
-            <a href="https://github.com/One-Nexus/Synergy-Boilerplate-Sass">
-                Synergy Boilerplate (Sass Styles)
-            </a>
-        </td>
-    </tr>
+  <tr>
+    <td>
+      <a href="https://github.com/One-Nexus/Synergy-Boilerplate">
+        Synergy Boilerplate (Javascript Styles)
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/One-Nexus/Synergy-Boilerplate-Sass">
+        Synergy Boilerplate (Sass Styles)
+      </a>
+    </td>
+  </tr>
 </table>
 
 ## 60 Second Accordion From Scratch
@@ -109,14 +109,14 @@ import ReactDOM from 'react-dom';
 import Accordion from './accordion.jsx';
 
 const data = [
-    {
-        heading: 'accordion heading 1',
-        content: 'lorem ipsum'
-    },
-    {
-        heading: 'accordion heading 2',
-        content: <p>foo bar</p>
-    }
+  {
+    heading: 'accordion heading 1',
+    content: 'lorem ipsum'
+  },
+  {
+    heading: 'accordion heading 2',
+    content: <p>foo bar</p>
+  }
 ];
 
 const Screen = () => (
@@ -148,8 +148,8 @@ For more information see the [About Synergy](https://github.com/One-Nexus/Synerg
 ---
 
 <a href="https://twitter.com/ESR360">
-    <img src="http://edmundreed.com/assets/images/twitter.gif?v=1" width="250px" />
+  <img src="http://edmundreed.com/assets/images/twitter.gif?v=1" width="250px" />
 </a>
 <a href="https://github.com/ESR360">
-    <img src="http://edmundreed.com/assets/images/github.gif?v=1" width="250px" />
+  <img src="http://edmundreed.com/assets/images/github.gif?v=1" width="250px" />
 </a>
