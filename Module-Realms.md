@@ -603,9 +603,9 @@ const styles = {
 };
 ```
 
-###### `.hasModifier()`
+###### `.hasModifier()`/`.is()`
 
-Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](https://github.com/One-Nexus/sQuery/wiki/.hasModifier()) to apply different values to individual properties depending on the presence of specified modifiers.
+Rather than grouping several style properties together to form the modifier styles, you can use the [`.hasModifier()` API](https://github.com/One-Nexus/sQuery/wiki/.hasModifier()) or [`.is()` API](https://github.com/One-Nexus/sQuery/wiki/.is()) to apply different values to individual properties depending on the presence of specified modifiers.
 
 ```js
 const styles = (element, config, globals) => ({

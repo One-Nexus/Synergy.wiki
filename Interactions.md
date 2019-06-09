@@ -57,11 +57,11 @@ const toggle = event => {
   event.target.parent('panel').toggleModifier('open');
 };
 
-const Accordion = ({name = 'accordion', panels, modifiers}) => (
-  <Module name={name} modifiers={modifiers}>
-    {panels.map(({title, content}) => (
+const Accordion = ({ panels }) => (
+  <Module name='accordion' styles={styles}>
+    {panels.map(({ heading, content }) => (
       <Component name='panel'>
-        <Component name='title' onClick={toggle}>{title}</Component>
+        <Component name='heading' onClick={toggle}>{heading}</Component>
         <Component name='content'>{content}</Component>
       </Component>
     ))}
