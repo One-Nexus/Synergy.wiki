@@ -17,6 +17,7 @@ A module's styles are controlled by the [`style realm`](https://github.com/One-N
 * [Overview](#overview)
 * [Adding Configuration](#adding-configuration)
 * [Utilising sQuery + ES6 Syntax](#utilising-squery--es6-syntax)
+* [Pseudo-States and Pseudo-Elements](#pseudo-states-and-pseudo-elements)
 * [`globals` Argument](#globals-argument)
 * [Isolating Configurable Properties](#isolating-configurable-properties)
 
@@ -168,6 +169,79 @@ const styles = {
   content: {
     'display': 'none'
   }
+};
+```
+
+### Pseudo-States and Pseudo-Elements
+
+Currently, [only `hover` and `focus` are supported via an API](https://github.com/One-Nexus/Polymorph/wiki/Polymorph()#style-keywords), as shown below:
+
+```js
+const styles = {
+  ':hover': {
+    // some styles
+  },
+  myComponent: {
+    ':focus': {
+      // some styles
+    }
+  }
+}
+```
+
+If you need add styles for some other pseudo state (such as `active` or `visited`), you can do this using the [`Element.matches()` Web API](https://developer.mozilla.org/en-US/docs/Web/API/Element/matches) and the [Polymorph API](https://github.com/One-Nexus/Polymorph/wiki/Polymorph()#style-elements-when-condition-is-met) to target *any* pseudo state and apply styles:
+
+```js
+const styles = (element) => ({
+  myComponent: myComponent => ([
+    {
+      condition: () => myComponent.matches(':active'),
+      styles: {
+        // some styles
+      }
+    }
+  ])
+});
+```
+
+...or:
+
+```js
+const styles = (element) => ({
+  myComponent: myComponent => ({
+    ':active': [() => myComponent.matches(':active'), {
+      // some styles
+    }]
+  })
+});
+```
+
+Currently, pseudo elements are not supported via an API, however, DOM elements rendered by Synergy attach [new properties](https://github.com/One-Nexus/Lucid/wiki/Interactions#new-element-prototype-propertiesmethods) which can be useful to emulate the effects of pseudo elements:
+
+```js
+const styles = (element) => ({
+  'first-child': [() => element.isFirstChild, {
+    // some styles
+  }],
+  myComponent: myComponent => ({
+    'last-child': [() => myComponent.isLastChild, {
+      // some styles
+    }]
+  })
+});
+```
+
+If you absolutely need to somehow style something that mimicks another existing pseudo element, such as `before` or `after`, until synergy incorporates the feature you will need to get creative using the [Polymorph API](https://github.com/One-Nexus/Polymorph/wiki/Polymorph()#style-reference-element) (built into Synergy):
+
+```js
+const styles = (element) => {
+  const afterElement = document.createElement('span');
+  element.appendChild(afterElement);
+  return (
+    ':after': [afterElement, {
+      // some styles
+    }]
+  )
 };
 ```
 
