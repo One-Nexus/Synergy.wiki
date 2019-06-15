@@ -3,52 +3,54 @@ Taking the [60 second example](https://github.com/One-Nexus/Synergy/wiki#60-seco
 > Want to use Sass to style your module instead of JavaScript? See the [Using Sass with Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
 ```jsx
-import React from 'react';
+import React, { useState } from 'react';
 import '@onenexus/synergy';
 
-const styles = () => ({
-    panel: {
-        'modifier(active)': {
-            title: {
-                'background': '#00FFB2',
-                'color': '#FFFFFF'
-            }
+const styles = {
+  'font-family': 'sans-serif',
+
+  panel: panel => ([
+    {
+      condition: () => panel.is('open'),
+      styles: {
+        heading: {
+          'background': '#00FFB2',
+          'color': '#FFFFFF'
         }
-    },
+      }
+    }
+  ]),
 
-    title: {
-        'background': '#1E90FF',
-        'color': '#005A9C',
-        'padding': '1em',
-        ':hover': {
-            'background': '#01BFFF',
-            'color': '#FFFFFF'
-        }
-    },
+  heading: {
+    'background': '#1E90FF',
+    'color': '#005A9C',
+    'padding': '1em',
+    ':hover': {
+      'background': '#01BFFF',
+      'color': '#FFFFFF'
+    }
+  },
 
-    content: content => ({
-        'padding': '1em',
-        'color': '#444444',
-        'display': content.parent('panel').is('active') ? 'block' : 'none',
-    })
-});
-
-const interactions = {
-    toggle: event => event.target.parent('panel').toggleModifier('active')
-}
+  content: content => ({
+    'padding': '1em',
+    'color': '#444444',
+    'display': content.parent('panel').is('open') ? 'block' : 'none'
+  })
+};
 
 const Accordion = ({ panels }) => (
-    <Module name='accordion' styles={styles}>
-        {panels.map(({ title, content }) => (
-            <Component name='panel'>
-                <Component name='title' onClick={interactions.toggle}>
-                    {title}
-                </Component>
+  <Module name='accordion' styles={styles}>
+    {panels.map(({ heading, content }) => {
+      const [isOpen, toggle] = useState(false);
 
-                <Component name='content'>{content}</Component>
-            </Component>
-        ))}
-    </Module>
+      return (
+        <Component name='panel' open={isOpen}>
+          <Component name='heading' content={heading} onClick={() => toggle(!isOpen)} />
+          <Component name='content' content={content} />
+        </Component>
+      );
+    })}
+  </Module>
 );
 
 export default Accordion;
@@ -73,11 +75,10 @@ Public names are controled through [configuration via the `name` property](https
 The first thing to do is to separate the code into individual realms.
 
 ```
-|-- modules
-|   |-- Accordion
+|-- modules/
+|   |-- Accordion/
 |   |   |-- accordion.jsx
 |   |   |-- config.js
-|   |   |-- interactions.js
 |   |   |-- styles.js
 ```
 
@@ -89,10 +90,9 @@ An alternative approach might be structuring the accordion files like so:
 modules/
 |    |-- Accordion/
 |    |    |-- assets/
-|    |    |    |-- interactions.js
 |    |    |    |-- config.js
 |    |    |    |-- styles.js
-|    |    |-- accordion.jsx
+|    |    |-- index.js
 ```
 
 ###### modules/Accordion/assets/config.js
@@ -101,26 +101,12 @@ modules/
 
 * Configuration should exist as a function
 * The function should return an object representing your module's configuration
-* The returned object should contain a `name` key whose value is the name of the module
+* The returned object should contain a `name` key whose value is the public name of the module
 
 ```js
 export default () => ({
-    'name': 'accordion'
+  'name': 'accordion'
 })
-```
-
-###### modules/Accordion/assets/interactions.js
-
-> [Learn more about module interactions](https://github.com/One-Nexus/Synergy/wiki/Interactions)
-
-```js
-export default {
-    toggle
-}
-
-export function toggle(event) {
-    event.target.parent('panel').modifier('active', 'toggle');
-}
 ```
 
 ###### modules/Accordion/assets/styles.js
@@ -134,27 +120,27 @@ export function toggle(event) {
 
 ```js
 export default (element, config) => {
-    return {
-        title: {
-            'background': 'DodgerBlue',
-            'padding': '1em',
-            'color': '#444444',
-            ':hover': {
-                'background': 'DeepSkyBlue',
-                'color': 'white'
-            },
-            'active': {
-                'background': 'LightSeaGreen',
-                'color': 'white'
-            }
-        },
+  return {
+    title: {
+      'background': 'DodgerBlue',
+      'padding': '1em',
+      'color': '#444444',
+      ':hover': {
+        'background': 'DeepSkyBlue',
+        'color': 'white'
+      },
+      'active': {
+        'background': 'LightSeaGreen',
+        'color': 'white'
+      }
+    },
 
-        content: content => ({
-            'padding': '1em',
-            'color': '#444444',
-            'display': content.parent('panel').modifier('active') ? 'block' : 'none',
-        })
-    }
+    content: content => ({
+      'padding': '1em',
+      'color': '#444444',
+      'display': content.parent('panel').modifier('active') ? 'block' : 'none',
+    })
+  }
 }
 ```
 
@@ -170,26 +156,26 @@ Isolating the configurable styles from `styles.js` and moving them to `config.js
 
 ```js
 export default (theme) => ({
-    'name': 'accordion',
+  'name': 'accordion',
 
-    title: {
-        'background': 'DodgerBlue',
-        'padding': '1em',
-        'color': '#444444',
-        ':hover': {
-            'background': 'DeepSkyBlue',
-            'color': 'white'
-        },
-        'active': {
-            'background': 'LightSeaGreen',
-            'color': 'white'
-        }   
+  title: {
+    'background': 'DodgerBlue',
+    'padding': '1em',
+    'color': '#444444',
+    ':hover': {
+      'background': 'DeepSkyBlue',
+      'color': 'white'
     },
+    'active': {
+      'background': 'LightSeaGreen',
+      'color': 'white'
+    }   
+  },
 
-    content: {
-        'padding': '1em',
-        'color': '#444444'
-    }
+  content: {
+    'padding': '1em',
+    'color': '#444444'
+  }
 })
 ```
 
@@ -200,11 +186,11 @@ export default (theme) => ({
 
 ```js
 export default (element, config) => {
-    return [config, {
-        content: content => ({
-            'display': content.parent('panel').modifier('active') ? 'block' : 'none',
-        })
-    }]
+  return [config, {
+    content: content => ({
+      'display': content.parent('panel').is('active') ? 'block' : 'none',
+    })
+  }]
 }
 ```
 
@@ -225,37 +211,38 @@ This is the recommended method as it allows for the creation of [themes](https:/
 
 > Checkout [Synergy-Boilerplate](https://github.com/One-Nexus/Synergy-Boilerplate) for a working example
 
-* Import the configuration, interactions and styles into the interface (`accordion.jsx`)
+* Import the configuration and styles into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 * Assign a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
-* Assign the config to a `config` property attached to the functional component object
-* Assign the styles to a `styles` property attached to the functional component object
+* Assign the config to a `config` property attached as a static property of the functional component
+* Assign the styles to a `styles` property attached as a static property of the functional component
 
 > See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
 
 ###### modules/Accordion/accordion.jsx
 
 ```jsx
+import React, { useState } from 'react';
 import config from './assets/config.js';
 import styles from './assets/styles.js';
-import interactions from './assets/interactions.js';
 
 const Accordion = ({ panels, ...props }) => (
-    <Module {...props}>
-        {panels.map(({ title, content }) => (
-            <Component name='panel'>
-                <Component name='title' onClick={interactions.toggle}>
-                    {title}
-                </Component>
+  <Module { ...props }>
+    {panels.map(({ heading, content }) => {
+      const [isOpen, toggle] = useState(false);
 
-                <Component name='content'>{content}</Component>
-            </Component>
-        ))}
-    </Module>
+      return (
+        <Component name='panel' open={isOpen}>
+          <Component name='heading' content={heading} onClick={() => toggle(!isOpen)} />
+          <Component name='content' content={content} />
+        </Component>
+      );
+    })}
+  </Module>
 );
 
-Accordion.defaultProps = { name: 'Accordion' }
+Accordion.defaultProps = { name: 'Accordion' };
 
 export default Object.assign(Accordion, { config, styles });
 ```
@@ -290,11 +277,10 @@ In a more real scenario you will have multiple modules and may even have themes,
 
 This method uses less magic and is more declarative, but is also more limiting (the main limitation being no [themes](https://github.com/One-Nexus/Synergy/wiki/Themes)).
 
-* Import the configuration, interactions and styles (if using JavaScript for styles) into the interface (`accordion.jsx`)
+* Import the configuration and styles (if using JavaScript for styles) into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 * Pass `config` to the `config` prop
-* Pass the [`init` interaction](https://github.com/One-Nexus/Synergy/wiki/Interactions#init-method) (if applicable) to the `init` prop
 * Create an array containing `styles` and `config` and assign to the `styles` prop
 * Export the functional component
 
@@ -303,12 +289,12 @@ This method uses less magic and is more declarative, but is also more limiting (
 ###### modules/Accordion/accordion.jsx
 
 ```jsx
+import React, { useState } from 'react';
 import config from './config.js';
-import interactions from './interactions.js';
 import styles from './styles.js';
 
 const Accordion = (props) => (
-    <Module config={config} init={interactions.init} styles={styles} {...props}>
+    <Module name='Accordion' config={config} styles={styles} {...props}>
         ...
     </Module>
 );
