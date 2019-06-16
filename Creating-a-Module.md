@@ -119,29 +119,37 @@ export default () => ({
 * The function should return an object containing your module's styles
 
 ```js
-export default (element, config) => {
-  return {
-    title: {
-      'background': 'DodgerBlue',
-      'padding': '1em',
-      'color': '#444444',
-      ':hover': {
-        'background': 'DeepSkyBlue',
-        'color': 'white'
-      },
-      'active': {
-        'background': 'LightSeaGreen',
-        'color': 'white'
-      }
-    },
+export default (element, config) => ({
+  'font-family': 'sans-serif',
 
-    content: content => ({
-      'padding': '1em',
-      'color': '#444444',
-      'display': content.parent('panel').modifier('active') ? 'block' : 'none',
-    })
-  }
-}
+  panel: panel => ([
+    {
+      condition: () => panel.is('open'),
+      styles: {
+        heading: {
+          'background': '#00FFB2',
+          'color': '#FFFFFF'
+        }
+      }
+    }
+  ]),
+
+  heading: {
+    'background': '#1E90FF',
+    'color': '#005A9C',
+    'padding': '1em',
+    ':hover': {
+      'background': '#01BFFF',
+      'color': '#FFFFFF'
+    }
+  },
+
+  content: content => ({
+    'padding': '1em',
+    'color': '#444444',
+    'display': content.parent('panel').is('open') ? 'block' : 'none'
+  })
+})
 ```
 
 ## Isolate Configurable Styles
@@ -154,22 +162,29 @@ Isolating the configurable styles from `styles.js` and moving them to `config.js
 
 ###### modules/Accordion/assets/config.js
 
+> Note the use of `modifier(open)` on line 5, replacing the [Polymorph 'condition' API](https://github.com/One-Nexus/Polymorph/wiki/Polymorph()#style-elements-when-condition-is-met) from the initial example
+
 ```js
 export default (theme) => ({
   'name': 'accordion',
 
-  title: {
-    'background': 'DodgerBlue',
+  panel: {
+    'modifier(open)': {
+      heading: {
+        'background': '#00FFB2',
+        'color': '#FFFFFF'
+      }
+    }
+  },
+
+  heading: {
+    'background': '#1E90FF',
+    'color': '#005A9C',
     'padding': '1em',
-    'color': '#444444',
     ':hover': {
-      'background': 'DeepSkyBlue',
-      'color': 'white'
-    },
-    'active': {
-      'background': 'LightSeaGreen',
-      'color': 'white'
-    }   
+      'background': '#01BFFF',
+      'color': '#FFFFFF'
+    }
   },
 
   content: {
@@ -188,7 +203,7 @@ export default (theme) => ({
 export default (element, config) => {
   return [config, {
     content: content => ({
-      'display': content.parent('panel').is('active') ? 'block' : 'none',
+      'display': content.parent('panel').is('open') ? 'block' : 'none',
     })
   }]
 }
@@ -198,7 +213,7 @@ Viewing certain CSS properties (depending on context) as configuration allows th
 
 ## Synergize The Realms
 
-Alone, each realm is of little use to anyone - it's only when they come together to create a Synergy Module that they start to shine. The *interface* realm (`accordion.jsx`) is ultimately responsible for tying everything together and exporting the complete module.
+The *interface* realm (`accordion.jsx`) is ultimately responsible for tying everything together and exporting the complete module.
 
 > [Learn more about module interfaces](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 
@@ -214,7 +229,7 @@ This is the recommended method as it allows for the creation of [themes](https:/
 * Import the configuration and styles into the interface (`accordion.jsx`)
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
-* Assign a `defaultProps` object to the functional component object and pass a `name` key corresponding to the name of the functional component as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
+* Assign a `defaultProps` object to the functional component object and pass a `name` key to act as the module's private name, as well as any other [`default props`](https://reactjs.org/docs/typechecking-with-proptypes.html#default-prop-values) for your module
 * Assign the config to a `config` property attached as a static property of the functional component
 * Assign the styles to a `styles` property attached as a static property of the functional component
 
@@ -253,17 +268,17 @@ export default Object.assign(Accordion, { config, styles });
 import Accordion from './modules/Accordion/accordion.jsx';
 
 Object.assign(window, {
-    Accordion
+  Accordion
 });
 
 const App = () => (
-    <div>
-        ...
+  <div>
+    ...
 
-        <Accordion {...} />
+    <Accordion {...} />
 
-        ...
-    </div>
+    ...
+  </div>
 )
 
 export default App;
@@ -281,7 +296,7 @@ This method uses less magic and is more declarative, but is also more limiting (
 * Create a [functional component](https://reactjs.org/docs/components-and-props.html#function-and-class-components) assigned to a constant named after the module (uppercase first letter is required as per [React's standard](https://reactjs.org/docs/jsx-in-depth.html#user-defined-components-must-be-capitalized))
 * Return a [`<Module>`](https://github.com/One-Nexus/Lucid/wiki/Module) Higher-Order-Component containing the module's [interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface)
 * Pass `config` to the `config` prop
-* Create an array containing `styles` and `config` and assign to the `styles` prop
+* Pass `styles` to the `styles` prop
 * Export the functional component
 
 > See the [`<Module> Documentation`](https://github.com/One-Nexus/Lucid/wiki/Module) for more information
@@ -294,9 +309,9 @@ import config from './config.js';
 import styles from './styles.js';
 
 const Accordion = (props) => (
-    <Module name='Accordion' config={config} styles={styles} {...props}>
-        ...
-    </Module>
+  <Module name='Accordion' config={config} styles={styles} {...props}>
+    ...
+  </Module>
 );
 
 export default Accordion;
@@ -308,13 +323,13 @@ export default Accordion;
 import Accordion from './modules/Accordion/accordion.jsx';
 
 const App = () => (
-    <div>
-        ...
+  <div>
+    ...
 
-        <Accordion {...} />
+    <Accordion {...} />
 
-        ...
-    </div>
+    ...
+  </div>
 )
 
 export default App;
