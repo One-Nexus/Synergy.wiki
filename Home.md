@@ -9,15 +9,16 @@
 
 ###### Features
 
-* Style elements using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
-* Make cosmetic UI updates to your app without modifying source code ([learn more](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration#apply-cosmetic-css-via-configuration))
+* Style elements using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](#TODO) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
+* Make cosmetic UI updates to your app without modifying source code ([learn more](#TODO))
 * Easily configure modules and create themes for your app ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes))
-* Everything you need to create component libraries/UI styleguides
+* Ideal for creating presentational React components
+* ...for use with Component Libraries/UI Styleguides/Design Systems
 
 ###### Useful Wiki Pages
 
 * [Installation & Setup](https://github.com/One-Nexus/Synergy/wiki/Installation)
-* [Modules, Components & Modifiers](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers)
+* [Intro: Modules, Components & Modifiers](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers)
 * [Creating a Synergy Module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module)
 * [Module Configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration)
 * [Themes](https://github.com/One-Nexus/Synergy/wiki/Themes)
@@ -51,9 +52,9 @@ npm install --save react react-dom @onenexus/synergy;
 
 ```jsx
 import React, { useState } from 'react';
-import '@onenexus/synergy';
+import { Module, Component } from '@onenexus/synergy';
 
-const styles = () => ({
+const styles = {
   fontFamily: 'sans-serif',
 
   heading: ({ context }) => ({
@@ -78,22 +79,24 @@ const styles = () => ({
     color: '#444444',
     display: context.panel.open ? 'block' : 'none'
   })
-});
+}
 
-const Accordion = ({ panels, ...props }) => (
-  <Module name='accordion' styles={styles} { ...props }>
-    {panels.map(({ heading, content }) => {
-      const [isOpen, toggle] = useState(true);
+const Accordion = ({ panels, ...props }) => {
+  const [activeIndex, toggle] = useState(0);
 
-      return (
-        <Component name='panel' open={isOpen}>
-          <Component name='heading' content={heading} onClick={() => toggle(!isOpen)} />
+  return (
+    <Module name='Accordion' styles={styles} { ...props }>
+      {panels.map(({ heading, content }, index) => (
+        <Component name='panel' isOpen={index === activeIndex}>
+          <Component name='heading' onClick={() => toggle(index === activeIndex ? -1 : index)}>
+            {heading}
+          </Component>
           <Component name='content' content={content} />
         </Component>
-      )
-    })}
-  </Module>
-);
+      ))}
+    </Module>
+  );
+}
 
 export default Accordion;
 ```
@@ -125,17 +128,14 @@ ReactDOM.render(<Screen />, document.getElementById('app'));
 
 > This example is short and concise for demo purposes; for a more complete example utilising more features see the [Module Example](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module) page
 
-## Overview
-
-> Synergy is ideal for creating presentational React components when using the [Container Component Pattern](https://reactpatterns.com/#container-component) ([learn more](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0))
-
-For more information see the [About Synergy](https://github.com/One-Nexus/Synergy/wiki/About-Synergy) page.
-
 ---
 
-<a href="https://twitter.com/ESR360">
-  <img src="http://edmundreed.com/assets/images/twitter.gif?v=1" width="250px" />
-</a>
 <a href="https://github.com/ESR360">
-  <img src="http://edmundreed.com/assets/images/github.gif?v=1" width="250px" />
+  <img src="http://edmundreed.com/assets/images/github.gif?v=1" width="230px" />
+</a>
+<a href="https://twitter.com/ESR360">
+  <img src="http://edmundreed.com/assets/images/twitter.gif?v=1" width="230px" />
+</a>
+<a href="https://www.instagram.com/edmund_reed/">
+  <img src="http://edmundreed.com/assets/images/insta.png" width="230px" />
 </a>
