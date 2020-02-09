@@ -2,53 +2,124 @@ Synergy by default uses JavaScript to handle a module's styles ([learn more](htt
 
 > Synergy uses [Cell](https://github.com/One-Nexus/Cell) for styling modules with Sass
 
-* [Importing Sass File Into The Interface](#importing-sass-file-into-the-interface)
+* [Setup](#setup)
+* [Importing Sass File Into Modules](#importing-sass-file-into-modules)
 * [Single App Sass file](#single-app-sass-file)
-* [Environment Variables](#environment-variables)
+* [Global Variables Via Webpack](#global-variables-via-webpack)
 
 > Checkout [Synergy-Boilerplate-Sass](https://github.com/One-Nexus/Synergy-Boilerplate-Sass) for a minimal working demo
 
-## Importing Sass File Into The Interface
+## Setup
 
-The best way to inject your module's Sass styles into your app is by importing the module's Sass file into your [module's interface](https://github.com/One-Nexus/Synergy/wiki/Module-Interface), ensuring you have an appropriate loader (e.g. [Webpack's Sass Loader](https://github.com/webpack-contrib/sass-loader)).
+Using Sass with Synergy requires [Synergy-Sass-Importer](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki) in the build pipeline. Synergy comes with [Cell](https://github.com/One-Nexus/Cell) as a dependency, which comes with Synergy-Sass-Importer as a dependency, which means it does not need to be installed separatly. Simply pass Synergy-Sass-Importer as an [importer](https://sass-lang.com/documentation/js-api#importer) in your Sass's configuration.
+
+#### Using Webpack
+
+```js
+// ES6 Imports
+import SassJSONImporter from '@onenexus/synergy-sass-importer';
+
+// OR CommonJS
+const SassJSONImporter = require('@onenexus/synergy-sass-importer');
+
+export default function() {
+  return {
+    ...
+  
+    module: { 
+      rules: [ 
+        {
+          test: /\.scss$/,
+          use: [
+            {
+              loader: 'sass-loader', 
+              options: {
+                sassOptions: {
+                  importer: SynergySassImporter
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+  
+    ...
+  }
+}
+```
+
+#### `.sassrc.js`
+
+> Useful if using [Parcel.js](https://parceljs.org/)
+
+```js
+const SassJSONImporter = require('@onenexus/synergy-sass-importer');
+
+module.exports = {
+  importer: SynergySassImporter
+}
+```
+
+## Importing Sass Files Into Modules
+
+The best way to inject your Module's Sass styles into your app is by importing the Module's Sass file into your Module, ensuring you have an appropriate loader (e.g. [Webpack's Sass Loader](https://github.com/webpack-contrib/sass-loader)).
+
+> See the [Creating a Module page](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module) of the Cell wiki for more information on how to use Cell
 
 ##### Example
 
-###### Accordion.jsx
+###### /modules/Accordion/index.jsx
 
 ```jsx
-import layout from './layout.scss';
+import './layout.scss';
 
 ...
 ```
 
-###### config.js
+###### /modules/Accordion/config.js
 
 > Learn more about using [JavaScript/JSON for configuration](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#configuration)
 
 ```js
 export default (theme) => ({
-    'name': 'accordion',
-    ...
+  'name': 'accordion',
+  ...
 });
 ```
 
-###### layout.scss
+###### /modules/Accordion/layout.scss
 
-> You must import the `Cell` library into module's Sass file
+> You must import the `Cell` library into the Module's Sass file
 
-> Ensure your Sass compiler is setup to use the [Synergy-Sass-Importer](https://github.com/One-Nexus/Synergy-Sass-Importer)
+> Ensure your Sass compiler is setup to use [Synergy-Sass-Importer](https://github.com/One-Nexus/Synergy-Sass-Importer)
 
 ```scss
 @import '~@onenexus/cell/dist/cell';
 @import 'config.js';
 
 @include module {
-    ...
+  ...
 }
 ```
 
 >__Tip:__ Checkout the[`sass-resource-loader`](https://github.com/shakacode/sass-resources-loader) package if you want to avoid having to import Cell into every module's Sass file
+
+###### Importing Theme Into `layout.scss` 
+
+If your project has a [theme](https://github.com/One-Nexus/Synergy/wiki/Themes), and [your Module's configuration use the theme](#TODO) (as shown above), then you must also import the `theme` into your Module's Sass file (e.g. `/modules/Accordion/layout.scss`) ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer#themes)) *before* importing its corresponding config file:
+
+```scss
+@import '~@onenexus/cell/dist/cell';
+@import '../../themes/myTheme.js';
+@import 'config.js';
+
+@include module {
+  ...
+}
+```
+
+>__Tip:__ Checkout the[`sass-resource-loader`](https://github.com/shakacode/sass-resources-loader) package if you want to avoid having to import the theme into every module's Sass file
 
 ## Single App Sass file
 
@@ -59,19 +130,21 @@ Taking an `Accordion` module as an example, the project may resemble the followi
 ```
 |-- modules
 |   |-- Accordion
-|   |   |-- Accordion.jsx
+|   |   |-- index.jsx
 |   |   |-- config.js
-|   |   |-- interactions.js
-|   |   |-- styles.scss
+|   |   |-- layout.scss
 |-- app.scss
 ```
 
-Import all required modules' corresponding Sass files:
+Import all required Modules' corresponding Sass files:
+
+> This method allows you to only import the Cell library once
 
 ###### app.scss
 
 ```scss
-@import '/modules/Accordion/styles';
+@import '~@onenexus/cell/dist/cell';
+@import '/modules/Accordion/layout';
 ...
 ```
 
@@ -84,52 +157,55 @@ import './app.scss';
 ...
 ```
 
-## Environment Variables
+## Global Variables Via Webpack
 
-You can pass [environment variables](https://github.com/One-Nexus/Synergy/wiki/Environment-Variables) to the Sass realm, or in other words set globals variables in Sass during compile time through node.
+You can set globals variables in Sass during compile time through Node via Webpack.
 
-### Using Webpack
-
-* import `transformJStoSass` from [`sass-json-importer`](https://github.com/One-Nexus/sass-json-importer) (installed with Synergy)
-* pass data as argument to `transformJStoSass` function and assign to [`data` property of `sass-loader`](https://github.com/webpack-contrib/sass-loader#environment-variables)
+* import `transformJStoSass` from [`synergy-sass-importer`](https://github.com/One-Nexus/synergy-sass-importer) (installed with Synergy)
+* pass data as argument to `transformJStoSass` function and assign to [`prependData` property of `sass-loader`](https://github.com/webpack-contrib/sass-loader#prependdata)
 
 ###### webpack.config.babel.js
 
 ```js
-import { transformJStoSass } from '@onenexus/sass-json-importer';
+import { default as SassJSONImporter, transformJStoSass } from '@onenexus/synergy-sass-importer';
 
-export default function(env) {
-    return {
-        ...
-        module: { 
-            loaders: [ 
-                {
-                    test: /\.scss$/,
-                    use: [
-                        ...
-                        {
-                            loader: 'sass-loader', 
-                            options: {
-                                data: transformJStoSass({
-                                    someProperty: 'someValue'
-                                }),
-                                ...
-                            }
-                        }
-                    ]
+export default function() {
+  return {
+    ...
+  
+    module: { 
+      loaders: [ 
+        {
+          test: /\.scss$/,
+          use: [
+            ...
+            {
+              loader: 'sass-loader', 
+              options: {
+                prependData: transformJStoSass({
+                  someProperty: 'someValue',
+                  someObject: {
+                    someNestedProperty: 42
+                  }
+                }),
+                sassOptions: {
+                  importer: SynergySassImporter
                 }
-            ] 
-        },
-        ...
-    }
+              }
+            }
+          ]
+        }
+      ]
+    },
+
+    ...
+  }
+}
 ```
 
-...`someProperty` will now be available in Sass:
+...now within your Sass:
 
 ```scss
-@debug $someProperty; // outputs 'someValue'
+@debug $someProperty; // 'someValue'
+@debug map-get($someObject, 'someNestedProperty'); // 42
 ```
-
-### Using Synergy-Sass-Importer
-
-> See the [`APP`](https://github.com/One-Nexus/Synergy-Sass-Importer/wiki/Passing-Themes-to-Sass-Through-Node#APP) option of Synergy-Sass-Importer

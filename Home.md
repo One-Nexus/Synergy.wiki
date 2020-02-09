@@ -9,7 +9,7 @@
 
 ###### Features
 
-* Style elements using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](#TODO) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
+* Style Modules using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
 * Make cosmetic UI updates to your app without modifying source code ([learn more](#TODO))
 * Easily configure modules and create themes for your app ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes))
 * Ideal for creating presentational React components
@@ -49,6 +49,8 @@ npm install --save react react-dom @onenexus/synergy;
 > [View a live demo of this example in CodeSandbox](https://codesandbox.io/s/95k4y)
 
 ###### accordion.jsx
+
+TODO: update below code to use only 3 colors
 
 ```jsx
 import React, { useState } from 'react';

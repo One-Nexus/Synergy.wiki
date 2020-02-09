@@ -1,7 +1,7 @@
 ## Requirements
 
 * Node.js
-* React/ReactDOM
+* React ^16.12.0
 
 ## Installation/Setup
 
@@ -9,17 +9,42 @@
 npm install --save @onenexus/synergy
 ```
 
-One-Nexus is a framework consisting of several libraries, but is not a library in and of itself, so installation is a simple as importing the framework.
+###### Basic
 
-> `React` and `ReactDOM` need to be defined on the global scope before importing Synergy
-
-```
+```jsx
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { Module, Component } from '@onenexus/synergy';
 
-Object.assign(window, { React, ReactDOM });
+...
+```
 
-import '@onenexus/synergy';
+###### Complete
+
+```jsx
+import React from 'react';
+import {
+  Container, 
+  Module, 
+  Wrapper, 
+  Group, 
+  Component, 
+  SubComponent, 
+  Provider, 
+  useTheme, 
+  useConfig, 
+  useUtils
+} from '@onenexus/synergy';
+
+...
+```
+
+###### Simplified Complete
+
+```jsx
+import React from 'react';
+import * as Synergy from '@onenexus/synergy';
+
+...
 ```
 
 ## Sass Setup
