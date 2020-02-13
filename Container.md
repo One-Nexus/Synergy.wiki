@@ -38,7 +38,7 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     <tr>
       <td><a href="#propsoptions"><code>options</code></a></td>
       <td><code>Object</code></td>
-      <td>Options that can be passed to `props.render`, and which should also be used to determine which Objects should get attached to Window</td>
+      <td>Options that can be passed to <code>props.render</code>, and which should also be used to determine which Objects should get attached to Window</td>
     </tr>
     <tr>
       <td><code>callback</code></td>
@@ -53,12 +53,12 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     <tr>
       <td><code>render</code></td>
       <td><code>(Function|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
-      <td>[Defaults to <code>props.children</code>] What to render inside `props.element`</td>
+      <td>[Defaults to <code>props.children</code>] What to render inside <code>props.element</code></td>
     </tr>
     <tr>
       <td><code>...props</code></td>
       <td><code>Object</code></td>
-      <td>Will be passed/drilled down to the Element determined by `props.element`</td>
+      <td>Will be passed/drilled down to the Element determined by <code>props.element</code></td>
     </tr>
   </tbody>
 </table>
