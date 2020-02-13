@@ -8,6 +8,10 @@ One of the most powerful aspects of Synergy is how modules can be styled. Synerg
 
 > See the [Using Sass With Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
+> [View a Synergy boilerplate with Sass styles](https://github.com/One-Nexus/Synergy-Boilerplate-Sass)
+
 ## Styling a Module With JavaScript
 
 > See the [Styles Section of the Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Styles)
+
+> [View a Synergy boilerplate with JavaScript styles](https://github.com/One-Nexus/Synergy-Boilerplate)
