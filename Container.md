@@ -41,7 +41,7 @@ The `<Container>` Component should be used to contain your App, and serves as a 
       <td>Options that can be passed to <code>props.render</code>, and which should also be used to determine which Objects should get attached to Window</td>
     </tr>
     <tr>
-      <td><code>callback</code></td>
+      <td><a href="#propscallback"><code>callback</code></a></td>
       <td><code>Function</code></td>
       <td>A callback Function to execute before rendering the Container</td>
     </tr>
@@ -51,7 +51,7 @@ The `<Container>` Component should be used to contain your App, and serves as a 
       <td>[Defaults to <a href="#optionsattachLucidComponentsToWindow"><code>window.Provider</code></a>] A custom Element to use for the returned Element of the Container Function Component</td>
     </tr>
     <tr>
-      <td><code>render</code></td>
+      <td><a href="#propsrender"><code>render</code></a></td>
       <td><code>(Function|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
       <td>[Defaults to <code>props.children</code>] What to render inside <code>props.element</code></td>
     </tr>
