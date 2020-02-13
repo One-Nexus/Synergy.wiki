@@ -1,6 +1,4 @@
-One of the most powerful aspects of Synergy is the ability to style modules. Synergy allows you to use either Sass or JavaScript for styling your modules.
-
-A module's styles are controlled by the [`style realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles), typically as a separate `styles.{js|scss}` file.
+One of the most powerful aspects of Synergy is how modules can be styled. Synergy allows you to use either Sass or JavaScript for styling your modules.
 
 > Synergy uses [Lucid](https://github.com/One-Nexus/Lucid/wiki) for styling modules with JavaScript
 
@@ -12,6 +10,4 @@ A module's styles are controlled by the [`style realm`](https://github.com/One-N
 
 ## Styling a Module With JavaScript
 
-> See the [Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Styles) for more information
-
-TODO
+> See the [Styles Section of the Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Styles)
