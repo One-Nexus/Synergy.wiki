@@ -262,7 +262,7 @@ export default {
 
 * The theme is imported and passed to the newly imported `<Provider>` Element
 
-```js
+```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from '@onenexus/synergy';
