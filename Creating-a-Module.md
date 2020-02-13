@@ -304,7 +304,7 @@ export default (theme) => ({
     padding: theme.spacing,
 
     'panel-is-open': {
-      backgroundColor: theme.colors.prisecondarymary,
+      backgroundColor: theme.colors.secondary,
     },
 
     ':hover': {
