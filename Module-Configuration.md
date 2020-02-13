@@ -1,6 +1,6 @@
-* [Overview](TODO)
-* [Retreiving Cosmetic Styles From Config](TODO)
-* [Overriding Module Configuration From Theme](#TODO)
+* [Overview](#overview)
+* [Retreiving Cosmetic Styles From Config](#retreiving-cosmetic-styles-from-config)
+* [Overriding Module Configuration From Theme](#overriding-module-configuration-from-theme)
 
 ## Overview
 
@@ -55,7 +55,7 @@ export default MyModule;
 
 ### Accessing Evaluated Configuration
 
-When using [themes](https://github.com/One-Nexus/Synergy/wiki/Themes), you can provide additional (or custom) configuration to your Modules at run-time. Your Module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given Module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the config prop (but doesn't have to be).
+When using [themes](https://github.com/One-Nexus/Synergy/wiki/Themes), you can provide additional (or custom) configuration to your Modules at run-time. Your Module's configuration can also exist as a function instead of an object. This means that the final evaluated config for a given Module (the config exposed to your styles) is likely to be different from the config reference you import and pass to the config prop (but doesn't have to be) - so in this case the evaluated configuration is what would be required.
 
 #### From Within Your Module's Styles
 
@@ -164,4 +164,4 @@ const MyModule = () => (
 );
 ```
 
-> All Objects returned by `styles` (i.e `[config, layout]`) will be parsed as [Cell Query](#TODO), allowing you to style the Module and its Components as plain Objects
+> All Objects returned by `styles` (i.e `[config, layout]`) will be parsed as [Cell Query](https://github.com/One-Nexus/Lucid/wiki/Cell-Query), allowing you to style the Module and its Components as plain Objects (including JSON)

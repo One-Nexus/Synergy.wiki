@@ -2,7 +2,7 @@ One of the most powerful aspects of Synergy is the ability to style modules. Syn
 
 A module's styles are controlled by the [`style realm`](https://github.com/One-Nexus/Synergy/wiki/Module-Realms#styles), typically as a separate `styles.{js|scss}` file.
 
-> Synergy uses [Polymorph](https://github.com/One-Nexus/Polymorph) for styling modules with JavaScript
+> Synergy uses [Lucid](https://github.com/One-Nexus/Lucid/wiki) for styling modules with JavaScript
 
 > Synergy uses [Cell](https://github.com/One-Nexus/Cell) for styling modules with Sass
 
@@ -12,6 +12,6 @@ A module's styles are controlled by the [`style realm`](https://github.com/One-N
 
 ## Styling a Module With JavaScript
 
-> See the [Polymorph Wiki](https://github.com/One-Nexus/Lucid/wiki/Polymorph) for more information
+> See the [Lucid Wiki](https://github.com/One-Nexus/Lucid/wiki/Styles) for more information
 
 TODO

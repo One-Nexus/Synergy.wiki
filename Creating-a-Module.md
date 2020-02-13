@@ -4,9 +4,15 @@ Taking the [60 second example](https://github.com/One-Nexus/Synergy/wiki#60-seco
 
 > Want to use Sass to style your module instead of JavaScript? See the [Using Sass with Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
-###### `/modules/Accordion/index.jsx`
+* [Re-cap](#re-cap)
+* [Isolate The Styles](#risolate-the-styles)
+* [Add Configuration](#add-configuration)
+* [Create-a-Theme](#create-a-theme)
+* [Using `<Container>`](#using-container)
 
-TODO: update below code to use only 3 colors
+## Re-Cap
+
+###### `/modules/Accordion/index.jsx`
 
 ```jsx
 import React, { useState } from 'react';
@@ -17,18 +23,16 @@ const styles = {
 
   heading: ({ context }) => ({
     backgroundColor: '#1E90FF',
-    color: '#005A9C',
+    color: 'white',
     padding: '1em',
     cursor: 'pointer',
     
     ...(context.panel.open && {
-      backgroundColor: '#00FFB2',
-      color: '#FFFFFF'
+      backgroundColor: '#00FFB2'
     }),
 
     ':hover': {
-      backgroundColor: '#01BFFF',
-      color: '#FFFFFF'
+      backgroundColor: '#01BFFF'
     }
   }),
 
@@ -61,7 +65,7 @@ export default Accordion;
 
 ###### Usage (`/app.js`)
 
-```js
+```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 
@@ -157,17 +161,15 @@ export default () => ({
 
   heading: {
     backgroundColor: '#1E90FF',
-    color: '#005A9C',
+    color: 'white',
     padding: '1em',
 
     'panel-is-open': {
-      backgroundColor: '#00FFB2',
-      color: '#FFFFFF'
+      backgroundColor: '#00FFB2'
     },
 
     ':hover': {
-      backgroundColor: '#01BFFF',
-      color: '#FFFFFF'
+      backgroundColor: '#01BFFF'
     }
   },
 
@@ -298,23 +300,21 @@ export default (theme) => ({
 
   heading: {
     backgroundColor: theme.colors.primary,
-    color: '#005A9C',
+    color: 'white',
     padding: theme.spacing,
 
     'panel-is-open': {
       backgroundColor: theme.colors.prisecondarymary,
-      color: '#FFFFFF'
     },
 
     ':hover': {
       backgroundColor: theme.colors.tertiary,
-      color: textColor
     }
   },
 
   content: {
     padding: theme.spacing,
-    color: theme.typography.primaryFont
+    color: theme.typography.textColor
   }
 });
 ```
@@ -387,7 +387,7 @@ Given the frequency that these things would be otherwise imported (perhaps even 
 
 ###### `/app.js`
 
-```js
+```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Container } from '@onenexus/synergy';
@@ -425,4 +425,4 @@ export default () => (
 );
 ```
 
-As you can see no imports have been neccessery, which is a valuable tradeoff when your Design System is well documented and you know what Modules are available to use (similar to knowing which HTML5 tags are available to use). Modules being abstract and generic is what warrants their implicit usage.
+As you can see no imports have been neccessery, which is a valuable tradeoff when your Design System is well documented and you know what Modules are available to use (similar to knowing which HTML5 tags are available to use without having to explicitly declare/import them). Modules being abstract and generic is what warrants their implicit existence.

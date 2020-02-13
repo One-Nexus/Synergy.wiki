@@ -83,7 +83,7 @@ export default {
 
 A theme can be provided to your Modules using either the [`<Provider>`](https://github.com/One-Nexus/Lucid/wiki/Provider) or [`<Container>`](https://github.com/One-Nexus/Synergy/wiki/Container) Components, by passing the theme to the `theme` prop:
 
-```js
+```jsx
 import React from 'react';
 import { Provider } from '@onenexus/synergy';
 import theme from './themes/myTheme.js';
@@ -140,7 +140,7 @@ export default (theme) => ({
 
 #### Using [`useTheme` Hook](https://github.com/One-Nexus/Lucid/wiki/Themes#usetheme-hook)
 
-> This requires the theme to have been provided by either the [`<Provider>` or `<Container>` Component](#TODO)
+> This requires the theme to have been provided by either the [`<Provider>` or `<Container>` Component](#passing-via-providercontainer)
 
 ###### `/modules/MyModule/index.js
 

@@ -10,7 +10,7 @@
 ###### Features
 
 * Style Modules using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
-* Make cosmetic UI updates to your app without modifying source code ([learn more](#TODO))
+* Make cosmetic UI updates to your app without modifying source code ([learn more](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config))
 * Easily configure modules and create themes for your app ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes))
 * Ideal for creating presentational React components
 * ...for use with Component Libraries/UI Styleguides/Design Systems
@@ -50,8 +50,6 @@ npm install --save react react-dom @onenexus/synergy;
 
 ###### accordion.jsx
 
-TODO: update below code to use only 3 colors
-
 ```jsx
 import React, { useState } from 'react';
 import { Module, Component } from '@onenexus/synergy';
@@ -61,18 +59,16 @@ const styles = {
 
   heading: ({ context }) => ({
     backgroundColor: '#1E90FF',
-    color: '#005A9C',
+    color: 'white',
     padding: '1em',
     cursor: 'pointer',
     
     ...(context.panel.open && {
-      backgroundColor: '#00FFB2',
-      color: '#FFFFFF'
+      backgroundColor: '#00FFB2'
     }),
 
     ':hover': {
-      backgroundColor: '#01BFFF',
-      color: '#FFFFFF'
+      backgroundColor: '#01BFFF'
     }
   }),
 

@@ -51,7 +51,7 @@ export default function() {
 
 #### `.sassrc.js`
 
-> Useful if using [Parcel.js](https://parceljs.org/)
+> Useful if using something like [Parcel.js](https://parceljs.org/)
 
 ```js
 const SassJSONImporter = require('@onenexus/synergy-sass-importer');
@@ -63,7 +63,7 @@ module.exports = {
 
 ## Importing Sass Files Into Modules
 
-The best way to inject your Module's Sass styles into your app is by importing the Module's Sass file into your Module, ensuring you have an appropriate loader (e.g. [Webpack's Sass Loader](https://github.com/webpack-contrib/sass-loader)).
+The best way to inject your Module's Sass styles into your app is by importing the Module's Sass file into your Module's main JSX/JS/index file, ensuring you have an appropriate loader (e.g. [Webpack's Sass Loader](https://github.com/webpack-contrib/sass-loader)).
 
 > See the [Creating a Module page](https://github.com/One-Nexus/Cell/wiki/Creating-a-Module) of the Cell wiki for more information on how to use Cell
 
@@ -107,7 +107,7 @@ export default (theme) => ({
 
 ###### Importing Theme Into `layout.scss` 
 
-If your project has a [theme](https://github.com/One-Nexus/Synergy/wiki/Themes), and [your Module's configuration use the theme](#TODO) (as shown above), then you must also import the `theme` into your Module's Sass file (e.g. `/modules/Accordion/layout.scss`) ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer#themes)) *before* importing its corresponding config file:
+If your project has a [theme](https://github.com/One-Nexus/Synergy/wiki/Themes), and [your Module's configuration uses the theme](https://github.com/One-Nexus/Lucid/wiki/Config#exposing-the-theme-to-modules-config) (as shown above), then you must also import the `theme` into your Module's Sass file (e.g. `/modules/Accordion/layout.scss`) ([learn more](https://github.com/One-Nexus/Synergy-Sass-Importer#themes)) *before* importing its corresponding config file:
 
 ```scss
 @import '~@onenexus/cell/dist/cell';
@@ -161,7 +161,7 @@ import './app.scss';
 
 You can set globals variables in Sass during compile time through Node via Webpack.
 
-* import `transformJStoSass` from [`synergy-sass-importer`](https://github.com/One-Nexus/synergy-sass-importer) (installed with Synergy)
+* import `transformJStoSass` from [`@onenexus/synergy-sass-importer`](https://github.com/One-Nexus/synergy-sass-importer) (installed with Synergy)
 * pass data as argument to `transformJStoSass` function and assign to [`prependData` property of `sass-loader`](https://github.com/webpack-contrib/sass-loader#prependdata)
 
 ###### webpack.config.babel.js
