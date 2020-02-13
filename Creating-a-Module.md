@@ -376,7 +376,7 @@ export default Accordion;
 
 ## Using `<Container>`
 
-Using `<Container>` allows for a few things to transpire, but the main things are:
+Using [`<Container>`](https://github.com/One-Nexus/Synergy/wiki/Container) allows for a few things to transpire, but the main things are:
 
 * Attach React to `window` so it can be accessed without being explicitly imported
 * Attach [Module](https://github.com/One-Nexus/Lucid/wiki/Module), [Component](https://github.com/One-Nexus/Lucid/wiki/Component) and [SubComponent](https://github.com/One-Nexus/Lucid/wiki/SubComponent) to `window` so they can be accessed without being explicitly imported
