@@ -42,7 +42,7 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     </tr>
     <tr>
       <td><code>callback</code></td>
-      <td><code>Function({ modules, options, theme, utils })</code></td>
+      <td><code>Function</code></td>
       <td>A callback Function to execute before rendering the Container</td>
     </tr>
     <tr>
@@ -52,11 +52,11 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     </tr>
     <tr>
       <td><code>render</code></td>
-      <td><code>(Function({ modules, options, theme, utils })|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
+      <td><code>(Function|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
       <td>[Defaults to `props.children`] What to render inside `props.element`</td>
     </tr>
     <tr>
-      <td><a href="#"><code>...props</code></a></td>
+      <td><code>...props</code></td>
       <td><code>Object</code></td>
       <td>Will be passed/drilled down to the Element determined by `props.element`</td>
     </tr>
@@ -126,3 +126,15 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     <td><code>true</code></td>
   </tr>
 </table>
+
+### `props.callback`
+
+```js
+Function({ modules, options, theme, utils })
+```
+
+### `props.render`
+
+```js
+Function({ modules, options, theme, utils })
+```
