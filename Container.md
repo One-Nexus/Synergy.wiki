@@ -48,12 +48,12 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     <tr>
       <td><code>element</code></td>
       <td><code><a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a></code></td>
-      <td>[Defaults to <a href="#optionsattachLucidComponentsToWindow">`window.Provider`</a>] A custom Element to use for the returned Element of the Container Function Component</td>
+      <td>[Defaults to <a href="#optionsattachLucidComponentsToWindow"><code>window.Provider</code></a>] A custom Element to use for the returned Element of the Container Function Component</td>
     </tr>
     <tr>
       <td><code>render</code></td>
       <td><code>(Function|<a href="https://reactjs.org/docs/glossary.html#elements">React&nbsp;Element</a>)</code></td>
-      <td>[Defaults to `props.children`] What to render inside `props.element`</td>
+      <td>[Defaults to <code>props.children</code>] What to render inside `props.element`</td>
     </tr>
     <tr>
       <td><code>...props</code></td>
