@@ -18,7 +18,7 @@ The `<Container>` Component should be used to contain your App, and serves as a 
     <tr>
       <td><code>globals</code></td>
       <td><code>Object</code></td>
-      <td>An Object that will be merged into `window`</td>
+      <td>An Object that will be merged into <code>window</code></td>
     </tr>
     <tr>
       <td><a href="https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules"><code>modules</code></a></td>
