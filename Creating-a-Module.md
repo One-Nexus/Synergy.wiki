@@ -7,7 +7,7 @@ Taking the [60 second example](https://github.com/One-Nexus/Synergy/wiki#60-seco
 * [Re-cap](#re-cap)
 * [Isolate The Styles](#isolate-the-styles)
 * [Add Configuration](#add-configuration)
-* [Create-a-Theme](#create-a-theme)
+* [Create a Theme](#create-a-theme)
 * [Using `<Container>`](#using-container)
 
 ## Re-Cap
