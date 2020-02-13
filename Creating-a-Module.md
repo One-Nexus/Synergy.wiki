@@ -5,7 +5,7 @@ Taking the [60 second example](https://github.com/One-Nexus/Synergy/wiki#60-seco
 > Want to use Sass to style your module instead of JavaScript? See the [Using Sass with Synergy](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) page
 
 * [Re-cap](#re-cap)
-* [Isolate The Styles](#risolate-the-styles)
+* [Isolate The Styles](#isolate-the-styles)
 * [Add Configuration](#add-configuration)
 * [Create-a-Theme](#create-a-theme)
 * [Using `<Container>`](#using-container)
