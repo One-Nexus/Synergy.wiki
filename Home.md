@@ -9,9 +9,9 @@
 
 ###### Features
 
-* Style Modules using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript) ([learn more](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules))
+* Style Modules using either [Sass](https://github.com/One-Nexus/Synergy/wiki/Using-Sass-With-Synergy) or [JavaScript](https://github.com/One-Nexus/Synergy/wiki/Styling-Modules#styling-a-module-with-javascript)
 * Make cosmetic UI updates to your app without modifying source code ([learn more](https://github.com/One-Nexus/Lucid/wiki/Config#retreiving-cosmetic-styles-from-config))
-* Easily configure modules and create themes for your app ([learn more](https://github.com/One-Nexus/Synergy/wiki/Themes))
+* Easily [configure modules](https://github.com/One-Nexus/Synergy/wiki/Module-Configuration) and create [themes](https://github.com/One-Nexus/Synergy/wiki/Themes) for your app
 * Ideal for creating presentational React components
 * ...for use with Component Libraries/UI Styleguides/Design Systems
 
@@ -80,13 +80,13 @@ const styles = {
 }
 
 const Accordion = ({ panels, ...props }) => {
-  const [activeIndex, toggle] = useState(0);
+  const [current, toggle] = useState(0);
 
   return (
     <Module name='Accordion' styles={styles} { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === activeIndex}>
-          <Component name='heading' onClick={() => toggle(index === activeIndex ? -1 : index)}>
+        <Component name='panel' isOpen={index === current}>
+          <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
           <Component name='content' content={content} />

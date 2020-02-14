@@ -44,13 +44,13 @@ const styles = {
 }
 
 const Accordion = ({ panels, ...props }) => {
-  const [activeIndex, toggle] = useState(0);
+  const [current, toggle] = useState(0);
 
   return (
     <Module name='Accordion' styles={styles} { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === activeIndex}>
-          <Component name='heading' onClick={() => toggle(index === activeIndex ? -1 : index)}>
+        <Component name='panel' isOpen={index === current}>
+          <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
           <Component name='content' content={content} />
@@ -119,13 +119,13 @@ import { Module, Component } from '@onenexus/synergy';
 import styles from './styles';
 
 const Accordion = ({ panels, ...props }) => {
-  const [activeIndex, toggle] = useState(0);
+  const [current, toggle] = useState(0);
 
   return (
     <Module name='Accordion' styles={styles} { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === activeIndex}>
-          <Component name='heading' onClick={() => toggle(index === activeIndex ? -1 : index)}>
+        <Component name='panel' isOpen={index === current}>
+          <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
           <Component name='content' content={content} />
@@ -207,13 +207,13 @@ import config from './styles';
 import styles from './styles';
 
 const Accordion = ({ panels, ...props }) => {
-  const [activeIndex, toggle] = useState(0);
+  const [current, toggle] = useState(0);
 
   return (
     <Module { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === activeIndex}>
-          <Component name='heading' onClick={() => toggle(index === activeIndex ? -1 : index)}>
+        <Component name='panel' isOpen={index === current}>
+          <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
           <Component name='content' content={content} />
@@ -350,7 +350,7 @@ import styles from './styles';
 import config from './condig';
 
 const Accordion = ({ panels, ...props }) => {
-  const [activeIndex, toggle] = useState(0);
+  const [current, toggle] = useState(0);
   const theme = useTheme();
 
   // do someting with `theme`...
@@ -358,8 +358,8 @@ const Accordion = ({ panels, ...props }) => {
   return (
     <Module { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === activeIndex}>
-          <Component name='heading' onClick={() => toggle(index === activeIndex ? -1 : index)}>
+        <Component name='panel' isOpen={index === current}>
+          <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
           <Component name='content' content={content} />
