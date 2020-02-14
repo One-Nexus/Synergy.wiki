@@ -116,7 +116,7 @@ export default (props) => (
 
 ### Accessing In Module Styles/Layout
 
-###### `/modules/MyModule/layout.js
+###### `/modules/MyModule/layout.js`
 
 > Note that you can also [expose some other useful objects](https://github.com/One-Nexus/Lucid/wiki/Styles#styles-as-a-function-complete) to the Module's styles
 
@@ -128,7 +128,7 @@ export default ({ theme }) => ({
 
 ### Accessing In Module Config ([Learn More](https://github.com/One-Nexus/Lucid/wiki/Config#exposing-the-theme-to-modules-config))
 
-###### `/modules/MyModule/config.js
+###### `/modules/MyModule/config.js`
 
 ```js
 export default (theme) => ({
@@ -142,7 +142,7 @@ export default (theme) => ({
 
 > This requires the theme to have been provided by either the [`<Provider>` or `<Container>` Component](#passing-via-providercontainer)
 
-###### `/modules/MyModule/index.js
+###### `/modules/MyModule/index.js`
 
 ```jsx
 import React from 'react';
@@ -165,7 +165,7 @@ export default (props) => {
 
 #### Using [Render Function](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)
 
-###### `/modules/MyModule/index.js
+###### `/modules/MyModule/index.js`
 
 > Note that using a render function with `<Module>` also [exposes some other useful objects](https://github.com/One-Nexus/Lucid/wiki/Module#render-function)
 
