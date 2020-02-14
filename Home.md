@@ -84,9 +84,9 @@ const Accordion = ({ panels, ...props }) => {
 
   return (
     <Module name='Accordion' styles={styles} { ...props }>
-      {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === current}>
-          <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
+      {panels.map(({ heading, content }, i) => (
+        <Component name='panel' isOpen={i === current}>
+          <Component name='heading' onClick={() => toggle(i === current ? -1 : i)}>
             {heading}
           </Component>
           <Component name='content' content={content} />
