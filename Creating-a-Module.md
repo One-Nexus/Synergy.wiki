@@ -49,7 +49,7 @@ const Accordion = ({ panels, ...props }) => {
   return (
     <Module name='Accordion' styles={styles} { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === current}>
+        <Component name='panel' open={index === current}>
           <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
@@ -124,7 +124,7 @@ const Accordion = ({ panels, ...props }) => {
   return (
     <Module name='Accordion' styles={styles} { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === current}>
+        <Component name='panel' open={index === current}>
           <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
@@ -212,7 +212,7 @@ const Accordion = ({ panels, ...props }) => {
   return (
     <Module { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === current}>
+        <Component name='panel' open={index === current}>
           <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
@@ -358,7 +358,7 @@ const Accordion = ({ panels, ...props }) => {
   return (
     <Module { ...props }>
       {panels.map(({ heading, content }, index) => (
-        <Component name='panel' isOpen={index === current}>
+        <Component name='panel' open={index === current}>
           <Component name='heading' onClick={() => toggle(index === current ? -1 : index)}>
             {heading}
           </Component>
