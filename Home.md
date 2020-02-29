@@ -124,7 +124,7 @@ const Screen = () => (
 ReactDOM.render(<Screen />, document.getElementById('app'));
 ```
 
-> This example is short and concise for demo purposes; for a more complete example utilising more features see the [Module Example](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module) page
+> This example is short and concise for demo purposes; for a more complete example utilising more features see the [Creating a Module](https://github.com/One-Nexus/Synergy/wiki/Creating-a-Module) page
 
 ---
 
