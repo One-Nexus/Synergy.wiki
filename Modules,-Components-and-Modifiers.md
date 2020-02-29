@@ -14,11 +14,22 @@ A Synergy Module may resemble the following structure:
 |   |   |-- styles.js
 ```
 
+## Elements
+
+In Synergy terms, an *Element* is the encompassing term for both [Modules](#modules) and [Components](#components) (i.e *Modules* and *Components* are examples of *Elements*).
+
+* Elements can have [modifiers](#modifiers)
+
 ## Modules
 
-A Module is a UI element that represents any isolatable part of an app/page. Modules can have modifier variants ([modifiers](#modifiers)) and contain [child Components](#components).
+Modules are the core building blocks that your system's UI is made of. 
 
-Some common Modules for a web app might include:
+* Modules, along with [Components](#components), are considered Elements
+* Modules can have [modifiers](#modifiers)
+* Modules can contain child Elements (for example, an Accordion Module could contain child Panel Components and/or a child Heading Module)
+* Modules can be nested within other Elements (for example, a Header module could contain a Button module, or a Header Navigation Component could contain an Icon Module) - generally, a Module nested within another Element can also be considered a Component of the containing Element
+
+Some common UI Modules for an app might include:
 
 <table>
   <tbody>
@@ -76,11 +87,16 @@ If your list of Modules becomes too much, it may be worth considering looking at
 
 ## Components
 
-> Components must belong to a parent `Module`
+> Components typically belong to a parent `Module`
 
-A Component can be thought of as a 'Sub-Module' of a main parent Module. A Component is any element within a Module that has a direct relationship to the Module.
+Components are the optional building blocks that your Modules are made of (simple Modules may not require the use of Components). A Component is any Element within a Module that has a direct relationship to the Module.
 
 > Not to be confused with [React Components](https://reactjs.org/docs/components-and-props.html)
+
+* Components, along with [Modules](#modules), are considered *Elements*
+* Components can have [modifiers](#modifiers)
+* An Element can simultaneously be a Module and a Component (for example, a Header CTA Component could also be a Button Module) - generally, Modules nested within other Elements can also be thought of as Components of the containing Element
+* Components can be nested within other Components without requiring a direct visual relationship with the containing Component (for example, a Header Navigation Component may contain a Header CTA Component, whose styles should be consistent with other CTAs within the Header, and whose styles have no relationship with the Navigation)
 
 ### Examples
 
@@ -111,6 +127,10 @@ A Component can be thought of as a 'Sub-Module' of a main parent Module. A Compo
 > Where possible it is recommended to avoid using Sub-Components and stick to regular Components
 
 A Sub-Component is an element that has a direct relationship to a parent Component or parent Sub-Component.
+
+* Sub-Components are still considered Components for all intents and purposes (and hence also considered Elements)
+* Sub-Components can contain nested Sub-Components (this REALLY should be avoided - e.g. Header Navigation Item Link)
+* Sub-Components can contain regular Components and other Modules without the nested Components/Modules having any visual relationship with the containing Sub-Component (for example, a Heaver Navigation Item Sub-Component could contain a a Header Link Component, whose styles should be consistent with other Links within the Header, and whose styles have no relationship with the Navigation Items)
 
 #### Example
 

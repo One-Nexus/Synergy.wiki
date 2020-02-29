@@ -46,7 +46,7 @@
 npm install --save react react-dom @onenexus/synergy;
 ```
 
-> [View a live demo of this example in CodeSandbox](https://codesandbox.io/s/95k4y)
+> [View a live demo of this example in CodeSandbox](https://codesandbox.io/s/synergy-demo-t5qkd)
 
 ###### accordion.jsx
 
